@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Flix Cameroon — Watch AI-Generated Video Series</title>
+  <meta name="description" content="Stream premium AI-generated video series in Cameroon. Action, Romance, Comedy, Bible Stories & more. Pay 500 FCFA per season via MTN MoMo." />
+  <meta name="keywords" content="AI videos, Cameroon streaming, MTN MoMo, AI series, AI Flix" />
+  <meta property="og:title" content="AI Flix Cameroon" />
+  <meta property="og:description" content="Watch premium AI-generated video series. 500 FCFA per season." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Page Loader -->
+<div id="page-loader">
+  <div class="loader-logo">🎬 AI Flix</div>
+  <div class="loader-spinner"></div>
+</div>
+
+<!-- ── NAVIGATION ─────────────────────────────────────────── -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <a href="index.html" class="nav-logo" aria-label="AI Flix Cameroon Home">
+      <div class="logo-icon" aria-hidden="true">▶</div>
+      AI Flix CM
+    </a>
+
+    <div class="nav-links" role="list">
+      <a href="index.html" role="listitem">Home</a>
+      <a href="services.html" role="listitem">Services</a>
+      <a href="about.html" role="listitem">About</a>
+      <a href="contact.html" role="listitem">Contact</a>
+      <a href="settings.html" role="listitem">Settings</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="btn btn-sm btn-outline" id="btn-login" onclick="openAuthModal()">Login</button>
+      <a href="admin.html" class="btn btn-sm" title="Admin Panel"
+         style="background:var(--bg-secondary);color:var(--text-muted);border:1px solid var(--border);padding:.4rem .75rem;font-size:.78rem;border-radius:var(--r-sm);display:none"
+         id="btn-admin">🛠️ Admin</a>
+      <img src="" alt="Profile" class="nav-avatar" id="nav-avatar" style="display:none"
+           onclick="window.location.href='settings.html'" />
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Drawer -->
+<div class="nav-drawer" id="nav-drawer" role="navigation" aria-label="Mobile navigation">
+  <a href="index.html">🏠 Home</a>
+  <a href="services.html">🎬 Services</a>
+  <a href="about.html">ℹ️ About</a>
+  <a href="contact.html">📞 Contact</a>
+  <a href="settings.html">⚙️ Settings</a>
+  <a href="#" onclick="openAuthModal(); return false;" id="drawer-login">🔑 Login</a>
+  <a href="admin.html" id="drawer-admin" style="display:none;color:var(--primary);font-weight:600">🛠️ Admin Panel</a>
+</div>
+
+<!-- ── HERO ───────────────────────────────────────────────── -->
+<main class="page-content">
+<section class="hero" aria-label="Hero section">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span>🤖</span> Powered by JuniorDev
+      </div>
+      <h1>Watch the Future<br/>of Storytelling</h1>
+      <p>Stream premium AI-generated video series — Action, Romance, Comedy, Bible Stories & more. Designed for Cameroon, powered by AI.</p>
+      <div class="hero-actions">
+        <a href="services.html" class="btn btn-accent btn-lg">
+          🎬 Explore Series
+        </a>
+        <button class="btn btn-ghost btn-lg" onclick="openAuthModal('register')">
+          Sign Up Free
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="value">50+</div>
+          <div class="label">AI Series</div>
+        </div>
+        <div class="hero-stat">
+          <div class="value">500</div>
+          <div class="label">FCFA / Season</div>
+        </div>
+        <div class="hero-stat">
+          <div class="value">6</div>
+          <div class="label">Topics</div>
+        </div>
+        <div class="hero-stat">
+          <div class="value">MTN</div>
+          <div class="label">MoMo Payment</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BANNER SLIDER ─────────────────────────────────────── -->
+<section class="slider-section" aria-label="Featured series">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Featured</span>
+      <h2>Trending AI Series</h2>
+      <p>Hand-picked AI-generated series our community loves right now</p>
+    </div>
+
+    <div class="slider-wrap" role="region" aria-label="Featured series slideshow">
+      <div class="slider-track" id="slider-track">
+
+        <!-- Slide 1 -->
+        <div class="slide">
+          <img src="https://placehold.co/1200x420/0D47A1/ffffff?text=⚔️+The+Last+Guardian+%7C+Action+Series"
+               alt="The Last Guardian — Action Series" loading="lazy" />
+          <div class="slide-overlay">
+            <div class="slide-info">
+              <span class="badge badge-accent">Action</span>
+              <h3>The Last Guardian</h3>
+              <p>An AI-generated epic battle for the future of humanity. 3 seasons of pure action.</p>
+              <a href="services.html" class="btn btn-accent btn-sm">Watch Now →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide">
+          <img src="https://placehold.co/1200x420/880E4F/ffffff?text=❤️+Love+in+Town+%7C+Romance+Series"
+               alt="Love in Town — Romance Series" loading="lazy" />
+          <div class="slide-overlay">
+            <div class="slide-info">
+              <span class="badge badge-accent">Romance</span>
+              <h3>Love in Town</h3>
+              <p>A heartwarming AI romance set in the streets of Douala. Season 1 now available.</p>
+              <a href="services.html" class="btn btn-accent btn-sm">Watch Now →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide">
+          <img src="https://placehold.co/1200x420/1B5E20/ffffff?text=✝️+Genesis+Chronicles+%7C+Bible+Stories"
+               alt="Genesis Chronicles — Bible Stories" loading="lazy" />
+          <div class="slide-overlay">
+            <div class="slide-info">
+              <span class="badge badge-accent">Bible Stories</span>
+              <h3>Genesis Chronicles</h3>
+              <p>AI-animated retelling of creation, from Genesis to Exodus. Breathtaking visuals.</p>
+              <a href="services.html" class="btn btn-accent btn-sm">Watch Now →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="slide">
+          <img src="https://placehold.co/1200x420/4A148C/ffffff?text=🚀+Beyond+Earth+%7C+Sci-Fi+Series"
+               alt="Beyond Earth — Sci-Fi Series" loading="lazy" />
+          <div class="slide-overlay">
+            <div class="slide-info">
+              <span class="badge badge-accent">Sci-Fi</span>
+              <h3>Beyond Earth</h3>
+              <p>An AI-generated space odyssey where humanity colonises new worlds. Premiering now.</p>
+              <a href="services.html" class="btn btn-accent btn-sm">Watch Now →</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <button class="slider-btn slider-prev" aria-label="Previous slide">‹</button>
+      <button class="slider-btn slider-next" aria-label="Next slide">›</button>
+    </div>
+    <div class="slider-dots" role="tablist" aria-label="Slide indicators" id="slider-dots"></div>
+  </div>
+</section>
+
+<!-- ── WHY CHOOSE US ─────────────────────────────────────── -->
+<section class="section" aria-labelledby="why-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Why AI Flix</span>
+      <h2 id="why-heading">Why Choose Us?</h2>
+      <p>We combine cutting-edge AI technology with local Cameroonian culture to bring you an unmatched streaming experience</p>
+    </div>
+
+    <div class="grid-3">
+      <article class="card feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>100% AI-Generated</h3>
+        <p>Every video is created using state-of-the-art AI tools — unique visuals you won't find anywhere else.</p>
+      </article>
+      <article class="card feature-card">
+        <div class="feature-icon">💰</div>
+        <h3>Affordable at 500 FCFA</h3>
+        <p>Just 500 FCFA per season. Pay easily via MTN Mobile Money — no credit card needed.</p>
+      </article>
+      <article class="card feature-card">
+        <div class="feature-icon">🇨🇲</div>
+        <h3>Local Cameroonian Content</h3>
+        <p>Stories inspired by Cameroonian culture, languages, and values. Made for Cameroon, by Cameroon.</p>
+      </article>
+      <article class="card feature-card">
+        <div class="feature-icon">📱</div>
+        <h3>Watch Anywhere</h3>
+        <p>Fully responsive on mobile, tablet, and desktop. Watch on any device, anytime.</p>
+      </article>
+      <article class="card feature-card">
+        <div class="feature-icon">🔖</div>
+        <h3>Auto-Resume & Watchlist</h3>
+        <p>We remember where you left off. Resume any series and save your favorites to a personal watchlist.</p>
+      </article>
+      <article class="card feature-card">
+        <div class="feature-icon">🌐</div>
+        <h3>English & French</h3>
+        <p>Full bilingual support — switch between English and French at any time in your settings.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ── TRENDING SERIES ───────────────────────────────────── -->
+<section class="section" style="background:var(--bg-secondary)" aria-labelledby="trending-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">🔥 Trending</span>
+      <h2 id="trending-heading">Popular Series This Week</h2>
+      <p>The most-watched AI-generated series on the platform right now</p>
+    </div>
+
+    <div class="grid-4" id="trending-grid">
+      <!-- Populated by JS or static fallback below -->
+      <article class="card film-card" onclick="window.location.href='services.html'">
+        <div class="thumbnail-wrap">
+          <img src="https://placehold.co/320x180/0D47A1/ffffff?text=⚔️+The+Last+Guardian" alt="The Last Guardian" loading="lazy" />
+          <div class="card-overlay"><div class="play-btn-overlay">▶</div></div>
+          <span class="lock-badge">🔒 3 Seasons</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="card-topic">Action</span>
+            <span class="card-seasons">3 Seasons</span>
+          </div>
+          <h3>The Last Guardian</h3>
+          <p class="card-desc">An AI-generated epic battle for the future of humanity. 30 parts of pure action.</p>
+        </div>
+        <div class="card-footer">
+          <span class="price-tag">500 FCFA/Season</span>
+          <button class="fav-btn" aria-label="Add to favorites">🤍</button>
+        </div>
+      </article>
+
+      <article class="card film-card" onclick="window.location.href='services.html'">
+        <div class="thumbnail-wrap">
+          <img src="https://placehold.co/320x180/880E4F/ffffff?text=❤️+Love+in+Douala" alt="ouala" loading="lazy" />
+          <div class="card-overlay"><div class="play-btn-overlay">▶</div></div>
+          <span class="lock-badge">🔒 2 Seasons</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="card-topic">Romance</span>
+            <span class="card-seasons">2 Seasons</span>
+          </div>
+          <h3>Love in Town</h3>
+          <p class="card-desc">A heartwarming AI romance set in the vibrant streets of Douala, Cameroon.</p>
+        </div>
+        <div class="card-footer">
+          <span class="price-tag">500 FCFA/Season</span>
+          <button class="fav-btn" aria-label="Add to favorites">🤍</button>
+        </div>
+      </article>
+
+      <article class="card film-card" onclick="window.location.href='services.html'">
+        <div class="thumbnail-wrap">
+          <img src="https://placehold.co/320x180/1B5E20/ffffff?text=✝️+Genesis+Chronicles" alt="Genesis Chronicles" loading="lazy" />
+          <div class="card-overlay"><div class="play-btn-overlay">▶</div></div>
+          <span class="lock-badge">🔒 4 Seasons</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="card-topic">Bible Stories</span>
+            <span class="card-seasons">4 Seasons</span>
+          </div>
+          <h3>Genesis Chronicles</h3>
+          <p class="card-desc">AI-animated retelling of biblical stories from Genesis to Revelation.</p>
+        </div>
+        <div class="card-footer">
+          <span class="price-tag">500 FCFA/Season</span>
+          <button class="fav-btn" aria-label="Add to favorites">🤍</button>
+        </div>
+      </article>
+
+      <article class="card film-card" onclick="window.location.href='services.html'">
+        <div class="thumbnail-wrap">
+          <img src="https://placehold.co/320x180/E65100/ffffff?text=😂+The+Bafoe+Boys" alt="The sam Boys" loading="lazy" />
+          <div class="card-overlay"><div class="play-btn-overlay">▶</div></div>
+          <span class="lock-badge">🔒 2 Seasons</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="card-topic">Comedy</span>
+            <span class="card-seasons">2 Seasons</span>
+          </div>
+          <h3>The Bafoe Boys</h3>
+          <p class="card-desc">Hilarious AI-generated comedy following three friends in Bafoe city.</p>
+        </div>
+        <div class="card-footer">
+          <span class="price-tag">500 FCFA/Season</span>
+          <button class="fav-btn" aria-label="Add to favorites">🤍</button>
+        </div>
+      </article>
+    </div>
+
+    <div class="text-center mt-3">
+      <a href="services.html" class="btn btn-primary btn-lg">View All Series →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ───────────────────────────────────────── -->
+<section class="section" aria-labelledby="how-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Simple Process</span>
+      <h2 id="how-heading">How It Works</h2>
+    </div>
+    <div class="grid-4">
+      <div class="text-center" style="padding:1.5rem">
+        <div style="width:64px;height:64px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 1rem;font-weight:800;">1</div>
+        <h3>Create Account</h3>
+        <p>Sign up free with your email or Google account in 30 seconds.</p>
+      </div>
+      <div class="text-center" style="padding:1.5rem">
+        <div style="width:64px;height:64px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 1rem;font-weight:800;">2</div>
+        <h3>Browse Series</h3>
+        <p>Explore AI-generated series by topic — Action, Romance, Education & more.</p>
+      </div>
+      <div class="text-center" style="padding:1.5rem">
+        <div style="width:64px;height:64px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 1rem;font-weight:800;">3</div>
+        <h3>Pay 500 FCFA</h3>
+        <p>Unlock a season with MTN MoMo. Fast, secure, no hidden fees.</p>
+      </div>
+      <div class="text-center" style="padding:1.5rem">
+        <div style="width:64px;height:64px;background:var(--primary);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 1rem;font-weight:800;">4</div>
+        <h3>Watch & Enjoy</h3>
+        <p>Stream all parts in your season. Auto-resume when you return.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ──────────────────────────────────────── -->
+<section class="section" style="background:var(--bg-secondary)" aria-labelledby="testimonials-heading">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Reviews</span>
+      <h2 id="testimonials-heading">What Our Viewers Say</h2>
+    </div>
+    <div class="grid-3">
+
+      <article class="card testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"I was blown away by the quality of the AI videos! The action series had me on the edge of my seat. Worth every franc!"</p>
+        <div class="author">
+          <div class="author-avatar">👩🏾</div>
+          <div>
+            <div class="author-name">Amina Fouda</div>
+            <div class="author-title">Subscriber from Yaoundé</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Finally a streaming platform made for Cameroon! MTN MoMo payment is so easy. Je regarde chaque soir."</p>
+        <div class="author">
+          <div class="author-avatar">👨🏾</div>
+          <div>
+            <div class="author-name">Jean-Paul Mbarga</div>
+            <div class="author-title">Subscriber from Douala</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"The Bible Stories series is absolutely beautiful. I watch it with my children every weekend. Highly recommend!"</p>
+        <div class="author">
+          <div class="author-avatar">👩🏿</div>
+          <div>
+            <div class="author-name">Esther Nkeng</div>
+            <div class="author-title">Subscriber from Bamenda</div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA BANNER ─────────────────────────────────────────── -->
+<section style="background:var(--grad-hero);padding:5rem 0;text-align:center" aria-label="Call to action">
+  <div class="container">
+    <h2 style="color:#fff;margin-bottom:.75rem">Ready to Start Watching?</h2>
+    <p style="color:rgba(255,255,255,.85);font-size:1.1rem;margin-bottom:2rem;max-width:480px;margin-left:auto;margin-right:auto">
+      Join thousands of Cameroonians streaming premium AI-generated series today.
+    </p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <a href="services.html" class="btn btn-accent btn-lg">🎬 Start Watching</a>
+      <button class="btn btn-ghost btn-lg" onclick="openAuthModal('register')">Create Free Account</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ── FOOTER ─────────────────────────────────────────────── -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <div class="logo-icon">▶</div> AI Flix CM
+        </div>
+        <p>Cameroon's premier AI-generated video streaming platform. Watch premium series for just 500 FCFA per season.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" aria-label="Facebook">f</a>
+          <a href="#" class="social-btn" aria-label="Twitter/X">𝕏</a>
+          <a href="#" class="social-btn" aria-label="Instagram">📷</a>
+          <a href="https://wa.me/237683329891" class="social-btn" aria-label="WhatsApp" target="_blank" rel="noopener">💬</a>
+          <a href="#" class="social-btn" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <a href="services.html">Browse Series</a>
+        <a href="services.html#action">Action</a>
+        <a href="services.html#romance">Romance</a>
+        <a href="services.html#bible">Bible Stories</a>
+        <a href="services.html#education">Education</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="https://wa.me/237683329891" target="_blank" rel="noopener">💬 WhatsApp Chat</a>
+        <a href="contact.html">Send a Message</a>
+        <a href="#">FAQ</a>
+        <a href="settings.html">Settings</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 AI Flix Cameroon. All rights reserved.</span>
+      <span>Made with ❤️ in 🇨🇲 Cameroon</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ── AUTH MODAL ─────────────────────────────────────────── -->
+<div class="modal-overlay" id="auth-modal" role="dialog" aria-modal="true" aria-label="Sign in or Register">
+  <div class="modal-box" style="max-width:420px">
+    <button class="modal-close" onclick="closeAuthModal()" aria-label="Close">✕</button>
+    <div class="modal-icon">🎬</div>
+    <h3 style="text-align:center;margin-bottom:1.5rem">Welcome to AI Flix CM</h3>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login" onclick="switchAuthTab('login')">Sign In</button>
+      <button class="auth-tab" data-tab="register" onclick="switchAuthTab('register')">Create Account</button>
+    </div>
+
+    <!-- Login Form -->
+    <form class="auth-form" data-form="login" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label for="login-email">Email Address</label>
+        <input type="email" id="login-email" required placeholder="your@email.com" autocomplete="email" />
+      </div>
+      <div class="form-group">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" required placeholder="••••••••" autocomplete="current-password" />
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+      <div class="divider"><span>or continue with</span></div>
+      <button type="button" class="btn btn-outline btn-full" onclick="handleGoogleLogin()">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        Google
+      </button>
+    </form>
+
+    <!-- Register Form -->
+    <form class="auth-form" data-form="register" style="display:none" onsubmit="handleRegister(event)">
+      <div class="form-group">
+        <label for="reg-name">Full Name</label>
+        <input type="text" id="reg-name" required placeholder="Your full name" autocomplete="name" />
+      </div>
+      <div class="form-group">
+        <label for="reg-email">Email Address</label>
+        <input type="email" id="reg-email" required placeholder="your@email.com" autocomplete="email" />
+      </div>
+      <div class="form-group">
+        <label for="reg-password">Password</label>
+        <input type="password" id="reg-password" required placeholder="Min 6 characters" minlength="6" autocomplete="new-password" />
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+      <div class="divider"><span>or continue with</span></div>
+      <button type="button" class="btn btn-outline btn-full" onclick="handleGoogleLogin()">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        Google
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- Supabase CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="script.js"></script>
+<script>
+  console.log('Supabase library:', typeof window.supabase);
+</script>
+<script>
+/* ── Banner Slider ── */
+(function() {
+  const track = document.getElementById('slider-track');
+  const dotsContainer = document.getElementById('slider-dots');
+  if (!track) return;
+
+  const slides = track.querySelectorAll('.slide');
+  let current = 0;
+  let autoTimer;
+
+  // Build dots
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'slider-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('role', 'tab');
+    dot.setAttribute('aria-label', `Slide ${i+1}`);
+    dot.setAttribute('aria-selected', i === 0);
+    dot.addEventListener('click', () => goTo(i));
+    dotsContainer.appendChild(dot);
+  });
+
+  function goTo(index) {
+    current = (index + slides.length) % slides.length;
+    track.style.transform = `translateX(-${current * 100}%)`;
+    dotsContainer.querySelectorAll('.slider-dot').forEach((d, i) => {
+      d.classList.toggle('active', i === current);
+      d.setAttribute('aria-selected', i === current);
+    });
+  }
+
+  document.querySelector('.slider-prev').addEventListener('click', () => { clearInterval(autoTimer); goTo(current - 1); startAuto(); });
+  document.querySelector('.slider-next').addEventListener('click', () => { clearInterval(autoTimer); goTo(current + 1); startAuto(); });
+
+  function startAuto() { autoTimer = setInterval(() => goTo(current + 1), 4500); }
+  startAuto();
+})();
+
+/* ── Show Admin button if logged-in user is the admin ── */
+(function() {
+  const ADMIN_EMAIL = 'michaeljuniorbrice@gmail.com';
+  function revealAdminBtn(email) {
+    if (!email) return;
+    if (email.toLowerCase() === ADMIN_EMAIL) {
+      const btn = document.getElementById('btn-admin');
+      const drawerLink = document.getElementById('drawer-admin');
+      if (btn) btn.style.display = '';
+      if (drawerLink) drawerLink.style.display = '';
+    }
+  }
+  // Check Supabase session
+  if (typeof supabase !== 'undefined') {
+    supabase.auth.getUser().then(({ data: { user } }) => revealAdminBtn(user?.email));
+    supabase.auth.onAuthStateChange((_, session) => revealAdminBtn(session?.user?.email));
+  }
+  // Check local admin session (offline fallback)
+  const localSession = sessionStorage.getItem('aiflix_admin_session');
+  if (localSession) revealAdminBtn(localSession);
+})();
+</script>
+</body>
+</html>

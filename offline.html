@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You're Offline — AI Flix Cameroon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem; }
+    .offline-icon { font-size: 5rem; margin-bottom: 1.5rem; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+    .offline-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      padding: 3rem 2.5rem;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+    }
+    h1 { font-size: 1.75rem; margin-bottom: .6rem; }
+    .status-dot {
+      display: inline-block;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #ef5350;
+      margin-right: .4rem;
+      animation: blink 1.2s infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+  </style>
+</head>
+<body>
+  <div class="offline-card">
+    <div class="offline-icon">📶</div>
+    <h1>You're Offline</h1>
+    <p style="margin-bottom:1.5rem;font-size:1rem">
+      <span class="status-dot"></span> No internet connection detected.<br/>
+      AI Flix Cameroon pages are cached and ready — but you need a connection to stream videos, make payments, or load new content.
+    </p>
+
+    <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem">
+      <a href="index.html"    class="btn btn-primary">🏠 Home</a>
+      <a href="services.html" class="btn btn-outline">🎬 Browse</a>
+      <button class="btn btn-outline" onclick="location.reload()">🔄 Retry</button>
+    </div>
+
+    <div style="background:var(--bg-secondary);border-radius:var(--r-md);padding:1rem;font-size:.85rem;color:var(--text-muted)">
+      <strong style="color:var(--text)">✅ Available offline:</strong><br/>
+      Home, Services, About, Contact, Settings pages
+      <br/><br/>
+      <strong style="color:var(--text)">🌐 Requires internet:</strong><br/>
+      Watching videos, paying for seasons, signing in, loading new content
+    </div>
+  </div>
+
+  <script>
+    // Auto-reload when connection restores
+    window.addEventListener('online', () => location.reload());
+
+    // Apply saved theme
+    const theme = localStorage.getItem('aiflix_theme') || 'light';
+    document.documentElement.setAttribute('data-theme', theme);
+  </script>
+</body>
+</html>

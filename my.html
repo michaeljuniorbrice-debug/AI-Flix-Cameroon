@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+		<meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+		<title>Hello, World!</title>
+</head>
+<body>
+		<style>
+		.mydiv{
+				background-color: gold;
+				/*display: flex;*/
+				align-item: center;
+		}
+		</style>
+		<div class="mydiv">
+		<p>
+				<input type="text" class="input" id="input">
+		</p>
+		<p>
+				<button onclick="
+						value ++;
+						document.getElementById('input').innerHTML += `${value}`;
+						">1</button>
+				<button>2</button>
+				<button>3</button>
+				<button>4</button>
+		</p>
+		<p>
+				<button>5</button>
+				<button>6</button>
+				<button>7</button>
+				<button>8</button>
+		</p>
+		<p>
+				<button>9</button>
+				<button>0</button>
+				<button>=</button>
+		</p>
+				</div>
+		<script>
+		let value = 0;
+		</script>	
+</body>
+</html>
