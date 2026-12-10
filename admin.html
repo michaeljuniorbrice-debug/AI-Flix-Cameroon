@@ -1,1453 +1,289 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Panel — AI Flix Cameroon</title>
-  <meta name="robots" content="noindex, nofollow" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-
-  <style>
-    body { background: var(--bg-secondary); }
-
-    /* ── Admin layout ── */
-    .admin-layout  { display: flex; gap: 2rem; align-items: flex-start; }
-    .admin-main    { flex: 1; min-width: 0; }
-    .admin-panel   { display: none; }
-    .admin-panel.active { display: block; animation: fadeIn .2s ease; }
-    @keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
-
-    /* ── Tables ── */
-    .table-wrap { overflow-x: auto; }
-    .data-table { width: 100%; border-collapse: collapse; }
-    .data-table th,
-    .data-table td {
-      padding: .7rem 1rem;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      font-size: .875rem;
-    }
-    .data-table th { font-weight: 700; color: var(--text-muted); background: var(--bg-secondary); white-space: nowrap; }
-    .data-table tr:hover td { background: var(--bg-secondary); }
-    .data-table img { width: 60px; height: 36px; object-fit: cover; border-radius: 4px; }
-    .data-table .action-btns { display: flex; gap: .4rem; }
-
-    /* ── Forms ── */
-    .admin-form-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1rem; }
-    .form-box {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border);
-      border-radius: var(--r-md);
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-    .form-box h4 { margin-bottom: 1.25rem; font-size: 1rem; display: flex; align-items: center; gap: .5rem; }
-
-    /* ── Upload tabs ── */
-    .upload-tabs { display: flex; gap: 0; margin-bottom: 1.25rem; border-radius: var(--r-md); overflow: hidden; border: 2px solid var(--border); }
-    .upload-tab {
-      flex: 1; padding: .6rem 1rem;
-      text-align: center; font-size: .875rem; font-weight: 600;
-      background: var(--bg-card); color: var(--text-muted);
-      cursor: pointer; border: none; transition: all .2s;
-    }
-    .upload-tab.active { background: var(--primary); color: #fff; }
-    .upload-tab-panel  { display: none; }
-    .upload-tab-panel.active { display: block; }
-
-    /* ── File upload drop zone ── */
-    .drop-zone {
-      border: 2px dashed var(--border);
-      border-radius: var(--r-md);
-      padding: 2rem 1rem;
-      text-align: center;
-      cursor: pointer;
-      transition: all .2s;
-      background: var(--bg-card);
-    }
-    .drop-zone:hover, .drop-zone.dragover { border-color: var(--primary); background: var(--primary-xlight); }
-    [data-theme="dark"] .drop-zone:hover, [data-theme="dark"] .drop-zone.dragover { background: rgba(25,118,210,.15); }
-    .drop-zone .drop-icon { font-size: 2.5rem; margin-bottom: .5rem; }
-    .drop-zone p { font-size: .875rem; color: var(--text-muted); margin: 0; }
-    .drop-zone strong { color: var(--primary); }
-    .drop-zone input[type=file] { display: none; }
-
-    /* ── Upload progress ── */
-    .upload-progress-wrap { margin-top: .75rem; display: none; }
-    .upload-progress-bar {
-      height: 6px; background: var(--border); border-radius: 4px; overflow: hidden;
-    }
-    .upload-progress-fill {
-      height: 100%; background: var(--primary); border-radius: 4px;
-      transition: width .3s ease; width: 0%;
-    }
-    .upload-status { font-size: .82rem; color: var(--text-muted); margin-top: .35rem; }
-
-    /* ── Stats grid ── */
-    .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; }
-    .stat-card {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: var(--r-md); padding: 1.25rem; text-align: center;
-    }
-    .stat-card .stat-value { font-size: 1.8rem; font-weight: 800; color: var(--primary); }
-    .stat-card .stat-label { font-size: .82rem; color: var(--text-muted); margin-top: .25rem; }
-
-    /* ── Settings card (reused) ── */
-    .settings-card {
-      background: var(--bg-card); border-radius: var(--r-lg);
-      padding: 1.5rem 1.75rem; border: 1px solid var(--border); margin-bottom: 1.25rem;
-    }
-
-    /* ── Login page ── */
-    .admin-login-wrap {
-      min-height: calc(100vh - 60px);
-      display: flex; align-items: flex-start; justify-content: center;
-      padding: 2rem 1rem;
-      overflow-y: auto;
-    }
-    @media (min-height: 620px) {
-      .admin-login-wrap { align-items: center; }
-    }
-    .admin-login-card {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: var(--r-lg); padding: 2.5rem 2rem;
-      width: 100%; max-width: 420px; box-shadow: var(--shadow-lg);
-      max-height: calc(100dvh - 4rem);
-      max-height: calc(100vh  - 4rem);
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      -webkit-overflow-scrolling: touch;
-    }
-    .admin-login-card .lock-icon { font-size: 3rem; text-align: center; margin-bottom: .75rem; }
-    .admin-login-card h2 { text-align: center; margin-bottom: .4rem; }
-    .admin-login-card .subtitle { text-align: center; font-size: .9rem; margin-bottom: 1.75rem; }
-
-    /* ── Offline banner ── */
-    #offline-banner {
-      display: none;
-      position: fixed; top: 0; left: 0; right: 0;
-      background: #E65100; color: #fff;
-      text-align: center; padding: .5rem 1rem;
-      font-size: .875rem; font-weight: 600;
-      z-index: 9999;
-    }
-
-    /* ── Responsive ── */
-    @media (max-width: 900px) {
-      .admin-layout { flex-direction: column; }
-      .admin-sidebar { width: 100% !important; position: static !important; display: flex; flex-wrap: wrap; gap: .25rem; padding: .75rem; }
-      .admin-nav-item { white-space: nowrap; font-size: .82rem; padding: .5rem .875rem; }
-      .stats-grid { grid-template-columns: repeat(2,1fr); }
-    }
-    @media (max-width: 480px) {
-      .admin-form-grid { grid-template-columns: 1fr; }
-      .stats-grid { grid-template-columns: repeat(2,1fr); }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Admin — AI Flix Cameroon</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0" />
+<link rel="stylesheet" href="style.css" />
+<style>
+*,*::before,*::after{box-sizing:border-box!important}
+html,body{overflow-x:hidden!important;max-width:100vw!important}
+img{max-width:100%;height:auto}
+.container{width:100%!important;max-width:1200px!important;margin:0 auto!important;padding-left:16px!important;padding-right:16px!important}
+.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;vertical-align:middle;line-height:1}
+input,select,textarea{width:100%!important;max-width:100%!important;font-size:16px!important}
+.btn{min-height:44px!important;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;white-space:nowrap}
+/* HEADER - clean, responsive */
+.navbar{position:sticky;top:0;z-index:1000}
+.navbar .container{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;height:64px!important}
+.nav-logo{font-size:1rem!important;white-space:nowrap!important;display:flex!important;align-items:center!important;gap:6px!important;text-decoration:none;flex-shrink:0}
+.nav-actions{display:flex!important;align-items:center!important;gap:8px!important;flex-shrink:0}
+.admin-email{font-size:.82rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+.nav-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;cursor:pointer;flex-shrink:0}
+.hamburger{width:44px!important;height:44px!important;display:none!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;background:transparent!important;border:none!important;cursor:pointer!important;color:inherit}
+.hamburger span{display:block!important;width:22px!important;height:2px!important;background:currentColor!important;border-radius:2px!important}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;background:var(--bg-card,#fff);border-top:1px solid var(--border);padding:8px 16px 12px;flex-direction:column;gap:4px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;text-decoration:none;color:var(--text);min-height:48px}
+@media(min-width:1025px){.mobile-menu{display:none!important}}
+/* HERO + TABS */
+.admin-hero{background:var(--grad-hero);padding:calc(var(--nav-h) + 1rem) 0 1.25rem;color:#fff}
+.admin-hero h1{color:#fff;display:flex;align-items:center;gap:.5rem;font-size:clamp(1.3rem,5vw,1.9rem)}
+.admin-hero p{color:rgba(255,255,255,.85);font-size:.92rem}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.85rem;margin-bottom:1.25rem}
+.stat-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:1rem;text-align:center}
+.stat-card .stat-value{font-size:1.6rem;font-weight:800;color:var(--primary)}
+.stat-card .stat-label{font-size:.82rem;color:var(--text-muted)}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.tab-btn{padding:.6rem 1rem;border:1px solid var(--border);border-radius:20px;background:var(--bg-card);cursor:pointer;font-weight:600;font-size:.88rem;min-height:40px}
+.tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.tab-btn .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e53935;margin-left:4px;vertical-align:middle}
+.settings-card{background:var(--bg-card);border-radius:16px;padding:1.25rem;border:1px solid var(--border);margin-bottom:1.25rem}
+.admin-panel{display:none}
+.admin-panel.active{display:block;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.data-table{width:100%;border-collapse:collapse;min-width:560px}
+.data-table th,.data-table td{padding:.7rem .9rem;text-align:left;border-bottom:1px solid var(--border);font-size:.875rem;vertical-align:middle}
+.data-table th{font-weight:700;color:var(--text-muted);background:var(--bg-secondary);white-space:nowrap}
+.data-table img{width:60px;height:36px;object-fit:cover;border-radius:6px}
+.row-actions{display:flex;gap:.4rem;flex-wrap:wrap}
+.claim-card{border:1px solid var(--border);border-radius:12px;padding:1rem;margin-bottom:.75rem;background:var(--bg-card)}
+.claim-card.pending{border-left:4px solid #ff9800}
+.claim-card.approved{border-left:4px solid #2e7d32;opacity:.7}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;display:none;align-items:center;justify-content:center;padding:12px;overflow-y:auto}
+.modal-overlay.open{display:flex}
+.modal-box{background:var(--bg-card,#fff);border-radius:16px;padding:1.5rem;width:100%;max-width:480px;max-height:calc(100dvh - 24px);overflow-y:auto;position:relative}
+.modal-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border:none;background:var(--bg-secondary);border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;margin-bottom:.4rem;font-weight:600;font-size:.9rem}
+.form-hint{font-size:.8rem;color:var(--text-muted);margin-top:.3rem}
+.form-grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.btn-full{width:100%}
+.drop-zone{border:2px dashed var(--border);border-radius:12px;padding:1.25rem 1rem;text-align:center;cursor:pointer}
+.drop-zone input[type=file]{display:none}
+.player-modal{position:fixed;inset:0;background:#000;z-index:1100;display:none;flex-direction:column}
+.player-modal.open{display:flex}
+.player-header{display:flex;align-items:center;gap:12px;padding:12px 16px;color:#fff}
+.player-header h4{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.player-close{width:40px;height:40px;border:none;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.player-video-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:0 16px 16px}
+.player-video-wrap video,.player-video-wrap iframe{width:min(1100px,100%);height:100%;max-height:calc(100vh - 90px);background:#000;border-radius:12px;border:none}
+.footer-grid{display:grid!important;grid-template-columns:2fr 1fr 1fr 1fr!important;gap:2rem!important}
+.footer-bottom{display:flex!important;justify-content:space-between!important;gap:1rem!important;flex-wrap:wrap!important}
+#offline-banner{display:none;position:fixed;top:0;left:0;right:0;background:#E65100;color:#fff;text-align:center;padding:.5rem 1rem;font-size:.85rem;font-weight:600;z-index:9999}
+@media(max-width:1024px){.nav-links{display:none!important}.hamburger{display:flex!important}.stats-grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr!important}}
+@media(max-width:768px){
+.navbar .container{height:56px!important}
+.admin-email{display:none!important}
+.form-grid2{grid-template-columns:1fr}
+.settings-card{padding:1rem}
+.footer-grid{grid-template-columns:1fr!important}
+.player-video-wrap{padding:0}
+.player-video-wrap video,.player-video-wrap iframe{border-radius:0;max-height:calc(100dvh - 70px)}
+}
+@media(max-width:480px){.stats-grid{grid-template-columns:1fr 1fr;gap:.6rem}.data-table{min-width:480px}}
+</style>
 </head>
 <body>
+<div id="offline-banner">You're offline.</div>
+<div id="page-loader"><div class="loader-logo"><span class="material-symbols-outlined">movie</span> AI Flix</div><div class="loader-spinner"></div></div>
 
-<!-- Offline Banner -->
-<div id="offline-banner">📶 You're offline. Changes will save when you reconnect.</div>
+<nav class="navbar"><div class="container">
+<a href="index.html" class="nav-logo"><span class="logo-icon material-symbols-outlined">play_arrow</span> AI Flix CM</a>
+<div class="nav-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="settings.html">Settings</a><a href="admin.html" class="active">Admin</a></div>
+<div class="nav-actions"><span class="admin-email" id="admin-email-display"></span><img src="" alt="Admin" class="nav-avatar" id="nav-avatar" style="display:none" onclick="window.location.href='settings.html'" /><a href="index.html" class="btn btn-sm btn-outline">Site</a><button class="btn btn-sm" id="logout-btn" onclick="adminLogout()" style="display:none;background:#ffebee;color:#c62828;border:1px solid #ef9a9a"><span class="material-symbols-outlined">logout</span> Sign Out</button><button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu(event)"><span></span><span></span><span></span></button></div>
+</div>
+<div id="mobile-menu" class="mobile-menu">
+<a href="index.html" onclick="closeMenu()"><span class="material-symbols-outlined">home</span> Home</a>
+<a href="services.html" onclick="closeMenu()"><span class="material-symbols-outlined">movie</span> Services</a>
+<a href="about.html" onclick="closeMenu()"><span class="material-symbols-outlined">info</span> About</a>
+<a href="contact.html" onclick="closeMenu()"><span class="material-symbols-outlined">call</span> Contact</a>
+<a href="settings.html" onclick="closeMenu()"><span class="material-symbols-outlined">settings</span> Settings</a>
+<a href="admin.html" class="active" onclick="closeMenu()"><span class="material-symbols-outlined">admin_panel_settings</span> Admin</a>
+</div></nav>
 
-<!-- Page Loader -->
-<div id="page-loader">
-  <div class="loader-logo">🎬 AI Flix</div>
-  <div class="loader-spinner"></div>
+<!-- LOGIN -->
+<div id="admin-login-section">
+<div class="admin-hero"><div class="container"><h1><span class="material-symbols-outlined">admin_panel_settings</span> Admin Panel</h1><p>Manage films, wallet top-ups and users. Admin only.</p></div></div>
+<div class="container" style="padding:2rem 16px 4rem;max-width:520px"><div class="settings-card" style="text-align:center"><div style="width:56px;height:56px;border-radius:50%;background:var(--primary-xlight);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem"><span class="material-symbols-outlined">lock</span></div><h2>Admin Login</h2><p style="color:var(--text-muted);font-size:.9rem;margin-bottom:1.25rem">Admin: <b id="admin-login-email-label">michaeljuniorbrice@gmail.com</b></p>
+<form onsubmit="return adminLogin(event)"><div class="form-group" style="text-align:left"><label>Email</label><input type="email" id="login-email" required value="michaeljuniorbrice@gmail.com" /></div><div class="form-group" style="text-align:left"><label>Password</label><input type="password" id="login-password" required placeholder="Your Supabase password" /></div><div id="login-error" style="display:none;background:#ffebee;border:1px solid #ef9a9a;border-radius:10px;padding:.75rem;font-size:.85rem;color:#c62828;margin-bottom:1rem;text-align:left"></div><button type="submit" class="btn btn-primary btn-full" id="login-btn"><span class="material-symbols-outlined">key</span> Sign In to Admin</button></form>
+<p style="margin-top:1rem"><a href="index.html" style="font-size:.85rem;color:var(--text-muted)">Back to Website</a></p>
+</div></div>
 </div>
 
-<!-- ── TOP NAV ─────────────────────────────────────────────── -->
-<nav style="background:var(--bg-card);border-bottom:1px solid var(--border);padding:.7rem 0;position:sticky;top:0;z-index:100">
-  <div class="container" style="display:flex;align-items:center;gap:1rem">
-    <a href="index.html" class="nav-logo" style="font-size:1.1rem">
-      <div class="logo-icon" style="width:30px;height:30px;font-size:.9rem">▶</div>
-      AI Flix CM
-    </a>
-    <span style="color:var(--border)">|</span>
-    <span style="color:var(--text-muted);font-size:.85rem;font-weight:600">🛠️ Admin Panel</span>
-    <div style="margin-left:auto;display:flex;gap:.75rem;align-items:center">
-      <span id="admin-email-display" style="font-size:.82rem;color:var(--text-muted)"></span>
-      <a href="index.html" class="btn btn-sm btn-outline" style="font-size:.8rem">← Site</a>
-      <button class="btn btn-sm" id="logout-btn"
-              onclick="adminLogout()"
-              style="display:none;background:#ffebee;color:#c62828;border:1px solid #ef9a9a;font-size:.8rem;border-radius:var(--r-sm);padding:.35rem .75rem;font-weight:600">
-        Sign Out
-      </button>
-    </div>
-  </div>
-</nav>
+<!-- DASHBOARD -->
+<div id="admin-dashboard" style="display:none">
+<div class="admin-hero"><div class="container"><h1><span class="material-symbols-outlined">dashboard</span> Admin Dashboard</h1><p id="hero-subtitle">1 film = 1 credit (100 FCFA) • Top-up 500 FCFA = 5 credits</p></div></div>
+<div class="container" style="padding-top:1.5rem;padding-bottom:4rem">
+<div class="stats-grid">
+<div class="stat-card"><div class="stat-value" id="stat-films">—</div><div class="stat-label">Films</div></div>
+<div class="stat-card"><div class="stat-value" id="stat-users">—</div><div class="stat-label">Users</div></div>
+<div class="stat-card"><div class="stat-value" id="stat-pending">—</div><div class="stat-label">Pending Top-ups</div></div>
+<div class="stat-card"><div class="stat-value" id="stat-revenue">—</div><div class="stat-label">Revenue (FCFA)</div></div>
+</div>
 
-<div class="container" style="padding-top:2rem;padding-bottom:4rem">
+<!-- TABS - One control for everything -->
+<div class="tabs" id="admin-tabs">
+<button class="tab-btn active" data-tab="claims" onclick="switchTab('claims')">💰 Top-up Claims <span class="dot" id="claims-dot" style="display:none"></span></button>
+<button class="tab-btn" data-tab="films" onclick="switchTab('films')">🎬 Films</button>
+<button class="tab-btn" data-tab="seasons" onclick="switchTab('seasons')">📺 Seasons</button>
+<button class="tab-btn" data-tab="parts" onclick="switchTab('parts')">▶️ Parts</button>
+<button class="tab-btn" data-tab="users" onclick="switchTab('users')">👥 Users & Wallet</button>
+<button class="tab-btn" data-tab="purchases" onclick="switchTab('purchases')">🧾 Purchases</button>
+<button class="tab-btn" data-tab="topics" onclick="switchTab('topics')">🏷️ Topics</button>
+</div>
 
-  <!-- ══════════════════════════════════════════════════════
-       LOGIN SECTION
-  ══════════════════════════════════════════════════════════ -->
-  <div id="admin-login-section">
-    <div class="admin-login-wrap">
-      <div class="admin-login-card">
-        <div class="lock-icon">🔐</div>
-        <h2>Admin Login</h2>
-        <p class="subtitle">AI Flix Cameroon — Content Management</p>
+<!-- CLAIMS - NEW: Wallet top-ups -->
+<div class="admin-panel active" id="panel-claims">
+<div class="settings-card"><h3>💰 Top-up Claims — Approve = +5 credits</h3><p style="font-size:.85rem;color:var(--text-muted)">User pays 500 FCFA on Fapshi → submits Transaction ID → you verify on Fapshi → Approve. Never approve without checking Fapshi.</p><div id="claims-list" style="margin-top:1rem"></div></div>
+</div>
 
-        <form id="admin-login-form" onsubmit="adminLogin(event)" novalidate>
-          <div class="form-group">
-            <label for="admin-email-input">Email Address</label>
-            <input type="email" id="admin-email-input" required
-                   placeholder="michaeljuniorbrice@gmail.com"
-                   autocomplete="email" />
-          </div>
-          <div class="form-group">
-            <label for="admin-pass-input">Password</label>
-            <div style="position:relative">
-              <input type="password" id="admin-pass-input" required
-                     placeholder="••••••••"
-                     autocomplete="current-password"
-                     style="padding-right:2.75rem" />
-              <button type="button"
-                      onclick="togglePassVis()"
-                      style="position:absolute;right:.75rem;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1rem"
-                      id="pass-eye" aria-label="Show/hide password">👁️</button>
-            </div>
-          </div>
-          <div id="login-error"
-               style="display:none;background:#ffebee;border:1px solid #ef9a9a;border-radius:var(--r-sm);padding:.75rem 1rem;font-size:.875rem;color:#c62828;margin-bottom:1rem">
-          </div>
-          <button type="submit" class="btn btn-primary btn-full btn-lg" id="login-btn">
-            🔑 Sign In to Admin
-          </button>
-        </form>
+<!-- FILMS -->
+<div class="admin-panel" id="panel-films">
+<div class="settings-card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem"><h3>🎬 Films — 1 credit each</h3><button class="btn btn-primary btn-sm" onclick="openAddModal('film')">+ Add Film</button></div><div class="table-wrap" style="margin-top:1rem"><table class="data-table"><thead><tr><th>Thumb</th><th>Title</th><th>Category</th><th>Seasons</th><th>Price</th><th>Actions</th></tr></thead><tbody id="films-tbody"><tr><td colspan="6" style="text-align:center;padding:2rem">Loading…</td></tr></tbody></table></div></div>
+</div>
 
-        <div style="margin-top:1.25rem;text-align:center">
-          <a href="index.html" style="font-size:.85rem;color:var(--text-muted)">← Back to Website</a>
-        </div>
-      </div>
-    </div>
-  </div>
+<!-- SEASONS -->
+<div class="admin-panel" id="panel-seasons">
+<div class="settings-card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem"><h3>📺 Seasons</h3><button class="btn btn-primary btn-sm" onclick="openAddModal('season')">+ Add Season</button></div><div class="table-wrap" style="margin-top:1rem"><table class="data-table"><thead><tr><th>Film</th><th>Season</th><th>Title</th><th>Parts</th><th>Actions</th></tr></thead><tbody id="seasons-tbody"><tr><td colspan="5" style="text-align:center;padding:2rem">Loading…</td></tr></tbody></table></div></div>
+</div>
 
-  <!-- ══════════════════════════════════════════════════════
-       DASHBOARD (shown after login)
-  ══════════════════════════════════════════════════════════ -->
-  <div id="admin-dashboard" style="display:none">
+<!-- PARTS -->
+<div class="admin-panel" id="panel-parts">
+<div class="settings-card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem"><h3>▶️ Parts / Videos</h3><button class="btn btn-primary btn-sm" onclick="openAddModal('part')">+ Add Part</button></div><div style="display:flex;gap:.75rem;align-items:center;margin:1rem 0;flex-wrap:wrap"><label style="font-size:.85rem;font-weight:600">Filter:</label><select id="parts-filter-season" onchange="loadPartsTable()" style="height:44px;border:2px solid var(--border);border-radius:12px;background:var(--bg-card);color:var(--text);min-width:160px"><option value="">All seasons</option></select></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Thumb</th><th>Season</th><th>Pt#</th><th>Title</th><th>Duration</th><th>Video</th><th>Actions</th></tr></thead><tbody id="parts-tbody"><tr><td colspan="7" style="text-align:center;padding:2rem">Loading…</td></tr></tbody></table></div></div>
+</div>
 
-    <!-- Stats row -->
-    <div class="stats-grid" style="margin-bottom:2rem">
-      <div class="stat-card">
-        <div class="stat-value" id="stat-films">—</div>
-        <div class="stat-label">Total Films</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value" id="stat-seasons">—</div>
-        <div class="stat-label">Seasons</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value" id="stat-purchases">—</div>
-        <div class="stat-label">Purchases</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value" id="stat-revenue">—</div>
-        <div class="stat-label">Revenue (FCFA)</div>
-      </div>
-    </div>
+<!-- USERS + WALLET -->
+<div class="admin-panel" id="panel-users">
+<div class="settings-card"><h3>👥 Users & Wallet</h3><p style="font-size:.85rem;color:var(--text-muted)">See credits, give / remove credits, view history. Use + / - for refund or bonus.</p><div class="table-wrap" style="margin-top:1rem"><table class="data-table"><thead><tr><th>Name</th><th>Email</th><th>Credits</th><th>Joined</th><th>Actions</th></tr></thead><tbody id="users-tbody"><tr><td colspan="5" style="text-align:center;padding:2rem">Loading…</td></tr></tbody></table></div></div>
+</div>
 
-    <!-- Layout -->
-    <div class="admin-layout">
+<!-- PURCHASES -->
+<div class="admin-panel" id="panel-purchases">
+<div class="settings-card"><h3>🧾 Purchases — Film unlocks</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>User</th><th>Film</th><th>Amount</th><th>Method</th><th>Date</th></tr></thead><tbody id="purchases-tbody"><tr><td colspan="5" style="text-align:center;padding:2rem">Loading…</td></tr></tbody></table></div></div>
+</div>
 
-      <!-- Sidebar -->
-      <aside class="admin-sidebar" style="width:200px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);padding:1rem;position:sticky;top:70px;height:fit-content">
-        <p style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:.6rem;padding:.25rem .5rem">Content</p>
-        <div class="admin-nav-item active" onclick="showAdminPanel('topics',this)">🏷️ Topics</div>
-        <div class="admin-nav-item"        onclick="showAdminPanel('films',this)">🎬 Films</div>
-        <div class="admin-nav-item"        onclick="showAdminPanel('seasons',this)">📺 Seasons</div>
-        <div class="admin-nav-item"        onclick="showAdminPanel('parts',this)">▶️ Parts / Videos</div>
-        <p style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin:.875rem 0 .6rem;padding:.25rem .5rem">Data</p>
-        <div class="admin-nav-item"        onclick="showAdminPanel('purchases',this)">💳 Purchases</div>
-        <div class="admin-nav-item"        onclick="showAdminPanel('users-admin',this)">👥 Users</div>
-      </aside>
+<!-- TOPICS -->
+<div class="admin-panel" id="panel-topics">
+<div class="settings-card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem"><h3>🏷️ Topics</h3><button class="btn btn-primary btn-sm" onclick="openAddModal('topic')">+ Add Topic</button></div><div class="table-wrap" style="margin-top:1rem"><table class="data-table"><thead><tr><th>Icon</th><th>Name</th><th>Description</th><th>Actions</th></tr></thead><tbody id="topics-tbody"><tr><td colspan="4" style="text-align:center;padding:2rem">Loading…</td></tr></tbody></table></div></div>
+</div>
 
-      <!-- Main panels -->
-      <div class="admin-main">
+</div></div>
 
-        <!-- ══════════════════════════
-             PANEL: TOPICS
-        ══════════════════════════════ -->
-        <div class="admin-panel active" id="panel-topics">
-          <div class="settings-card">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem">
-              <h3 style="margin:0">🏷️ Topics</h3>
-              <button class="btn btn-primary btn-sm" onclick="toggleForm('topic-form')">+ Add Topic</button>
-            </div>
+<!-- ADD MODAL -->
+<div class="modal-overlay" id="add-modal" onclick="if(event.target===this)closeAddModal()"><div class="modal-box"><button type="button" class="modal-close" onclick="closeAddModal()"><span class="material-symbols-outlined">close</span></button><h3 style="text-align:center" id="add-modal-title">Add Film</h3><p style="text-align:center;color:var(--text-muted);font-size:.9rem;margin-bottom:1.25rem" id="add-modal-sub"></p>
+<form id="form-topic" style="display:none" onsubmit="return saveTopic(event)"><div class="form-group"><label>Name *</label><input type="text" id="topic-name" required placeholder="e.g. Action" /></div><div class="form-group"><label>Icon — Material Symbol *</label><input type="text" id="topic-icon" required placeholder="e.g. swords, favorite" /></div><div class="form-group"><label>Description</label><textarea id="topic-desc" rows="2"></textarea></div><button class="btn btn-primary btn-full">Save Topic</button></form>
+<form id="form-film" style="display:none" onsubmit="return saveFilm(event)"><div class="form-grid2"><div class="form-group"><label>Title *</label><input type="text" id="film-title" required /></div><div class="form-group"><label>Category *</label><select id="film-topic" required><option value="">Select category…</option></select></div></div><div class="form-group"><label>Description</label><textarea id="film-desc" rows="2"></textarea></div><div class="form-group"><label>Total Seasons</label><input type="number" id="film-seasons" value="1" min="1" /><p class="form-hint">Price fixed: 1 credit for whole film, all seasons.</p></div><div class="form-group"><label>Thumbnail</label><input type="file" id="film-thumb" accept="image/*" onchange="previewFilmThumb(this)" /><input type="url" id="film-thumb-url" placeholder="Or paste image URL…" style="margin-top:.5rem" /><img id="film-thumb-preview" src="" style="display:none;margin-top:.5rem;height:80px;border-radius:8px;object-fit:cover" /></div><button class="btn btn-primary btn-full">Save Film</button></form>
+<form id="form-season" style="display:none" onsubmit="return saveSeason(event)"><div class="form-grid2"><div class="form-group"><label>Film *</label><select id="season-film" required><option value="">Select film…</option></select></div><div class="form-group"><label>Season Number *</label><input type="number" id="season-number" required min="1" value="1" /></div></div><div class="form-grid2"><div class="form-group"><label>Season Title</label><input type="text" id="season-title" placeholder="e.g. The Beginning" /></div><div class="form-group"><label>Description</label><input type="text" id="season-desc" /></div></div><label style="display:flex;align-items:center;gap:.6rem;font-weight:600;margin-bottom:.75rem"><input type="checkbox" id="season-attach-video" onchange="toggleSeasonVideo(this)" style="width:16px;height:16px" /> Also add Part 1 video now (Part 1 is always FREE)</label><div id="season-video-section" style="display:none"><div class="form-group"><label>Part 1 Title</label><input type="text" id="season-part1-title" placeholder="e.g. Episode 1" /></div><div class="form-group"><label>Video</label><input type="file" id="season-video-file" accept="video/*" /><input type="url" id="season-video-url" placeholder="Or paste Drive / MP4 link…" style="margin-top:.5rem" /></div></div><button class="btn btn-primary btn-full">Save Season</button></form>
+<form id="form-part" style="display:none" onsubmit="return savePart(event)"><div class="form-grid2"><div class="form-group"><label>Season *</label><select id="part-season" required><option value="">Select season…</option></select></div><div class="form-group"><label>Part Number *</label><input type="number" id="part-number" required min="1" value="1" /></div></div><div class="form-grid2"><div class="form-group"><label>Title *</label><input type="text" id="part-title" required /></div><div class="form-group"><label>Duration (seconds)</label><input type="number" id="part-duration" min="0" value="0" /></div></div><div class="form-group"><label>Description</label><textarea id="part-desc" rows="2"></textarea></div><div class="form-group"><label>Video *</label><input type="file" id="part-video" accept="video/*" /><input type="url" id="part-video-url" placeholder="Or paste Drive / MP4 link…" style="margin-top:.5rem" /><p class="form-hint">Drive: set file to Anyone with link can view.</p></div><div class="form-group"><label>Thumbnail (optional)</label><input type="file" id="part-thumb" accept="image/*" /><input type="url" id="part-thumb-url" placeholder="Or paste thumbnail URL…" style="margin-top:.5rem" /></div><button class="btn btn-primary btn-full">Save Part</button></form>
+</div></div>
 
-            <div id="topic-form" class="form-box" style="display:none">
-              <h4>➕ New Topic</h4>
-              <form onsubmit="saveTopic(event)">
-                <div class="admin-form-grid">
-                  <div class="form-group">
-                    <label>Name *</label>
-                    <input type="text" id="topic-name" required placeholder="e.g. Action" />
-                  </div>
-                  <div class="form-group">
-                    <label>Icon (emoji) *</label>
-                    <input type="text" id="topic-icon" required placeholder="e.g. ⚔️" maxlength="4" />
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label>Description</label>
-                  <textarea id="topic-desc" rows="2" placeholder="Short description…"></textarea>
-                </div>
-                <div style="display:flex;gap:.75rem">
-                  <button type="submit" class="btn btn-primary">Save Topic</button>
-                  <button type="button" class="btn btn-outline" onclick="toggleForm('topic-form')">Cancel</button>
-                </div>
-              </form>
-            </div>
+<div class="player-modal" id="player-modal"><div class="player-header"><button type="button" class="player-close" onclick="closePlayer()"><span class="material-symbols-outlined">close</span></button><h4 id="player-title">Loading…</h4></div><div class="player-video-wrap"><video id="main-video" controls preload="metadata" playsinline style="display:none"></video><iframe id="player-iframe" allow="autoplay; encrypted-media" allowfullscreen style="display:none"></iframe></div></div>
 
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead><tr><th>Icon</th><th>Name</th><th>Description</th><th>Actions</th></tr></thead>
-                <tbody id="topics-tbody"><tr><td colspan="4" style="text-align:center;padding:2rem;color:var(--text-muted)">Loading…</td></tr></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- ══════════════════════════
-             PANEL: FILMS
-        ══════════════════════════════ -->
-        <div class="admin-panel" id="panel-films">
-          <div class="settings-card">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem">
-              <h3 style="margin:0">🎬 Films</h3>
-              <button class="btn btn-primary btn-sm" onclick="toggleForm('film-form')">+ Add Film</button>
-            </div>
-
-            <div id="film-form" class="form-box" style="display:none">
-              <h4>➕ New Film</h4>
-              <form onsubmit="saveFilm(event)">
-                <div class="admin-form-grid">
-                  <div class="form-group">
-                    <label>Title *</label>
-                    <input type="text" id="film-title" required placeholder="Film title" />
-                  </div>
-                  <div class="form-group">
-                    <label>Topic *</label>
-                    <select id="film-topic" required>
-                      <option value="">Select topic…</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label>Description</label>
-                  <textarea id="film-desc" rows="2" placeholder="Short description of the series…"></textarea>
-                </div>
-                <div class="admin-form-grid">
-                  <div class="form-group">
-                    <label>Total Seasons</label>
-                    <input type="number" id="film-seasons" value="1" min="1" />
-                  </div>
-                  <div class="form-group">
-                    <label>Price per Season (FCFA)</label>
-                    <input type="number" id="film-price" value="500" min="100" />
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label>Thumbnail Image</label>
-                  <div class="drop-zone" id="film-thumb-zone" onclick="document.getElementById('film-thumb').click()"
-                       ondragover="handleDrag(event,this)" ondragleave="handleDragLeave(this)" ondrop="handleFilmThumbDrop(event,this)">
-                    <input type="file" id="film-thumb" accept="image/*" onchange="previewFilmThumb(this)" />
-                    <div class="drop-icon">🖼️</div>
-                    <p><strong>Click to upload</strong> or drag & drop</p>
-                    <p>PNG, JPG, WEBP — max 2 MB</p>
-                  </div>
-                  <img id="film-thumb-preview" src="" alt="" style="display:none;margin-top:.75rem;height:80px;border-radius:var(--r-sm);object-fit:cover" />
-                  <p class="form-hint" style="margin-top:.4rem">Or paste an image URL:</p>
-                  <input type="url" id="film-thumb-url" placeholder="https://example.com/image.jpg" />
-                </div>
-                <div style="display:flex;gap:.75rem">
-                  <button type="submit" class="btn btn-primary">💾 Save Film</button>
-                  <button type="button" class="btn btn-outline" onclick="toggleForm('film-form')">Cancel</button>
-                </div>
-              </form>
-            </div>
-
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead><tr><th>Thumb</th><th>Title</th><th>Topic</th><th>Seasons</th><th>Price</th><th>Actions</th></tr></thead>
-                <tbody id="films-tbody"><tr><td colspan="6" style="text-align:center;padding:2rem;color:var(--text-muted)">Loading…</td></tr></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- ══════════════════════════
-             PANEL: SEASONS
-        ══════════════════════════════ -->
-        <div class="admin-panel" id="panel-seasons">
-          <div class="settings-card">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem">
-              <h3 style="margin:0">📺 Seasons</h3>
-              <button class="btn btn-primary btn-sm" onclick="toggleForm('season-form')">+ Add Season</button>
-            </div>
-
-            <div id="season-form" class="form-box" style="display:none">
-              <h4>➕ New Season</h4>
-
-              <!-- ── Season WITH video (upload a video AS the season) ── -->
-              <div style="background:var(--primary-xlight);border:1px solid var(--primary-light);border-radius:var(--r-md);padding:1rem;margin-bottom:1.25rem;font-size:.875rem">
-                <strong>💡 Two ways to add video content:</strong><br/>
-                <span style="color:var(--text-muted)">
-                  1. <strong>Add a Season</strong> (with metadata only) → then add individual Parts/Videos inside it.<br/>
-                  2. <strong>Add a Season + Upload Video directly</strong> → this creates the season AND adds the video as Part 1 automatically.
-                </span>
-              </div>
-
-              <form onsubmit="saveSeason(event)">
-                <div class="admin-form-grid">
-                  <div class="form-group">
-                    <label>Film *</label>
-                    <select id="season-film" required>
-                      <option value="">Select film…</option>
-                    </select>
-                  </div>
-                  <div class="form-group">
-                    <label>Season Number *</label>
-                    <input type="number" id="season-number" required min="1" value="1" />
-                  </div>
-                </div>
-                <div class="admin-form-grid">
-                  <div class="form-group">
-                    <label>Season Title</label>
-                    <input type="text" id="season-title" placeholder="e.g. The Beginning" />
-                  </div>
-                  <div class="form-group">
-                    <label>Description</label>
-                    <input type="text" id="season-desc" placeholder="Brief description…" />
-                  </div>
-                </div>
-
-                <!-- Optional: attach a video directly to this season as Part 1 -->
-                <div style="border-top:1px solid var(--border);margin-top:1rem;padding-top:1rem">
-                  <label style="display:flex;align-items:center;gap:.6rem;cursor:pointer;font-weight:600;margin-bottom:.75rem">
-                    <input type="checkbox" id="season-attach-video" onchange="toggleSeasonVideo(this)" style="width:16px;height:16px" />
-                    📹 Also upload a video as Part 1 of this season
-                  </label>
-
-                  <div id="season-video-section" style="display:none">
-                    <div class="form-group">
-                      <label>Part 1 Title</label>
-                      <input type="text" id="season-part1-title" placeholder="e.g. Episode 1" />
-                    </div>
-                    <div class="form-group">
-                      <label>Video File *</label>
-                      <div class="drop-zone" id="season-video-zone"
-                           onclick="document.getElementById('season-video-file').click()"
-                           ondragover="handleDrag(event,this)" ondragleave="handleDragLeave(this)"
-                           ondrop="handleSeasonVideoDrop(event,this)">
-                        <input type="file" id="season-video-file" accept="video/*" onchange="onSeasonVideoSelected(this)" />
-                        <div class="drop-icon">🎬</div>
-                        <p><strong>Click to choose video</strong> or drag & drop</p>
-                        <p>MP4, WEBM, MOV — any size</p>
-                      </div>
-                      <div id="season-video-selected" style="display:none;margin-top:.6rem;padding:.75rem;background:var(--bg-secondary);border-radius:var(--r-sm);font-size:.875rem">
-                        📎 <span id="season-video-filename"></span>
-                        <span id="season-video-size" style="color:var(--text-muted);margin-left:.5rem"></span>
-                      </div>
-                    </div>
-                    <div class="form-group">
-                      <label>Or paste Video URL</label>
-                      <input type="url" id="season-video-url" placeholder="https://… (YouTube embed, Supabase URL, etc.)" />
-                    </div>
-                    <div class="upload-progress-wrap" id="season-upload-progress">
-                      <div class="upload-progress-bar">
-                        <div class="upload-progress-fill" id="season-upload-fill"></div>
-                      </div>
-                      <div class="upload-status" id="season-upload-status">Preparing upload…</div>
-                    </div>
-                  </div>
-                </div>
-
-                <div style="display:flex;gap:.75rem;margin-top:1.25rem">
-                  <button type="submit" class="btn btn-primary">💾 Save Season</button>
-                  <button type="button" class="btn btn-outline" onclick="toggleForm('season-form')">Cancel</button>
-                </div>
-              </form>
-            </div>
-
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead>
-                  <tr><th>Film</th><th>Season</th><th>Title</th><th>Parts</th><th>Actions</th></tr>
-                </thead>
-                <tbody id="seasons-tbody">
-                  <tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--text-muted)">Loading…</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- ══════════════════════════
-             PANEL: PARTS / VIDEOS
-        ══════════════════════════════ -->
-        <div class="admin-panel" id="panel-parts">
-          <div class="settings-card">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem">
-              <h3 style="margin:0">▶️ Parts / Videos</h3>
-              <button class="btn btn-primary btn-sm" onclick="toggleForm('part-form')">+ Add Part</button>
-            </div>
-
-            <div id="part-form" class="form-box" style="display:none">
-              <h4>➕ New Part / Video Episode</h4>
-
-              <div class="admin-form-grid">
-                <div class="form-group">
-                  <label>Season *</label>
-                  <select id="part-season" required>
-                    <option value="">Select season…</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label>Part Number *</label>
-                  <input type="number" id="part-number" required min="1" value="1" />
-                </div>
-              </div>
-
-              <div class="admin-form-grid">
-                <div class="form-group">
-                  <label>Title *</label>
-                  <input type="text" id="part-title" required placeholder="e.g. The First Encounter" />
-                </div>
-                <div class="form-group">
-                  <label>Duration (seconds)</label>
-                  <input type="number" id="part-duration" min="0" value="0" placeholder="e.g. 300 = 5 min" />
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label>Description</label>
-                <textarea id="part-desc" rows="2" placeholder="Brief episode description…"></textarea>
-              </div>
-
-              <!-- Video: Upload tabs -->
-              <div class="form-group">
-                <label style="margin-bottom:.75rem;display:block">🎬 Video Source *</label>
-                <div class="upload-tabs" role="tablist">
-                  <button type="button" class="upload-tab active" onclick="switchUploadTab('upload',this)" role="tab">📤 Upload File</button>
-                  <button type="button" class="upload-tab"        onclick="switchUploadTab('url',this)"    role="tab">🔗 Paste URL</button>
-                </div>
-
-                <!-- Tab: Upload -->
-                <div class="upload-tab-panel active" id="tab-upload">
-                  <div class="drop-zone" id="video-drop-zone"
-                       onclick="document.getElementById('part-video').click()"
-                       ondragover="handleDrag(event,this)"
-                       ondragleave="handleDragLeave(this)"
-                       ondrop="handleVideoDrop(event,this)">
-                    <input type="file" id="part-video" accept="video/*" onchange="onVideoFileSelected(this)" />
-                    <div class="drop-icon">🎬</div>
-                    <p><strong>Click to choose a video</strong> or drag & drop here</p>
-                    <p>MP4, WEBM, MOV — stored in Supabase Storage</p>
-                  </div>
-                  <div id="video-selected-info" style="display:none;margin-top:.6rem;padding:.75rem;background:var(--bg-secondary);border-radius:var(--r-sm);font-size:.875rem">
-                    📎 <span id="video-filename"></span>
-                    <span id="video-filesize" style="color:var(--text-muted);margin-left:.5rem"></span>
-                  </div>
-                  <div class="upload-progress-wrap" id="video-upload-progress">
-                    <div class="upload-progress-bar">
-                      <div class="upload-progress-fill" id="video-upload-fill"></div>
-                    </div>
-                    <div class="upload-status" id="video-upload-status">Uploading…</div>
-                  </div>
-                </div>
-
-                <!-- Tab: URL -->
-                <div class="upload-tab-panel" id="tab-url">
-                  <div class="form-group" style="margin:0">
-                    <input type="url" id="part-video-url" placeholder="https://… (Supabase Storage, YouTube embed, MP4 direct link)" />
-                    <p class="form-hint">Paste a direct MP4 URL or a Supabase Storage public URL.</p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Thumbnail -->
-              <div class="form-group">
-                <label>🖼️ Thumbnail (optional)</label>
-                <div style="display:flex;gap:.75rem;flex-wrap:wrap;align-items:flex-start">
-                  <div class="drop-zone" style="flex:1;min-width:200px"
-                       onclick="document.getElementById('part-thumb').click()"
-                       ondragover="handleDrag(event,this)" ondragleave="handleDragLeave(this)"
-                       ondrop="handleThumbDrop(event,this)">
-                    <input type="file" id="part-thumb" accept="image/*" onchange="onThumbSelected(this)" />
-                    <div class="drop-icon" style="font-size:1.5rem">🖼️</div>
-                    <p style="font-size:.8rem"><strong>Upload image</strong></p>
-                  </div>
-                  <img id="part-thumb-preview" src="" alt=""
-                       style="display:none;width:120px;height:72px;border-radius:var(--r-sm);object-fit:cover;border:2px solid var(--border)" />
-                </div>
-                <input type="url" id="part-thumb-url" placeholder="Or paste thumbnail URL…" style="margin-top:.5rem" />
-              </div>
-
-              <div style="display:flex;gap:.75rem">
-                <button type="submit" class="btn btn-primary btn-lg" onclick="savePart(event)">
-                  💾 Save Part / Video
-                </button>
-                <button type="button" class="btn btn-outline" onclick="toggleForm('part-form')">Cancel</button>
-              </div>
-            </div>
-
-            <!-- Filter by season -->
-            <div style="display:flex;gap:.75rem;align-items:center;margin-bottom:1rem;flex-wrap:wrap">
-              <label style="font-size:.875rem;font-weight:600">Filter:</label>
-              <select id="parts-filter-season" onchange="loadPartsTable()"
-                      style="padding:.45rem .875rem;border:2px solid var(--border);border-radius:var(--r-md);font-size:.875rem;background:var(--bg-card);color:var(--text)">
-                <option value="">All seasons</option>
-              </select>
-            </div>
-
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead>
-                  <tr><th>Thumb</th><th>Season</th><th>Pt#</th><th>Title</th><th>Duration</th><th>Video</th><th>Actions</th></tr>
-                </thead>
-                <tbody id="parts-tbody">
-                  <tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--text-muted)">Loading…</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- ══════════════════════════
-             PANEL: PURCHASES
-        ══════════════════════════════ -->
-        <div class="admin-panel" id="panel-purchases">
-          <div class="settings-card">
-            <h3>💳 All Purchases</h3>
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead><tr><th>User</th><th>Film</th><th>Season</th><th>Amount</th><th>Status</th><th>MoMo #</th><th>Date</th></tr></thead>
-                <tbody id="purchases-admin-tbody">
-                  <tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--text-muted)">Loading…</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- ══════════════════════════
-             PANEL: USERS
-        ══════════════════════════════ -->
-        <div class="admin-panel" id="panel-users-admin">
-          <div class="settings-card">
-            <h3>👥 Registered Users</h3>
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead><tr><th>Name</th><th>Email</th><th>Language</th><th>Joined</th></tr></thead>
-                <tbody id="users-admin-tbody">
-                  <tr><td colspan="4" style="text-align:center;padding:2rem;color:var(--text-muted)">Loading…</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-      </div><!-- /admin-main -->
-    </div><!-- /admin-layout -->
-  </div><!-- /admin-dashboard -->
-</div><!-- /container -->
+<footer class="footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><div class="nav-logo"><span class="logo-icon material-symbols-outlined">play_arrow</span> AI Flix CM</div><p>Cameroon's premier AI-generated video streaming platform.</p></div><div class="footer-col"><h4>Platform</h4><a href="services.html">Browse Series</a><a href="index.html">Home</a></div><div class="footer-col"><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a></div><div class="footer-col"><h4>Support</h4><a href="https://wa.me/237683329891" target="_blank" rel="noopener">WhatsApp</a></div></div><div class="footer-bottom"><span>© 2026 AI Flix Cameroon.</span></div></div></footer>
 
 <div id="toast-container"></div>
-
-<!-- ── SCRIPTS ────────────────────────────────────────────── -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
 <script src="supabase.js"></script>
 <script src="script.js"></script>
-
 <script>
-/* ══════════════════════════════════════════════════════════════
-   Admin Panel — Full Logic
-   Login: michaeljuniorbrice@gmail.com (password set in Supabase)
-   Works offline for browsing; requires connection to save.
-   ══════════════════════════════════════════════════════════════ */
-
-// ── Admin identity (email only — password is NEVER stored client-side) ──
-const ADMIN_EMAIL       = 'michaeljuniorbrice@gmail.com';
-const ADMIN_SESSION_KEY = 'aiflix_admin_session';
-
-let adminUser      = null;
-let _supabaseReady = false;
-let _isOnline      = navigator.onLine;
-
-let adminUser      = null;
-let _supabaseReady = false;
-let _isOnline      = navigator.onLine;
-
-// ── Offline detection ────────────────────────────────────────
-window.addEventListener('online',  () => { _isOnline = true;  document.getElementById('offline-banner').style.display = 'none'; });
-window.addEventListener('offline', () => { _isOnline = false; document.getElementById('offline-banner').style.display = 'block'; });
-if (!_isOnline) document.getElementById('offline-banner').style.display = 'block';
-
-// ── Boot ─────────────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', async () => {
-  // Apply saved theme
-  const theme = localStorage.getItem('aiflix_theme') || 'light';
-  document.documentElement.setAttribute('data-theme', theme);
-
-  try {
-    if (typeof supabase !== 'undefined' && supabase) {
-      _supabaseReady = true;
-      const { data: { user } } = await supabase.auth.getUser();
-      adminUser = user;
-    }
-  } catch(e) { console.warn('Supabase unavailable:', e.message); }
-
-  // Check local admin session (used when Supabase not configured)
-  if (!adminUser) {
-    const localSession = sessionStorage.getItem(ADMIN_SESSION_KEY);
-    if (localSession === ADMIN_EMAIL) {
-      adminUser = { email: ADMIN_EMAIL, id: 'local-admin' };
-    }
-  }
-
-  if (adminUser) {
-    showDashboard();
-  }
+const CFG = window.APP_CONFIG || {ADMIN_EMAIL:'michaeljuniorbrice@gmail.com',TOPUP_AMOUNT_FCFA:500,CREDITS_PER_TOPUP:5,FILM_PRICE_CREDITS:1,CREDIT_VALUE_FCFA:100,CURRENCY:'FCFA',FREE_PART_NUMBER:1};
+const ADMIN_EMAIL = CFG.ADMIN_EMAIL;
+const ADMIN_SESSION_KEY='aiflix_admin_session';
+let adminUser=null,_isOnline=navigator.onLine;
+function getSB(){return window.supabaseClient||null}
+function toggleMenu(e){if(e)e.stopPropagation();var m=document.getElementById('mobile-menu'),h=document.getElementById('hamburger');if(!m)return;if(m.classList.contains('open'))closeMenu();else{m.classList.add('open');if(h)h.classList.add('open')}}
+function closeMenu(){var m=document.getElementById('mobile-menu'),h=document.getElementById('hamburger');if(m)m.classList.remove('open');if(h)h.classList.remove('open')}
+document.addEventListener('click',function(e){var m=document.getElementById('mobile-menu'),h=document.getElementById('hamburger');if(!m||!m.classList.contains('open'))return;if(!m.contains(e.target)&&h&&!h.contains(e.target))closeMenu()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeMenu();closeAddModal();closePlayer()}});
+window.addEventListener('online',()=>{_isOnline=true;document.getElementById('offline-banner').style.display='none'});
+window.addEventListener('offline',()=>{_isOnline=false;document.getElementById('offline-banner').style.display='block'});
+if(!_isOnline)document.getElementById('offline-banner').style.display='block';
+document.addEventListener('DOMContentLoaded',async()=>{
+  document.documentElement.setAttribute('data-theme',localStorage.getItem('aiflix_theme')||'light');
+  document.getElementById('hero-subtitle').textContent='1 film = '+CFG.FILM_PRICE_CREDITS+' credit ('+CFG.CREDIT_VALUE_FCFA+' '+CFG.CURRENCY+') • Top-up '+CFG.TOPUP_AMOUNT_FCFA+' '+CFG.CURRENCY+' = '+CFG.CREDITS_PER_TOPUP+' credits';
+  document.getElementById('admin-login-email-label').textContent=ADMIN_EMAIL;
+  const sb=getSB(); if(sb){ try{const {data}=await sb.auth.getUser(); if(data&&data.user) adminUser=data.user;}catch(e){} }
+  if(!adminUser && sessionStorage.getItem(ADMIN_SESSION_KEY)===ADMIN_EMAIL) adminUser={email:ADMIN_EMAIL,id:'local-admin'};
+  if(adminUser && adminUser.email.toLowerCase()===ADMIN_EMAIL.toLowerCase()) showDashboard();
+  if(sb&&sb.auth) sb.auth.onAuthStateChange((ev,s)=>{var u=s&&s.user?s.user:null; if(u&&u.email.toLowerCase()===ADMIN_EMAIL.toLowerCase()){adminUser=u; showDashboard();}});
 });
-
-// ── Auth ─────────────────────────────────────────────────────
-async function adminLogin(e) {
-  e.preventDefault();
-  const email  = document.getElementById('admin-email-input').value.trim().toLowerCase();
-  const pass   = document.getElementById('admin-pass-input').value;
-  const btn    = document.getElementById('login-btn');
-  const errBox = document.getElementById('login-error');
-
-  errBox.style.display = 'none';
-
-  // ── Basic client-side validation ──
-  if (!email || !pass) {
-    errBox.textContent = '❌ Please enter your email and password.';
-    errBox.style.display = 'block';
-    return;
-  }
-
-  // ── Only the admin email is allowed ──
-  if (email !== ADMIN_EMAIL) {
-    errBox.textContent = '❌ This panel is restricted to the site administrator.';
-    errBox.style.display = 'block';
-    return;
-  }
-
-  btn.disabled = true;
-  btn.textContent = '⏳ Signing in…';
-
-  // ── Authenticate via Supabase (the only real gate) ──
-  if (!supabase || !_isOnline) {
-    // Offline: allow access only if a valid session was already set
-    const localSession = sessionStorage.getItem(ADMIN_SESSION_KEY);
-    if (localSession === ADMIN_EMAIL) {
-      adminUser = { email: ADMIN_EMAIL, id: 'local-admin' };
-      btn.disabled = false; btn.textContent = '🔑 Sign In to Admin';
-      showDashboard();
-      return;
+async function adminLogin(e){if(e)e.preventDefault();var email=document.getElementById('login-email').value.trim().toLowerCase(),pass=document.getElementById('login-password').value,btn=document.getElementById('login-btn'),err=document.getElementById('login-error');err.style.display='none';if(!email||!pass){err.textContent='Enter email and password.';err.style.display='block';return false}if(email!==ADMIN_EMAIL.toLowerCase()){err.textContent='Admin only.';err.style.display='block';return false}btn.disabled=true;btn.textContent='Signing in…';var sb=getSB();try{var res=await sb.auth.signInWithPassword({email,password:pass});btn.disabled=false;btn.textContent='Sign In to Admin';if(res.error){err.textContent=res.error.message;err.style.display='block';return false}if(res.data.user.email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){await sb.auth.signOut();err.textContent='Admin only.';err.style.display='block';return false}adminUser=res.data.user;sessionStorage.setItem(ADMIN_SESSION_KEY,adminUser.email);showDashboard();return false}catch(er){btn.disabled=false;btn.textContent='Sign In to Admin';err.textContent=er.message;err.style.display='block';return false}}
+function showDashboard(){document.getElementById('admin-login-section').style.display='none';document.getElementById('admin-dashboard').style.display='';document.getElementById('admin-email-display').textContent=adminUser.email;document.getElementById('logout-btn').style.display='';var av=document.getElementById('nav-avatar');if(av){av.style.display='block';av.src='https://ui-avatars.com/api/?name='+encodeURIComponent(adminUser.email)+'&background=1976D2&color=fff'}loadStats();loadClaims();loadFilmsTable();loadSeasonsTable();}
+async function adminLogout(){sessionStorage.removeItem(ADMIN_SESSION_KEY);var sb=getSB();if(sb){try{await sb.auth.signOut()}catch(e){}}adminUser=null;document.getElementById('admin-login-section').style.display='';document.getElementById('admin-dashboard').style.display='none';document.getElementById('logout-btn').style.display='none';if(typeof showToast!=='undefined')showToast('Signed out.','info')}
+/* TABS */
+function switchTab(tab){document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.admin-panel').forEach(p=>p.classList.remove('active'));var el=document.getElementById('panel-'+tab);if(el)el.classList.add('active');var m={claims:loadClaims,films:loadFilmsTable,seasons:loadSeasonsTable,parts:loadPartsTable,users:loadUsersTable,purchases:loadPurchasesTable,topics:loadTopicsTable};if(m[tab])m[tab]();if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+function requireOnline(){if(!_isOnline){showToast("You're offline.",'error');return false}if(!getSB()){showToast('Supabase not configured.','warning');return false}return true}
+async function loadStats(){var sb=getSB();if(!sb)return;try{var f=await sb.from('films').select('id',{count:'exact',head:true});var u=await sb.from('users').select('id',{count:'exact',head:true});var pend=await sb.from('payment_claims').select('id',{count:'exact',head:true}).eq('status','PENDING');var rev=await sb.from('payment_claims').select('amount').eq('status','APPROVED');document.getElementById('stat-films').textContent=f.count??0;document.getElementById('stat-users').textContent=u.count??0;document.getElementById('stat-pending').textContent=pend.count??0;document.getElementById('stat-revenue').textContent=(rev.data||[]).reduce((a,r)=>a+(r.amount||0),0).toLocaleString();var dot=document.getElementById('claims-dot');if(dot)dot.style.display=(pend.count>0)?'inline-block':'none';}catch(e){}}
+/* ── CLAIMS: Top-up = +5 credits ── */
+async function loadClaims(){var wrap=document.getElementById('claims-list'),sb=getSB();if(!sb){wrap.innerHTML='Supabase not configured.';return}wrap.innerHTML='<p style="text-align:center;color:var(--text-muted)">Loading…</p>';var res=await sb.from('payment_claims').select('*').order('created_at',{ascending:false}).limit(60);var data=res.data||[];if(!data.length){wrap.innerHTML='<p style="text-align:center;color:var(--text-muted);padding:1rem">No claims yet.</p>';return}wrap.innerHTML=data.map(c=>{var isTopup=(c.claim_type==='TOPUP'||!c.claim_type);var label=isTopup?'💰 TOP-UP '+CFG.TOPUP_AMOUNT_FCFA+' '+CFG.CURRENCY+' = +'+CFG.CREDITS_PER_TOPUP+' credits':'🎬 FILM: '+(c.film_title||'Film');return '<div class="claim-card '+(c.status==='PENDING'?'pending':'approved')+'"><div style="display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap"><div><strong>'+label+'</strong><br/><span style="font-size:.85rem;color:var(--text-muted)">'+(c.user_email||c.phone||'—')+' • MoMo: '+(c.phone||'—')+' • Trans: <b>'+(c.trans_id||'—')+'</b> • '+formatDate(c.created_at)+'</span></div><span class="badge '+(c.status==='PENDING'?'badge-accent':c.status==='APPROVED'?'badge-success':'badge-accent')+'">'+c.status+'</span></div>'+(c.status==='PENDING'?'<div class="row-actions" style="margin-top:.75rem"><button class="btn btn-sm btn-primary" onclick="approveClaim(\''+c.id+'\')">✅ Approve + Add Credits</button><button class="btn btn-sm btn-outline" style="color:#c62828;border-color:#ef9a9a" onclick="rejectClaim(\''+c.id+'\')">Reject</button></div>':'')+'</div>'}).join('')}
+async function approveClaim(claimId){
+  if(!requireOnline())return;
+  if(!confirm('Have you checked this Transaction ID on Fapshi? Approve = user gets +'+CFG.CREDITS_PER_TOPUP+' credits.'))return;
+  var sb=getSB();
+  var {data:claim}=await sb.from('payment_claims').select('*').eq('id',claimId).maybeSingle();
+  if(!claim||claim.status!=='PENDING'){showToast('Claim already handled.','info');loadClaims();return}
+  try{
+    if(claim.claim_type==='TOPUP' || !claim.claim_type){
+      // TOP-UP: add credits via supabase.js helper
+      if(typeof topupCreditsForUser==='function'){ await topupCreditsForUser(claim.user_id, claim.trans_id); }
+      else { var {data:u}=await sb.from('users').select('credits').eq('id',claim.user_id).maybeSingle(); await sb.from('users').update({credits:(u?.credits||0)+CFG.CREDITS_PER_TOPUP}).eq('id',claim.user_id); }
+    } else {
+      // OLD FILM claim: create purchase row
+      await sb.from('purchases').insert({user_id:claim.user_id, film_id:claim.film_id, amount:CFG.LEGACY_FILM_PRICE_FCFA||500, payment_status:'success', payment_method:'FAPSHI'});
     }
-    errBox.textContent = '⚠️ You\'re offline. Connect to the internet to sign in.';
-    errBox.style.display = 'block';
-    btn.disabled = false; btn.textContent = '🔑 Sign In to Admin';
-    return;
-  }
-
-  try {
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password: pass });
-    btn.disabled = false; btn.textContent = '🔑 Sign In to Admin';
-
-    if (error) {
-      errBox.textContent = '❌ ' + error.message;
-      errBox.style.display = 'block';
-      return;
-    }
-
-    if (data.user.email !== ADMIN_EMAIL) {
-      await supabase.auth.signOut();
-      errBox.textContent = '❌ You do not have admin access.';
-      errBox.style.display = 'block';
-      return;
-    }
-
-    adminUser = data.user;
-    sessionStorage.setItem(ADMIN_SESSION_KEY, adminUser.email);
-    showDashboard();
-  } catch (err) {
-    btn.disabled = false; btn.textContent = '🔑 Sign In to Admin';
-    errBox.textContent = '❌ Login failed: ' + err.message;
-    errBox.style.display = 'block';
-  }
+    await sb.from('payment_claims').update({status:'APPROVED'}).eq('id',claimId);
+    showToast('Approved! +'+CFG.CREDITS_PER_TOPUP+' credits added.','success');
+  }catch(e){showToast(e.message,'error')}
+  loadClaims(); loadStats(); loadUsersTable();
 }
-
-function showDashboard() {
-  document.getElementById('admin-login-section').style.display  = 'none';
-  document.getElementById('admin-dashboard').style.display      = '';
-  document.getElementById('admin-email-display').textContent    = adminUser.email;
-  document.getElementById('logout-btn').style.display           = '';
-  loadStats();
-  loadTopicsTable();
+async function rejectClaim(claimId){if(!confirm('Reject this claim? No credits will be added.'))return;await getSB().from('payment_claims').update({status:'REJECTED'}).eq('id',claimId);showToast('Rejected.','info');loadClaims();loadStats()}
+/* ── FILMS / SEASONS / PARTS / TOPICS ── */
+var ADD_TITLES={film:['Add Film','Create a film first. Price: 1 credit, all seasons.'],season:['Add Season','Pick a film, set Season number.'],part:['Add Part / Video','Pick a season. Part 1 is always FREE.'],topic:['Add Topic','Create a category.']};
+function openAddModal(type,prefill){var t=ADD_TITLES[type];document.getElementById('add-modal-title').textContent=t[0];document.getElementById('add-modal-sub').textContent=t[1];['topic','film','season','part'].forEach(x=>{document.getElementById('form-'+x).style.display=(x===type)?'':'none'});document.getElementById('add-modal').classList.add('open');document.body.classList.add('modal-open');if(prefill&&prefill.filmId)setTimeout(()=>{var s=document.getElementById('season-film');if(s)s.value=prefill.filmId},100);if(prefill&&prefill.seasonId)setTimeout(()=>{var s=document.getElementById('part-season');if(s)s.value=prefill.seasonId},100)}
+function closeAddModal(){document.getElementById('add-modal').classList.remove('open');document.body.classList.remove('modal-open')}
+function previewFilmThumb(input){var p=document.getElementById('film-thumb-preview');if(input.files[0]){p.src=URL.createObjectURL(input.files[0]);p.style.display='block'}}
+async function saveTopic(e){if(e)e.preventDefault();if(!requireOnline())return false;var res=await getSB().from('topics').insert({name:document.getElementById('topic-name').value.trim(),icon:document.getElementById('topic-icon').value.trim(),description:document.getElementById('topic-desc').value.trim()||null});if(res.error){showToast(res.error.message,'error');return false}showToast('Topic created!','success');e.target.reset();closeAddModal();await loadTopicsTable();return false}
+async function loadTopicsTable(){var tb=document.getElementById('topics-tbody'),sb=getSB();tb.innerHTML='<tr><td colspan="4" style="text-align:center;padding:1rem">Loading…</td></tr>';var res=await sb.from('topics').select('*').order('sort_order');var data=res.data||[];if(!data.length)tb.innerHTML='<tr><td colspan="4" style="text-align:center;padding:1rem;color:var(--text-muted)">No topics yet.</td></tr>';else tb.innerHTML=data.map(t=>'<tr><td><span class="material-symbols-outlined">'+(t.icon||'label')+'</span></td><td><strong>'+t.name+'</strong></td><td>'+(t.description||'—')+'</td><td><button class="btn btn-sm btn-outline" style="color:#c62828;border-color:#ef9a9a" onclick="deleteTopic(\''+t.id+'\')">Delete</button></td></tr>').join('');var ft=document.getElementById('film-topic');if(ft)ft.innerHTML='<option value="">Select category…</option>'+data.map(t=>'<option value="'+t.id+'">'+t.name+'</option>').join('')}
+async function deleteTopic(id){if(!confirm('Delete topic?'))return;await getSB().from('topics').delete().eq('id',id);showToast('Deleted.','success');await loadTopicsTable()}
+async function loadFilmsTable(){var tb=document.getElementById('films-tbody'),sb=getSB();tb.innerHTML='<tr><td colspan="6" style="text-align:center;padding:1rem">Loading…</td></tr>';var res=await sb.from('films').select('*,topics(name,icon)').order('created_at',{ascending:false});var data=res.data||[];if(!data.length)tb.innerHTML='<tr><td colspan="6" style="text-align:center;padding:1rem;color:var(--text-muted)">No films yet.</td></tr>';else tb.innerHTML=data.map(f=>'<tr><td><img src="'+(f.thumbnail_url||'https://placehold.co/60x36/1976D2/fff?text=Film')+'" /></td><td><strong>'+f.title+'</strong></td><td>'+(f.topics?.name||'—')+'</td><td>'+(f.total_seasons||1)+'</td><td><strong>1 credit</strong></td><td><div class="row-actions"><button class="btn btn-sm btn-primary" onclick="openAddModal(\'season\',{filmId:\''+f.id+'\'})">+ Season</button><button class="btn btn-sm btn-outline" style="color:#c62828;border-color:#ef9a9a" onclick="deleteFilm(\''+f.id+'\',\''+(f.title||'').replace(/\'/g,"\\'")+'\')">Delete</button></div></td></tr>').join('');var sel=document.getElementById('season-film');if(sel)sel.innerHTML='<option value="">Select film…</option>'+data.map(f=>'<option value="'+f.id+'">'+f.title+'</option>').join('')}
+async function saveFilm(e){if(e)e.preventDefault();if(!requireOnline())return false;var title=document.getElementById('film-title').value.trim(),topic_id=document.getElementById('film-topic').value,desc=document.getElementById('film-desc').value.trim(),seasons=parseInt(document.getElementById('film-seasons').value)||1;if(!title||!topic_id){showToast('Title + Category required.','error');return false}var thumb=document.getElementById('film-thumb-url').value.trim();var file=document.getElementById('film-thumb').files[0];if(file){var u=await uploadFile('video-thumbnails','films/'+Date.now()+'-'+file.name,file);if(u)thumb=u}var res=await getSB().from('films').insert({title,topic_id,description:desc||null,total_seasons:seasons,price_per_season:CFG.CREDIT_VALUE_FCFA,thumbnail_url:thumb||null});if(res.error){showToast(res.error.message,'error');return false}showToast('Film created! Now add seasons.','success');e.target.reset();document.getElementById('film-thumb-preview').style.display='none';closeAddModal();await loadFilmsTable();await loadStats();return false}
+async function deleteFilm(id,title){if(!confirm('Delete "'+title+'" + all seasons/parts?'))return;await getSB().from('films').delete().eq('id',id);showToast('Deleted.','success');await loadFilmsTable()}
+async function loadSeasonsTable(){var tb=document.getElementById('seasons-tbody'),sb=getSB();tb.innerHTML='<tr><td colspan="5" style="text-align:center;padding:1rem">Loading…</td></tr>';var res=await sb.from('seasons').select('*,films(title),parts(id)').order('created_at',{ascending:false});var data=res.data||[];if(!data.length)tb.innerHTML='<tr><td colspan="5" style="text-align:center;padding:1rem;color:var(--text-muted)">No seasons yet.</td></tr>';else tb.innerHTML=data.map(s=>'<tr><td>'+(s.films?.title||'—')+'</td><td><strong>S'+s.season_number+'</strong></td><td>'+(s.title||'—')+'</td><td>'+((s.parts||[]).length)+' parts</td><td><div class="row-actions"><button class="btn btn-sm btn-primary" onclick="openAddModal(\'part\',{seasonId:\''+s.id+'\'})">+ Part</button><button class="btn btn-sm btn-outline" style="color:#c62828;border-color:#ef9a9a" onclick="deleteSeason(\''+s.id+'\','+s.season_number+')">Delete</button></div></td></tr>').join('');var opts='<option value="">Select season…</option>'+data.map(s=>'<option value="'+s.id+'">'+(s.films?.title||'?')+' — S'+s.season_number+'</option>').join('');var ps=document.getElementById('part-season');if(ps)ps.innerHTML=opts;var pf=document.getElementById('parts-filter-season');if(pf)pf.innerHTML='<option value="">All seasons</option>'+data.map(s=>'<option value="'+s.id+'">'+(s.films?.title||'?')+' S'+s.season_number+'</option>').join('')}
+function toggleSeasonVideo(cb){document.getElementById('season-video-section').style.display=cb.checked?'':'none'}
+async function saveSeason(e){if(e)e.preventDefault();if(!requireOnline())return false;var sb=getSB();var film_id=document.getElementById('season-film').value,num=parseInt(document.getElementById('season-number').value),title=document.getElementById('season-title').value.trim(),desc=document.getElementById('season-desc').value.trim();if(!film_id){showToast('Select a film.','error');return false}var res=await sb.from('seasons').insert({film_id,season_number:num,title:title||null,description:desc||null}).select().single();if(res.error){showToast(res.error.message,'error');return false}showToast('Season created!','success');var sd=res.data;if(document.getElementById('season-attach-video').checked){var pt=document.getElementById('season-part1-title').value.trim()||'Part 1',raw=document.getElementById('season-video-url').value.trim(),file=document.getElementById('season-video-file').files[0];var finalUrl=raw?normalizeVideoUrl(raw).direct:'';if(file&&!raw){var u=await uploadFile('ai-videos','parts/'+sd.id+'/'+Date.now()+'-'+file.name,file);if(u)finalUrl=u}var pr=await sb.from('parts').insert({season_id:sd.id,part_number:CFG.FREE_PART_NUMBER,title:pt,video_url:finalUrl||null,is_free:true,duration:0});if(pr.error)showToast('Part 1 failed: '+pr.error.message,'warning');else showToast('Season + Part 1 saved!','success')}e.target.reset();document.getElementById('season-video-section').style.display='none';closeAddModal();await loadSeasonsTable();await loadStats();return false}
+async function deleteSeason(id,num){if(!confirm('Delete Season '+num+'?'))return;await getSB().from('seasons').delete().eq('id',id);showToast('Deleted.','success');await loadSeasonsTable()}
+async function loadPartsTable(){var tb=document.getElementById('parts-tbody'),sb=getSB();tb.innerHTML='<tr><td colspan="7" style="text-align:center;padding:1rem">Loading…</td></tr>';var filter=document.getElementById('parts-filter-season')?.value||'';var q=sb.from('parts').select('*,seasons(season_number,films(title))').order('part_number');if(filter)q=q.eq('season_id',filter);else q=q.limit(60);var res=await q;var data=res.data||[];if(!data.length){tb.innerHTML='<tr><td colspan="7" style="text-align:center;padding:1rem;color:var(--text-muted)">No parts yet.</td></tr>';return}tb.innerHTML=data.map(p=>{var seasonName=p.seasons?.films?.title||'—';var seasonNum=p.seasons?.season_number||'?';var safeTitle=(p.title||'').replace(/'/g,"\\'");var safeUrl=(p.video_url||'').replace(/'/g,"\\'");return '<tr><td><img src="'+(p.thumbnail_url||'https://placehold.co/60x36/1976D2/fff?text=Play')+'" /></td><td>'+seasonName+' S'+seasonNum+'</td><td><strong>'+p.part_number+'</strong></td><td>'+p.title+'</td><td>'+formatDuration(p.duration)+'</td><td>'+(p.video_url?'<span class="badge badge-success">Video</span>':'<span class="badge badge-accent">No video</span>')+'</td><td><div class="row-actions">'+(p.video_url?'<button class="btn btn-sm btn-outline" onclick="openPlayer(\''+safeTitle+'\',\''+safeUrl+'\')">Play</button>':'')+'<button class="btn btn-sm btn-outline" style="color:#c62828;border-color:#ef9a9a" onclick="deletePart(\''+p.id+'\',\''+safeTitle+'\')">Delete</button></div></td></tr>'}).join('')}
+async function savePart(e){if(e)e.preventDefault();if(!requireOnline())return false;var sb=getSB();var season_id=document.getElementById('part-season').value,partNum=parseInt(document.getElementById('part-number').value),title=document.getElementById('part-title').value.trim(),desc=document.getElementById('part-desc').value.trim(),duration=parseInt(document.getElementById('part-duration').value)||0,rawUrl=document.getElementById('part-video-url').value.trim();if(!season_id){showToast('Select a season.','error');return false}if(!title){showToast('Title required.','error');return false}var videoFile=document.getElementById('part-video').files[0],thumbFile=document.getElementById('part-thumb').files[0];var videoUrl=rawUrl?normalizeVideoUrl(rawUrl).direct:'',thumbUrl=document.getElementById('part-thumb-url').value.trim();if(videoFile&&!rawUrl){var u=await uploadFile('ai-videos','parts/'+season_id+'/'+Date.now()+'-'+videoFile.name,videoFile);if(u)videoUrl=u;else{showToast('Video upload failed.','error');return false}}if(thumbFile){var tu=await uploadFile('video-thumbnails','parts/'+season_id+'/'+Date.now()+'-'+thumbFile.name,thumbFile);if(tu)thumbUrl=tu}var res=await sb.from('parts').insert({season_id,part_number:partNum,title,description:desc||null,video_url:videoUrl||null,thumbnail_url:thumbUrl||null,duration,is_free:partNum===CFG.FREE_PART_NUMBER});if(res.error){showToast(res.error.message,'error');return false}showToast('Part saved!','success');e.target.reset();closeAddModal();await loadPartsTable();await loadStats();return false}
+async function deletePart(id,title){if(!confirm('Delete "'+title+'"?'))return;await getSB().from('parts').delete().eq('id',id);showToast('Deleted.','success');await loadPartsTable()}
+/* ── USERS + WALLET ── */
+async function loadUsersTable(){var tb=document.getElementById('users-tbody'),sb=getSB();tb.innerHTML='<tr><td colspan="5" style="text-align:center;padding:1rem">Loading…</td></tr>';var res=await sb.from('users').select('*').order('created_at',{ascending:false}).limit(100);var data=res.data||[];if(!data.length){tb.innerHTML='<tr><td colspan="5" style="text-align:center;padding:1rem;color:var(--text-muted)">No users yet.</td></tr>';return}tb.innerHTML=data.map(u=>'<tr><td><strong>'+(u.full_name||'—')+'</strong></td><td>'+u.email+'</td><td><strong>🪙 '+(u.credits||0)+'</strong></td><td>'+formatDate(u.created_at)+'</td><td><div class="row-actions"><button class="btn btn-sm btn-primary" onclick="adjustUserCredits(\''+u.id+'\',1)">+1</button><button class="btn btn-sm btn-outline" onclick="adjustUserCredits(\''+u.id+'\',-1)">-1</button><button class="btn btn-sm btn-outline" onclick="adjustUserCredits(\''+u.id+'\','+CFG.CREDITS_PER_TOPUP+')">+'+CFG.CREDITS_PER_TOPUP+'</button></div></td></tr>').join('')}
+async function adjustUserCredits(userId, delta){
+  if(!confirm((delta>0?'Add ':'Remove ')+Math.abs(delta)+' credit(s) for this user?'))return;
+  try{
+    if(typeof adminAdjustCredits==='function'){ await adminAdjustCredits(userId, delta, 'Admin manual adjust'); }
+    else { var {data:u}=await getSB().from('users').select('credits').eq('id',userId).maybeSingle(); await getSB().from('users').update({credits:Math.max(0,(u?.credits||0)+delta)}).eq('id',userId); }
+    showToast('Wallet updated.','success');
+  }catch(e){showToast(e.message,'error')}
+  loadUsersTable();
 }
-
-async function adminLogout() {
-  sessionStorage.removeItem(ADMIN_SESSION_KEY);
-  if (_supabaseReady) {
-    try { await supabase.auth.signOut(); } catch(e) {}
-  }
-  adminUser = null;
-  document.getElementById('admin-login-section').style.display  = '';
-  document.getElementById('admin-dashboard').style.display      = 'none';
-  document.getElementById('admin-email-display').textContent    = '';
-  document.getElementById('logout-btn').style.display           = 'none';
-  document.getElementById('admin-email-input').value            = '';
-  document.getElementById('admin-pass-input').value             = '';
-  showToast('Signed out.', 'info');
-}
-
-function togglePassVis() {
-  const inp = document.getElementById('admin-pass-input');
-  const eye = document.getElementById('pass-eye');
-  inp.type = inp.type === 'password' ? 'text' : 'password';
-  eye.textContent = inp.type === 'password' ? '👁️' : '🙈';
-}
-
-// ── Panel nav ────────────────────────────────────────────────
-function showAdminPanel(panelId, el) {
-  document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.admin-nav-item').forEach(i => i.classList.remove('active'));
-  document.getElementById('panel-' + panelId).classList.add('active');
-  el.classList.add('active');
-
-  const load = {
-    films: loadFilmsTable,
-    seasons: loadSeasonsTable,
-    parts: loadPartsTable,
-    purchases: loadPurchasesTable,
-    'users-admin': loadUsersTable
-  };
-  if (load[panelId]) load[panelId]();
-}
-
-function toggleForm(id) {
-  const el = document.getElementById(id);
-  el.style.display = el.style.display === 'none' ? '' : 'none';
-}
-
-// ── Require online for DB writes ──────────────────────────────
-function requireOnline() {
-  if (!_isOnline) {
-    showToast('You\'re offline. Connect to the internet to save changes.', 'error');
-    return false;
-  }
-  if (!_supabaseReady) {
-    showToast('Supabase not configured. Configure supabase.js to save data.', 'warning');
-    return false;
-  }
-  return true;
-}
-
-// ── Stats ─────────────────────────────────────────────────────
-async function loadStats() {
-  if (!_supabaseReady) {
-    ['stat-films','stat-seasons','stat-purchases','stat-revenue']
-      .forEach(id => document.getElementById(id).textContent = '—');
-    return;
-  }
-  try {
-    const [f, s, p, rev] = await Promise.all([
-      supabase.from('films').select('id', { count: 'exact', head: true }),
-      supabase.from('seasons').select('id', { count: 'exact', head: true }),
-      supabase.from('purchases').select('id', { count: 'exact', head: true }).eq('payment_status','success'),
-      supabase.from('purchases').select('amount').eq('payment_status','success'),
-    ]);
-    document.getElementById('stat-films').textContent     = f.count ?? 0;
-    document.getElementById('stat-seasons').textContent   = s.count ?? 0;
-    document.getElementById('stat-purchases').textContent = p.count ?? 0;
-    const total = (rev.data || []).reduce((sum, r) => sum + (r.amount || 0), 0);
-    document.getElementById('stat-revenue').textContent   = total.toLocaleString();
-  } catch(e) {
-    console.warn('Stats load failed:', e.message);
-  }
-}
-
-// ════════════════════════════════════════════════════════════════
-// TOPICS
-// ════════════════════════════════════════════════════════════════
-async function loadTopicsTable() {
-  const tbody = document.getElementById('topics-tbody');
-  if (!_supabaseReady) {
-    tbody.innerHTML = noSupabaseRow(4);
-    // Still populate selects with empty
-    ['film-topic'].forEach(id => {
-      const sel = document.getElementById(id);
-      if (sel) sel.innerHTML = '<option value="">No topics (Supabase not configured)</option>';
-    });
-    return;
-  }
-  tbody.innerHTML = loadingRow(4);
-  const { data } = await supabase.from('topics').select('*').order('sort_order');
-  if (!data?.length) { tbody.innerHTML = emptyRow(4, 'No topics yet. Add one above.'); return; }
-  tbody.innerHTML = data.map(t => `
-    <tr>
-      <td style="font-size:1.4rem">${t.icon || ''}</td>
-      <td><strong>${t.name}</strong></td>
-      <td style="color:var(--text-muted)">${t.description || '—'}</td>
-      <td class="action-btns">
-        <button class="btn btn-sm btn-outline" style="color:var(--danger);border-color:var(--danger)" onclick="deleteTopic('${t.id}','${t.name}')">🗑️ Delete</button>
-      </td>
-    </tr>
-  `).join('');
-  // Populate topic selects
-  const opts = '<option value="">Select topic…</option>' + data.map(t => `<option value="${t.id}">${t.icon} ${t.name}</option>`).join('');
-  document.getElementById('film-topic').innerHTML = opts;
-}
-
-async function saveTopic(e) {
-  e.preventDefault();
-  if (!requireOnline()) return;
-  const name = document.getElementById('topic-name').value.trim();
-  const icon = document.getElementById('topic-icon').value.trim();
-  const desc = document.getElementById('topic-desc').value.trim();
-  const { error } = await supabase.from('topics').insert({ name, icon, description: desc || null });
-  if (error) { showToast('Error: ' + error.message, 'error'); return; }
-  showToast('Topic created! ✅', 'success');
-  e.target.reset(); toggleForm('topic-form');
-  await loadTopicsTable();
-}
-
-async function deleteTopic(id, name) {
-  if (!requireOnline()) return;
-  if (!confirm(`Delete topic "${name}"? Films in this topic will be unlinked.`)) return;
-  const { error } = await supabase.from('topics').delete().eq('id', id);
-  if (error) { showToast('Error: ' + error.message, 'error'); return; }
-  showToast('Topic deleted.', 'success');
-  await loadTopicsTable();
-}
-
-// ════════════════════════════════════════════════════════════════
-// FILMS
-// ════════════════════════════════════════════════════════════════
-async function loadFilmsTable() {
-  const tbody = document.getElementById('films-tbody');
-  if (!_supabaseReady) { tbody.innerHTML = noSupabaseRow(6); return; }
-  tbody.innerHTML = loadingRow(6);
-  const { data } = await supabase.from('films').select('*, topics(name,icon)').order('created_at', { ascending: false });
-  if (!data?.length) { tbody.innerHTML = emptyRow(6, 'No films yet.'); return; }
-  tbody.innerHTML = data.map(f => `
-    <tr>
-      <td><img src="${f.thumbnail_url || 'https://placehold.co/60x36/1976D2/fff?text=🎬'}" alt="${f.title}" /></td>
-      <td><strong>${f.title}</strong></td>
-      <td>${f.topics?.icon || ''} ${f.topics?.name || '—'}</td>
-      <td>${f.total_seasons}</td>
-      <td>${f.price_per_season} FCFA</td>
-      <td class="action-btns">
-        <button class="btn btn-sm btn-outline" style="color:var(--danger);border-color:var(--danger)" onclick="deleteFilm('${f.id}','${f.title.replace(/'/g,"\\'")}')">🗑️</button>
-      </td>
-    </tr>
-  `).join('');
-  // Populate season-film select
-  const sel = document.getElementById('season-film');
-  sel.innerHTML = '<option value="">Select film…</option>' + data.map(f => `<option value="${f.id}">${f.title}</option>`).join('');
-}
-
-function previewFilmThumb(input) {
-  const prev = document.getElementById('film-thumb-preview');
-  if (input.files[0]) {
-    const url = URL.createObjectURL(input.files[0]);
-    prev.src = url; prev.style.display = 'block';
-    document.getElementById('film-thumb-zone').style.borderColor = 'var(--primary)';
-  }
-}
-
-async function saveFilm(e) {
-  e.preventDefault();
-  if (!requireOnline()) return;
-  const title    = document.getElementById('film-title').value.trim();
-  const topic_id = document.getElementById('film-topic').value;
-  const desc     = document.getElementById('film-desc').value.trim();
-  const seasons  = parseInt(document.getElementById('film-seasons').value) || 1;
-  const price    = parseInt(document.getElementById('film-price').value)   || 500;
-  let   thumbUrl = document.getElementById('film-thumb-url').value.trim();
-
-  if (!title || !topic_id) { showToast('Title and Topic are required.', 'error'); return; }
-
-  const thumbFile = document.getElementById('film-thumb').files[0];
-  if (thumbFile) {
-    showToast('Uploading thumbnail…', 'info');
-    const url = await uploadFile('video-thumbnails', `films/${Date.now()}-${thumbFile.name}`, thumbFile);
-    if (url) thumbUrl = url;
-  }
-
-  const { error } = await supabase.from('films').insert({
-    title, topic_id, description: desc || null,
-    total_seasons: seasons, price_per_season: price,
-    thumbnail_url: thumbUrl || null
-  });
-  if (error) { showToast('Error: ' + error.message, 'error'); return; }
-  showToast('Film created! ✅', 'success');
-  e.target.reset();
-  document.getElementById('film-thumb-preview').style.display = 'none';
-  toggleForm('film-form');
-  await loadFilmsTable();
-}
-
-async function deleteFilm(id, title) {
-  if (!requireOnline()) return;
-  if (!confirm(`Delete film "${title}" and ALL its seasons and parts? This cannot be undone.`)) return;
-  await supabase.from('films').delete().eq('id', id);
-  showToast('Film deleted.', 'success');
-  await loadFilmsTable();
-}
-
-// ════════════════════════════════════════════════════════════════
-// SEASONS  (+ optional video as Part 1)
-// ════════════════════════════════════════════════════════════════
-async function loadSeasonsTable() {
-  const tbody = document.getElementById('seasons-tbody');
-  if (!_supabaseReady) { tbody.innerHTML = noSupabaseRow(5); return; }
-  tbody.innerHTML = loadingRow(5);
-  const { data } = await supabase
-    .from('seasons')
-    .select('*, films(title), parts(id)')
-    .order('created_at', { ascending: false });
-  if (!data?.length) { tbody.innerHTML = emptyRow(5, 'No seasons yet.'); return; }
-  tbody.innerHTML = data.map(s => `
-    <tr>
-      <td>${s.films?.title || '—'}</td>
-      <td><strong>S${s.season_number}</strong></td>
-      <td>${s.title || '—'}</td>
-      <td><span class="badge badge-primary">${(s.parts || []).length} parts</span></td>
-      <td class="action-btns">
-        <button class="btn btn-sm btn-outline" onclick="quickAddPart('${s.id}','${s.films?.title?.replace(/'/g,"\\'")||''}',${s.season_number})">+ Part</button>
-        <button class="btn btn-sm btn-outline" style="color:var(--danger);border-color:var(--danger)" onclick="deleteSeason('${s.id}',${s.season_number})">🗑️</button>
-      </td>
-    </tr>
-  `).join('');
-  // Populate part-season select and parts filter
-  const opts = '<option value="">Select season…</option>' +
-    data.map(s => `<option value="${s.id}">${s.films?.title || '?'} — S${s.season_number}${s.title ? ': ' + s.title : ''}</option>`).join('');
-  document.getElementById('part-season').innerHTML = opts;
-  document.getElementById('parts-filter-season').innerHTML =
-    '<option value="">All seasons</option>' +
-    data.map(s => `<option value="${s.id}">${s.films?.title || '?'} S${s.season_number}</option>`).join('');
-}
-
-function toggleSeasonVideo(checkbox) {
-  document.getElementById('season-video-section').style.display = checkbox.checked ? '' : 'none';
-}
-
-function onSeasonVideoSelected(input) {
-  const file = input.files[0];
-  if (!file) return;
-  const info = document.getElementById('season-video-selected');
-  document.getElementById('season-video-filename').textContent = file.name;
-  document.getElementById('season-video-size').textContent = formatBytes(file.size);
-  info.style.display = '';
-  document.getElementById('season-video-zone').style.borderColor = 'var(--primary)';
-}
-
-async function saveSeason(e) {
-  e.preventDefault();
-  if (!requireOnline()) return;
-
-  const film_id = document.getElementById('season-film').value;
-  const num     = parseInt(document.getElementById('season-number').value);
-  const title   = document.getElementById('season-title').value.trim();
-  const desc    = document.getElementById('season-desc').value.trim();
-
-  if (!film_id) { showToast('Please select a film.', 'error'); return; }
-
-  const btn = e.target.querySelector('button[type=submit]');
-  btn.disabled = true; btn.textContent = '⏳ Saving…';
-
-  // Insert season
-  const { data: seasonData, error: sErr } = await supabase.from('seasons').insert({
-    film_id, season_number: num,
-    title: title || null, description: desc || null
-  }).select().single();
-
-  if (sErr) {
-    showToast('Season error: ' + sErr.message, 'error');
-    btn.disabled = false; btn.textContent = '💾 Save Season';
-    return;
-  }
-
-  showToast('Season created! ✅', 'success');
-
-  // ── Optionally attach video as Part 1 ──
-  const attachVideo = document.getElementById('season-attach-video').checked;
-  if (attachVideo) {
-    const partTitle  = document.getElementById('season-part1-title').value.trim() || 'Part 1';
-    const videoUrl   = document.getElementById('season-video-url').value.trim();
-    const videoFile  = document.getElementById('season-video-file').files[0];
-    let   finalVideoUrl = videoUrl;
-
-    if (videoFile && !videoUrl) {
-      showProgress('season-upload-progress', 'season-upload-fill', 'season-upload-status', true);
-      finalVideoUrl = await uploadVideoWithProgress(
-        videoFile, `parts/${seasonData.id}/${Date.now()}-${videoFile.name}`,
-        'season-upload-fill', 'season-upload-status'
-      );
-      showProgress('season-upload-progress', 'season-upload-fill', 'season-upload-status', false);
-    }
-
-    const { error: pErr } = await supabase.from('parts').insert({
-      season_id: seasonData.id,
-      part_number: 1,
-      title: partTitle,
-      video_url: finalVideoUrl || null,
-      is_free: true,
-      duration: 0
-    });
-    if (pErr) showToast('Season saved but Part 1 failed: ' + pErr.message, 'warning');
-    else showToast('Season + Part 1 video saved! 🎬', 'success');
-  }
-
-  btn.disabled = false; btn.textContent = '💾 Save Season';
-  e.target.reset();
-  document.getElementById('season-video-section').style.display = 'none';
-  document.getElementById('season-video-selected').style.display = 'none';
-  document.getElementById('season-attach-video').checked = false;
-  toggleForm('season-form');
-  await loadSeasonsTable();
-  await loadStats();
-}
-
-async function deleteSeason(id, num) {
-  if (!requireOnline()) return;
-  if (!confirm(`Delete Season ${num} and all its parts?`)) return;
-  await supabase.from('seasons').delete().eq('id', id);
-  showToast('Season deleted.', 'success');
-  await loadSeasonsTable();
-  await loadStats();
-}
-
-// Shortcut: quick-add a part from the seasons table row
-function quickAddPart(seasonId, filmTitle, seasonNum) {
-  showAdminPanel('parts', document.querySelector('.admin-nav-item:nth-child(4)'));
-  setTimeout(() => {
-    const sel = document.getElementById('part-season');
-    if (sel) sel.value = seasonId;
-    toggleForm('part-form');
-    document.getElementById('part-form').scrollIntoView({ behavior: 'smooth' });
-  }, 200);
-}
-
-// ════════════════════════════════════════════════════════════════
-// PARTS / VIDEOS
-// ════════════════════════════════════════════════════════════════
-async function loadPartsTable() {
-  const tbody = document.getElementById('parts-tbody');
-  if (!_supabaseReady) { tbody.innerHTML = noSupabaseRow(7); return; }
-  tbody.innerHTML = loadingRow(7);
-
-  const filterSeason = document.getElementById('parts-filter-season')?.value || '';
-  let query = supabase
-    .from('parts')
-    .select('*, seasons(season_number, films(title))')
-    .order('part_number');
-
-  if (filterSeason) query = query.eq('season_id', filterSeason);
-  else query = query.limit(60);
-
-  const { data } = await query;
-  if (!data?.length) { tbody.innerHTML = emptyRow(7, 'No parts yet.'); return; }
-
-  tbody.innerHTML = data.map(p => {
-    const hasVideo = !!p.video_url;
-    return `
-      <tr>
-        <td><img src="${p.thumbnail_url || 'https://placehold.co/60x36/1976D2/fff?text=▶'}" alt="${p.title}" /></td>
-        <td style="white-space:nowrap">${p.seasons?.films?.title || '—'} S${p.seasons?.season_number || '?'}</td>
-        <td><strong>${p.part_number}</strong></td>
-        <td>${p.title}</td>
-        <td>${formatDuration(p.duration)}</td>
-        <td>
-          ${hasVideo
-            ? `<span class="badge badge-success">✅ Video</span>`
-            : `<span class="badge badge-accent">⚠️ No video</span>`}
-        </td>
-        <td class="action-btns">
-          ${hasVideo ? `<a href="${p.video_url}" target="_blank" class="btn btn-sm btn-outline">▶ Play</a>` : ''}
-          <button class="btn btn-sm btn-outline" style="color:var(--danger);border-color:var(--danger)" onclick="deletePart('${p.id}','${p.title.replace(/'/g,"\\'")}')">🗑️</button>
-        </td>
-      </tr>
-    `;
-  }).join('');
-}
-
-// Upload tab switcher
-function switchUploadTab(tab, btn) {
-  document.querySelectorAll('.upload-tab').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.upload-tab-panel').forEach(p => p.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('tab-' + tab).classList.add('active');
-}
-
-function onVideoFileSelected(input) {
-  const file = input.files[0];
-  if (!file) return;
-  document.getElementById('video-filename').textContent = file.name;
-  document.getElementById('video-filesize').textContent = formatBytes(file.size);
-  document.getElementById('video-selected-info').style.display = '';
-  document.getElementById('video-drop-zone').style.borderColor = 'var(--primary)';
-}
-
-function onThumbSelected(input) {
-  const file = input.files[0];
-  if (!file) return;
-  const prev = document.getElementById('part-thumb-preview');
-  prev.src = URL.createObjectURL(file);
-  prev.style.display = 'block';
-}
-
-async function savePart(e) {
-  e.preventDefault();
-  if (!requireOnline()) return;
-
-  const season_id = document.getElementById('part-season').value;
-  const partNum   = parseInt(document.getElementById('part-number').value);
-  const title     = document.getElementById('part-title').value.trim();
-  const desc      = document.getElementById('part-desc').value.trim();
-  const duration  = parseInt(document.getElementById('part-duration').value) || 0;
-  const urlInput  = document.getElementById('part-video-url').value.trim();
-
-  if (!season_id) { showToast('Please select a season.', 'error'); return; }
-  if (!title)     { showToast('Part title is required.', 'error'); return; }
-
-  const videoFile = document.getElementById('part-video').files[0];
-  const thumbFile = document.getElementById('part-thumb').files[0];
-  let   videoUrl  = urlInput;
-  let   thumbUrl  = document.getElementById('part-thumb-url').value.trim();
-
-  const btn = e.target;
-  btn.disabled = true; btn.textContent = '⏳ Saving…';
-
-  // Upload video file if provided
-  if (videoFile && !urlInput) {
-    showProgress('video-upload-progress', 'video-upload-fill', 'video-upload-status', true);
-    videoUrl = await uploadVideoWithProgress(
-      videoFile, `parts/${season_id}/${Date.now()}-${videoFile.name}`,
-      'video-upload-fill', 'video-upload-status'
-    );
-    showProgress('video-upload-progress', 'video-upload-fill', 'video-upload-status', false);
-    if (!videoUrl) {
-      showToast('Video upload failed.', 'error');
-      btn.disabled = false; btn.textContent = '💾 Save Part / Video';
-      return;
-    }
-  }
-
-  // Upload thumbnail
-  if (thumbFile) {
-    const url = await uploadFile('video-thumbnails', `parts/${season_id}/${Date.now()}-${thumbFile.name}`, thumbFile);
-    if (url) thumbUrl = url;
-  }
-
-  const { error } = await supabase.from('parts').insert({
-    season_id, part_number: partNum, title,
-    description: desc || null,
-    video_url:   videoUrl   || null,
-    thumbnail_url: thumbUrl || null,
-    duration, is_free: partNum === 1
-  });
-
-  btn.disabled = false; btn.textContent = '💾 Save Part / Video';
-
-  if (error) { showToast('Error: ' + error.message, 'error'); return; }
-  showToast('Part saved! 🎬', 'success');
-
-  // Reset form
-  document.getElementById('part-form').querySelectorAll('input[type=text], input[type=number], textarea, input[type=url]').forEach(i => i.value = '');
-  document.getElementById('part-video').value = '';
-  document.getElementById('part-thumb').value = '';
-  document.getElementById('video-selected-info').style.display = 'none';
-  document.getElementById('part-thumb-preview').style.display = 'none';
-  document.getElementById('video-drop-zone').style.borderColor = '';
-
-  toggleForm('part-form');
-  await loadPartsTable();
-  await loadStats();
-}
-
-async function deletePart(id, title) {
-  if (!requireOnline()) return;
-  if (!confirm(`Delete part "${title}"?`)) return;
-  await supabase.from('parts').delete().eq('id', id);
-  showToast('Part deleted.', 'success');
-  await loadPartsTable();
-}
-
-// ════════════════════════════════════════════════════════════════
-// PURCHASES TABLE
-// ════════════════════════════════════════════════════════════════
-async function loadPurchasesTable() {
-  const tbody = document.getElementById('purchases-admin-tbody');
-  if (!_supabaseReady) { tbody.innerHTML = noSupabaseRow(7); return; }
-  tbody.innerHTML = loadingRow(7);
-  const { data } = await supabase
-    .from('purchases')
-    .select('*, users(email), seasons(season_number, films(title))')
-    .order('created_at', { ascending: false })
-    .limit(60);
-  if (!data?.length) { tbody.innerHTML = emptyRow(7, 'No purchases yet.'); return; }
-  tbody.innerHTML = data.map(p => `
-    <tr>
-      <td>${p.users?.email || '—'}</td>
-      <td>${p.seasons?.films?.title || '—'}</td>
-      <td>S${p.seasons?.season_number || '?'}</td>
-      <td>${p.amount || 500} FCFA</td>
-      <td><span class="badge ${p.payment_status === 'success' ? 'badge-success' : p.payment_status === 'failed' ? 'badge-danger' : 'badge-accent'}">${p.payment_status}</span></td>
-      <td>${p.momo_number || '—'}</td>
-      <td style="white-space:nowrap">${formatDate(p.created_at)}</td>
-    </tr>
-  `).join('');
-}
-
-// ════════════════════════════════════════════════════════════════
-// USERS TABLE
-// ════════════════════════════════════════════════════════════════
-async function loadUsersTable() {
-  const tbody = document.getElementById('users-admin-tbody');
-  if (!_supabaseReady) { tbody.innerHTML = noSupabaseRow(4); return; }
-  tbody.innerHTML = loadingRow(4);
-  const { data } = await supabase.from('users').select('*').order('created_at', { ascending: false }).limit(60);
-  if (!data?.length) { tbody.innerHTML = emptyRow(4, 'No users yet.'); return; }
-  tbody.innerHTML = data.map(u => `
-    <tr>
-      <td><strong>${u.full_name || '—'}</strong></td>
-      <td>${u.email}</td>
-      <td>${(u.language || 'en').toUpperCase()}</td>
-      <td style="white-space:nowrap">${formatDate(u.created_at)}</td>
-    </tr>
-  `).join('');
-}
-
-// ════════════════════════════════════════════════════════════════
-// UPLOAD HELPERS
-// ════════════════════════════════════════════════════════════════
-
-/**
- * Upload a video file to Supabase Storage with a simulated progress bar.
- * (Supabase JS v2 doesn't expose upload progress natively, so we simulate it.)
- */
-async function uploadVideoWithProgress(file, path, fillId, statusId) {
-  const fillEl   = document.getElementById(fillId);
-  const statusEl = document.getElementById(statusId);
-
-  // Simulate progress while upload runs
-  let progress = 0;
-  const ticker = setInterval(() => {
-    progress = Math.min(progress + Math.random() * 8, 92);
-    if (fillEl) fillEl.style.width = progress + '%';
-    if (statusEl) statusEl.textContent = `Uploading… ${Math.round(progress)}%`;
-  }, 400);
-
-  try {
-    const { data, error } = await supabase.storage
-      .from('ai-videos')
-      .upload(path, file, { upsert: true, cacheControl: '3600' });
-
-    clearInterval(ticker);
-    if (fillEl) fillEl.style.width = '100%';
-    if (statusEl) statusEl.textContent = 'Upload complete ✅';
-
-    if (error) throw error;
-
-    const { data: { publicUrl } } = supabase.storage.from('ai-videos').getPublicUrl(data.path);
-    return publicUrl;
-  } catch(err) {
-    clearInterval(ticker);
-    if (fillEl) fillEl.style.width = '0%';
-    if (statusEl) statusEl.textContent = 'Upload failed: ' + err.message;
-    showToast('Video upload failed: ' + err.message, 'error');
-    return null;
-  }
-}
-
-function showProgress(wrapId, fillId, statusId, show) {
-  const wrap = document.getElementById(wrapId);
-  if (wrap) wrap.style.display = show ? 'block' : 'none';
-  if (!show) {
-    const fill = document.getElementById(fillId);
-    if (fill) fill.style.width = '0%';
-  }
-}
-
-// Drag & drop helpers
-function handleDrag(e, zone) { e.preventDefault(); zone.classList.add('dragover'); }
-function handleDragLeave(zone) { zone.classList.remove('dragover'); }
-
-function handleVideoDrop(e, zone) {
-  e.preventDefault(); zone.classList.remove('dragover');
-  const file = e.dataTransfer.files[0];
-  if (file && file.type.startsWith('video/')) {
-    const inp = document.getElementById('part-video');
-    const dt  = new DataTransfer(); dt.items.add(file); inp.files = dt.files;
-    onVideoFileSelected(inp);
-  }
-}
-function handleSeasonVideoDrop(e, zone) {
-  e.preventDefault(); zone.classList.remove('dragover');
-  const file = e.dataTransfer.files[0];
-  if (file && file.type.startsWith('video/')) {
-    const inp = document.getElementById('season-video-file');
-    const dt  = new DataTransfer(); dt.items.add(file); inp.files = dt.files;
-    onSeasonVideoSelected(inp);
-  }
-}
-function handleFilmThumbDrop(e, zone) {
-  e.preventDefault(); zone.classList.remove('dragover');
-  const file = e.dataTransfer.files[0];
-  if (file && file.type.startsWith('image/')) {
-    const inp = document.getElementById('film-thumb');
-    const dt  = new DataTransfer(); dt.items.add(file); inp.files = dt.files;
-    previewFilmThumb(inp);
-  }
-}
-function handleThumbDrop(e, zone) {
-  e.preventDefault(); zone.classList.remove('dragover');
-  const file = e.dataTransfer.files[0];
-  if (file && file.type.startsWith('image/')) {
-    const inp = document.getElementById('part-thumb');
-    const dt  = new DataTransfer(); dt.items.add(file); inp.files = dt.files;
-    onThumbSelected(inp);
-  }
-}
-
-// ════════════════════════════════════════════════════════════════
-// FORMAT / TABLE HELPERS
-// ════════════════════════════════════════════════════════════════
-function loadingRow(cols) {
-  return `<tr><td colspan="${cols}" style="text-align:center;padding:2rem;color:var(--text-muted)">
-    <div class="loader-spinner" style="margin:0 auto;width:28px;height:28px;border-width:2px"></div>
-  </td></tr>`;
-}
-function emptyRow(cols, msg) {
-  return `<tr><td colspan="${cols}" style="text-align:center;padding:2rem;color:var(--text-muted)">${msg}</td></tr>`;
-}
-function noSupabaseRow(cols) {
-  return `<tr><td colspan="${cols}" style="text-align:center;padding:2rem;color:var(--text-muted)">
-    ⚠️ Supabase not configured. Update <code>supabase.js</code> with your project keys.
-  </td></tr>`;
-}
-function formatDuration(s) {
-  if (!s) return '—';
-  return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
-}
-function formatDate(iso) {
-  if (!iso) return '—';
-  return new Date(iso).toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric' });
-}
-function formatBytes(b) {
-  if (b < 1024*1024) return (b/1024).toFixed(1) + ' KB';
-  return (b/(1024*1024)).toFixed(1) + ' MB';
-}
+/* ── PURCHASES ── */
+async function loadPurchasesTable(){var tb=document.getElementById('purchases-tbody'),sb=getSB();tb.innerHTML='<tr><td colspan="5" style="text-align:center;padding:1rem">Loading…</td></tr>';var res=await sb.from('purchases').select('*,users(email),films(title)').order('created_at',{ascending:false}).limit(60);var data=res.data||[];if(!data.length){tb.innerHTML='<tr><td colspan="5" style="text-align:center;padding:1rem;color:var(--text-muted)">No purchases yet.</td></tr>';return}tb.innerHTML=data.map(p=>'<tr><td>'+(p.users?.email||'—')+'</td><td>'+(p.films?.title||'—')+'</td><td>'+(p.amount||0)+' '+CFG.CURRENCY+'</td><td>'+(p.payment_method||'—')+'</td><td>'+formatDate(p.created_at)+'</td></tr>').join('')}
+async function uploadFile(bucket,path,file){var sb=getSB();try{var res=await sb.storage.from(bucket).upload(path,file,{upsert:true});if(res.error)throw res.error;var pub=sb.storage.from(bucket).getPublicUrl(res.data.path);return pub.data.publicUrl}catch(e){showToast('Upload failed: '+e.message,'error');return null}}
+function normalizeVideoUrl(raw){if(!raw)return {direct:'',preview:'',isDrive:false};var url=raw.trim();try{var m=url.match(/[?&]id=([^&]+)/);var m2=url.match(/\/file\/d\/([^\/]+)/);var id=m?m[1]:(m2?m2[1]:null);if(url.indexOf('drive.google.com')!==-1&&id){return {direct:'https://drive.google.com/uc?export=download&id='+id,preview:'https://drive.google.com/file/d/'+id+'/preview',isDrive:true}}}catch(e){}return {direct:url,preview:url,isDrive:false}}
+function openPlayer(title,url){var n=normalizeVideoUrl(url||'');document.getElementById('player-title').textContent=title||'Video';var v=document.getElementById('main-video'),f=document.getElementById('player-iframe');document.getElementById('player-modal').classList.add('open');document.body.classList.add('modal-open');if(n.isDrive){v.style.display='none';v.pause();v.src='';f.style.display='';f.src=n.preview}else{f.style.display='none';f.src='';v.style.display='';v.src=n.direct;v.play().catch(()=>{})}}
+function closePlayer(){document.getElementById('player-modal').classList.remove('open');document.body.classList.remove('modal-open');var v=document.getElementById('main-video'),f=document.getElementById('player-iframe');v.pause();v.src='';f.src='';v.style.display='none';f.style.display='none'}
+function formatDuration(s){if(!s)return '—';return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function formatDate(iso){if(!iso)return '—';return new Date(iso).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'})}
 </script>
 </body>
 </html>

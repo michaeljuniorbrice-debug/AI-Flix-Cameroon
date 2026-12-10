@@ -3,6 +3,7 @@
  * Strategy: Cache-first for shell/assets, network-only for API/video.
  * This makes all HTML pages, CSS, JS, and images available offline.
  * Internet is only required for: Supabase API calls, video streaming, payments.
+ * NO DOWNLOAD MODE - videos are never cached / downloaded.
  */
 
 const CACHE_NAME    = 'aiflix-v1';
@@ -57,6 +58,7 @@ self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys =>
       Promise.all(
+        // Also delete old download cache if it exists from previous version
         keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))
       )
     )
