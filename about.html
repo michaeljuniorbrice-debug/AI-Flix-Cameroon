@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>About — AI Flix Cameroon</title>
+<meta name="description" content="Learn about AI Flix Cameroon — our mission, vision, how we create AI-generated videos, and the team behind the platform." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0" />
+<link rel="stylesheet" href="style.css" />
+<style>
+*,*::before,*::after{box-sizing:border-box!important}
+html,body{overflow-x:hidden!important;max-width:100vw!important}
+body.modal-open{overflow:hidden}
+img{max-width:100%;height:auto}
+.container{width:100%!important;max-width:1200px!important;margin:0 auto!important;padding-left:16px!important;padding-right:16px!important}
+.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;vertical-align:middle;line-height:1}
+input,select,textarea{width:100%!important;max-width:100%!important;font-size:16px!important}
+.btn{min-height:44px!important;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;white-space:nowrap}
+/* NAVBAR - SAME AS ALL PAGES */
+.navbar{position:sticky;top:0;z-index:1000}
+.navbar .container{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;flex-wrap:nowrap!important;height:64px!important}
+.nav-logo{font-size:clamp(.9rem,3vw,1rem)!important;white-space:nowrap!important;flex-shrink:0!important;display:flex!important;align-items:center!important;gap:6px!important;text-decoration:none}
+.nav-actions{display:flex!important;align-items:center!important;gap:8px!important;flex-shrink:0!important}
+.nav-avatar{width:36px!important;height:36px!important;flex-shrink:0!important;border-radius:50%;object-fit:cover;cursor:pointer}
+#btn-login{white-space:nowrap}
+.hamburger{width:44px!important;height:44px!important;min-width:44px!important;flex-shrink:0!important;display:none!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;background:transparent!important;border:none!important;cursor:pointer!important;padding:0!important;color:inherit}
+.hamburger span{display:block!important;width:22px!important;height:2px!important;background:currentColor!important;border-radius:2px!important;transition:all .25s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;background:var(--bg-card,#fff);border-top:1px solid var(--border);padding:8px 16px 12px;flex-direction:column;gap:4px}
+.mobile-menu.open{display:flex}
+.mobile-menu a{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;text-decoration:none;color:var(--text);min-height:48px;font-size:.95rem;font-weight:500}
+.mobile-menu a:hover{background:var(--bg-secondary)}
+.mobile-menu a.active{background:var(--primary-xlight);color:var(--primary);font-weight:600}
+@media(min-width:1025px){.mobile-menu{display:none!important}}
+/* ABOUT */
+.about-hero{background:var(--grad-hero);padding:calc(var(--nav-h) + 2rem) 0 2.5rem;color:#fff}
+.about-hero h1{color:#fff;font-size:clamp(1.5rem,6vw,2.4rem);line-height:1.2}
+.about-hero p{color:rgba(255,255,255,.85);font-size:clamp(.92rem,2.5vw,1.05rem);max-width:640px;line-height:1.6}
+.section-tag{display:inline-flex;align-items:center;gap:.3rem}
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--primary),var(--primary-light))}
+.timeline-item{position:relative;margin-bottom:2rem}
+.timeline-item::before{content:'';position:absolute;left:-2.44rem;top:.25rem;width:12px;height:12px;border-radius:50%;background:var(--primary);border:3px solid var(--bg);box-shadow:var(--shadow-sm)}
+.timeline-item h4{font-size:1rem;margin-bottom:.3rem}
+.timeline-item p{font-size:.875rem;line-height:1.6;color:var(--text-muted)}
+.timeline-item .year{display:inline-block;background:var(--primary-xlight);color:var(--primary);font-size:.75rem;font-weight:700;padding:.15rem .5rem;border-radius:20px;margin-bottom:.4rem}
+[data-theme="dark"] .timeline-item .year{background:rgba(25,118,210,.25)}
+.ai-step{display:flex;align-items:flex-start;gap:1.25rem;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin-bottom:1rem}
+.ai-step-num{width:40px;height:40px;border-radius:50%;background:var(--primary);color:#fff;font-weight:800;font-size:1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ai-step h4{margin-bottom:.25rem;font-size:1rem}
+.ai-step p{font-size:.875rem;line-height:1.6;color:var(--text-muted)}
+.values-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;margin-top:1.5rem}
+.value-card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;min-width:0}
+.value-card .icon{width:48px;height:48px;border-radius:12px;background:var(--primary-xlight);display:flex;align-items:center;justify-content:center;margin-bottom:.75rem;color:var(--primary)}
+.value-card h4{margin-bottom:.4rem}
+.value-card p{font-size:.88rem;line-height:1.6;color:var(--text-muted)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;text-align:center}
+.stat-card{padding:2rem 1rem;min-width:0}
+.stat-num{font-size:clamp(1.8rem,5vw,2.5rem);font-weight:800;color:var(--primary);white-space:nowrap}
+.stat-label{color:var(--text-muted);margin-top:.3rem;font-size:.9rem}
+.team-card{text-align:center}
+.team-avatar{width:110px;height:110px;border-radius:50%;object-fit:cover;margin:0 auto 1rem;display:block;background:var(--bg-secondary)}
+.team-avatar.icon{width:110px;height:110px;border-radius:50%;background:var(--primary-xlight);display:flex;align-items:center;justify-content:center;color:var(--primary);margin:0 auto 1rem}
+.team-card h4{margin-bottom:.2rem}
+.team-card .role{color:var(--primary);font-weight:600;font-size:.85rem;margin-bottom:.5rem}
+.team-card p{font-size:.88rem;line-height:1.6;color:var(--text-muted)}
+.cta-section{background:var(--grad-hero);padding:4rem 0;text-align:center}
+.cta-section h2{color:#fff;margin-bottom:.75rem;font-size:clamp(1.4rem,5vw,2rem)}
+.cta-section p{color:rgba(255,255,255,.85);margin-bottom:2rem;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.6}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.footer-grid{display:grid!important;grid-template-columns:2fr 1fr 1fr 1fr!important;gap:2rem!important}
+.footer-bottom{display:flex!important;justify-content:space-between!important;gap:1rem!important;flex-wrap:wrap!important}
+/* MODAL - SAME AS ALL PAGES */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.modal-overlay.open{display:flex}
+.modal-box{background:var(--bg-card,#fff);border-radius:16px;padding:1.5rem;width:100%;max-width:420px;max-height:calc(100dvh - 32px);overflow-y:auto;position:relative}
+.modal-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border:none;background:var(--bg-secondary);border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
+.modal-icon{width:56px;height:56px;border-radius:50%;background:var(--primary-xlight);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem}
+.auth-tabs{display:flex;gap:8px;margin-bottom:1.25rem}
+.auth-tab{flex:1;padding:.7rem;border:none;border-radius:10px;cursor:pointer;background:var(--bg-secondary);min-height:44px}
+.auth-tab.active{background:var(--primary);color:#fff}
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;margin-bottom:.4rem;font-weight:600;font-size:.9rem}
+.divider{display:flex;align-items:center;gap:12px;margin:1rem 0;color:var(--text-muted);font-size:.85rem}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.btn-full{width:100%}
+/* RESPONSIVE */
+@media(max-width:1024px){.nav-links{display:none!important}.hamburger{display:flex!important}.footer-grid{grid-template-columns:1fr 1fr!important}}
+@media(max-width:768px){
+.navbar .container{height:56px!important}
+.grid-2{grid-template-columns:1fr!important;gap:1.25rem!important}
+.grid-3{grid-template-columns:1fr 1fr!important;gap:1rem!important}
+.values-grid{grid-template-columns:1fr!important}
+.stats-grid{grid-template-columns:repeat(2,1fr)!important;gap:.85rem!important}
+.stat-card{padding:1.25rem .75rem!important}
+.ai-step{padding:1rem;gap:.85rem}
+.cta-section{padding:3rem 0}
+.cta-btns{flex-direction:column;align-items:stretch}
+.cta-btns .btn{width:100%}
+.footer-grid{grid-template-columns:1fr!important}
+.modal-box{padding:1.1rem;max-height:calc(100dvh - 16px)}
+}
+@media(max-width:480px){.grid-3{grid-template-columns:1fr!important}.team-avatar,.team-avatar.icon{width:90px;height:90px}.timeline{padding-left:1.5rem}.timeline-item::before{left:-1.94rem}}
+@media(max-width:900px) and (orientation:landscape){
+.navbar .container{height:56px!important}
+.grid-2{grid-template-columns:1fr 1fr!important}
+.grid-3{grid-template-columns:repeat(3,1fr)!important}
+.stats-grid{grid-template-columns:repeat(4,1fr)!important}
+.values-grid{grid-template-columns:repeat(2,1fr)!important}
+.about-hero{padding:1.5rem 0 1.5rem}
+.cta-section{padding:2.5rem 0}
+}
+</style>
+</head>
+<body>
+<div id="page-loader"><div class="loader-logo"><span class="material-symbols-outlined">movie</span> AI Flix</div><div class="loader-spinner"></div></div>
+
+<nav class="navbar" role="navigation"><div class="container">
+<a href="index.html" class="nav-logo"><span class="logo-icon material-symbols-outlined">play_arrow</span> AI Flix CM</a>
+<div class="nav-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html" class="active">About</a><a href="contact.html">Contact</a><a href="settings.html">Settings</a></div>
+<div class="nav-actions"><button class="btn btn-sm btn-outline" id="btn-login" onclick="openAuthModal()">Login</button><img src="" alt="Profile" class="nav-avatar" id="nav-avatar" style="display:none" onclick="window.location.href='settings.html'" /><button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu(event)"><span></span><span></span><span></span></button></div>
+</div>
+<div id="mobile-menu" class="mobile-menu">
+<a href="index.html" onclick="closeMenu()"><span class="material-symbols-outlined">home</span> Home</a>
+<a href="services.html" onclick="closeMenu()"><span class="material-symbols-outlined">movie</span> Services</a>
+<a href="about.html" class="active" onclick="closeMenu()"><span class="material-symbols-outlined">info</span> About</a>
+<a href="contact.html" onclick="closeMenu()"><span class="material-symbols-outlined">call</span> Contact</a>
+<a href="settings.html" onclick="closeMenu()"><span class="material-symbols-outlined">settings</span> Settings</a>
+<a href="#" id="mobile-login" onclick="openAuthModal();closeMenu();return false;"><span class="material-symbols-outlined">key</span> Login</a>
+</div></nav>
+
+<main class="page-content">
+<section class="about-hero"><div class="container"><span class="section-tag" style="background:rgba(255,255,255,.2);color:#fff">Our Story</span><h1>About AI Flix Cameroon</h1><p>We're building Cameroon's first dedicated AI-generated video streaming platform — making cutting-edge AI content accessible, affordable, and relevant to every Cameroonian.</p></div></section>
+
+<section class="section"><div class="container"><div class="grid-2" style="align-items:center">
+<div><span class="section-tag">Our Purpose</span><h2>Mission &amp; Vision</h2><p style="margin-top:1rem;font-size:1.05rem;line-height:1.8">Our <strong>mission</strong> is to democratise entertainment in Cameroon by delivering premium AI-generated video content at an affordable price — just <strong>500 FCFA per film</strong>, all seasons included, accessible via MTN Mobile Money.</p><p style="margin-top:.875rem;font-size:1.05rem;line-height:1.8">Our <strong>vision</strong> is to become the leading AI-powered streaming platform in Central Africa, producing thousands of AI series that reflect the rich cultures, languages, and stories of the region.</p><div style="display:flex;gap:1rem;margin-top:1.75rem;flex-wrap:wrap"><a href="services.html" class="btn btn-primary">Browse Films <span class="material-symbols-outlined">arrow_forward</span></a><a href="contact.html" class="btn btn-outline">Contact Us</a></div></div>
+<div class="values-grid">
+<div class="value-card"><div class="icon"><span class="material-symbols-outlined">target</span></div><h4>Accessible</h4><p>500 FCFA per film — all seasons — makes premium AI content affordable for everyone in Cameroon.</p></div>
+<div class="value-card"><div class="icon"><span class="material-symbols-outlined">smart_toy</span></div><h4>Innovative</h4><p>Every video is produced using the latest AI generation tools — unique visuals every time.</p></div>
+<div class="value-card"><div class="icon"><span class="material-symbols-outlined">public</span></div><h4>Local</h4><p>Stories inspired by Cameroonian culture, in both English and French.</p></div>
+<div class="value-card"><div class="icon"><span class="material-symbols-outlined">lock</span></div><h4>Secure</h4><p>MTN MoMo payments are encrypted and secure. Your data stays private.</p></div>
+</div>
+</div></div></section>
+
+<section class="section" style="background:var(--bg-secondary)"><div class="container"><div class="section-header"><span class="section-tag">Behind the Scenes</span><h2>How Our AI Videos Are Created</h2><p>Each AI Flix series goes through a 5-step AI production pipeline — from story concept to final upload.</p></div><div style="max-width:700px;margin:0 auto">
+<div class="ai-step"><div class="ai-step-num">1</div><div><h4>Story &amp; Script Generation</h4><p>Our team uses advanced language models to generate compelling scripts tailored to Cameroonian culture and audience preferences.</p></div></div>
+<div class="ai-step"><div class="ai-step-num">2</div><div><h4>AI Visual Generation</h4><p>AI image and video generation tools bring each scene to life — characters, environments, and action sequences are all AI-produced.</p></div></div>
+<div class="ai-step"><div class="ai-step-num">3</div><div><h4>Voice &amp; Audio Synthesis</h4><p>AI voice synthesis creates realistic narration and dialogue in both English and French, with authentic Cameroonian accents.</p></div></div>
+<div class="ai-step"><div class="ai-step-num">4</div><div><h4>Video Editing &amp; Assembly</h4><p>AI-assisted editing tools assemble scenes, add transitions, music, and subtitles into polished 3–10 minute episodes.</p></div></div>
+<div class="ai-step"><div class="ai-step-num">5</div><div><h4>Quality Review &amp; Upload</h4><p>Our human team reviews every episode before it goes live on the platform to ensure quality standards are met.</p></div></div>
+</div></div></section>
+
+<section class="section"><div class="container"><div class="section-header"><span class="section-tag">By the Numbers</span><h2>Platform at a Glance</h2></div><div class="stats-grid">
+<div class="card stat-card"><div class="stat-num" id="stat-films">—</div><div class="stat-label">AI Films</div></div>
+<div class="card stat-card"><div class="stat-num" id="stat-parts">—</div><div class="stat-label">Episodes / Parts</div></div>
+<div class="card stat-card"><div class="stat-num" id="stat-topics">—</div><div class="stat-label">Topics</div></div>
+<div class="card stat-card"><div class="stat-num">2</div><div class="stat-label">Languages</div></div>
+</div><p style="text-align:center;color:var(--text-muted);font-size:.85rem;margin-top:1rem">Live numbers from the platform — updated as admin adds films.</p></div></section>
+
+<section class="section" style="background:var(--bg-secondary)"><div class="container"><div class="section-header"><span class="section-tag">The People</span><h2>Meet Our Team</h2><p>A passionate team of AI enthusiasts, filmmakers, and tech innovators from Cameroon.</p></div><div class="grid-3" style="max-width:900px;margin:0 auto">
+<div class="card team-card"><img src="junior.jpg" alt="Michael Junior Brice — Founder & CEO" class="team-avatar" onerror="this.style.display='none'" /><h4>Michael Junior Brice</h4><p class="role">Founder &amp; CEO</p><p>Visionary behind AI Flix Cameroon. Passionate about making AI-powered entertainment accessible across Africa.</p></div>
+<div class="card team-card"><div class="team-avatar icon"><span class="material-symbols-outlined" style="font-size:48px">palette</span></div><h4>Creative Director</h4><p class="role">AI Visual Producer</p><p>Leads the AI video generation pipeline — from prompt engineering to final visual output for every series.</p></div>
+<div class="card team-card"><div class="team-avatar icon"><span class="material-symbols-outlined" style="font-size:48px">code</span></div><h4>Tech Lead</h4><p class="role">Full-Stack Developer</p><p>Builds and maintains the AI Flix platform, payment integrations, and Supabase backend infrastructure.</p></div>
+</div></div></section>
+
+<section class="section"><div class="container"><div class="section-header"><span class="section-tag">Our Journey</span><h2>Platform Timeline</h2></div><div style="max-width:600px;margin:0 auto"><div class="timeline">
+<div class="timeline-item"><span class="year">2025</span><h4>Concept &amp; Foundation</h4><p>AI Flix Cameroon was conceived to bring affordable AI entertainment to Cameroonian audiences. First AI video experiments began.</p></div>
+<div class="timeline-item"><span class="year">Early 2026</span><h4>Platform Build</h4><p>Development of the full web platform with Supabase backend, MTN MoMo payment integration, and custom video player.</p></div>
+<div class="timeline-item"><span class="year">Mid 2026</span><h4>Beta Launch</h4><p>Beta launch with series across topics. Early users provided invaluable feedback that shaped the current platform.</p></div>
+<div class="timeline-item"><span class="year">Oct 2026</span><h4>Official Launch</h4><p>AI Flix Cameroon officially launches with films, topics, and full MTN MoMo payment support. Available in English and French.</p></div>
+<div class="timeline-item"><span class="year">2027</span><h4>Expansion</h4><p>Plans to expand to mobile apps, add more languages, and grow to 200+ films across all of Central Africa.</p></div>
+</div></div></div></section>
+
+<section class="cta-section"><div class="container"><h2>Join the AI Flix Community</h2><p>Start watching AI-generated series today. Sign up free and unlock your first film for just 500 FCFA — all seasons included.</p><div class="cta-btns"><a href="services.html" class="btn btn-accent btn-lg"><span class="material-symbols-outlined">play_arrow</span> Start Watching</a><a href="contact.html" class="btn btn-ghost btn-lg"><span class="material-symbols-outlined">call</span> Contact Us</a></div></div></section>
+</main>
+
+<footer class="footer"><div class="container"><div class="footer-grid">
+<div class="footer-brand"><div class="nav-logo"><span class="logo-icon material-symbols-outlined">play_arrow</span> AI Flix CM</div><p>Cameroon's premier AI-generated video streaming platform.</p><div class="footer-socials"><a href="#" class="social-btn" aria-label="Facebook">f</a><a href="#" class="social-btn" aria-label="Instagram"><span class="material-symbols-outlined">photo_camera</span></a><a href="https://wa.me/237683329891" class="social-btn" aria-label="WhatsApp" target="_blank" rel="noopener"><span class="material-symbols-outlined">chat</span></a></div></div>
+<div class="footer-col"><h4>Platform</h4><a href="services.html">Browse Films</a><a href="index.html">Home</a></div>
+<div class="footer-col"><h4>Company</h4><a href="about.html">About Us</a><a href="contact.html">Contact</a></div>
+<div class="footer-col"><h4>Support</h4><a href="https://wa.me/237683329891" target="_blank" rel="noopener">WhatsApp</a><a href="settings.html">Settings</a></div>
+</div><div class="footer-bottom"><span>© 2026 AI Flix Cameroon.</span><span style="display:flex;align-items:center;gap:.3rem">Made with <span class="material-symbols-outlined" style="font-size:16px;color:#e53935">favorite</span> in Cameroon</span></div></div></footer>
+
+<div class="modal-overlay" id="auth-modal"><div class="modal-box"><button class="modal-close" onclick="closeAuthModal()"><span class="material-symbols-outlined">close</span></button><div class="modal-icon"><span class="material-symbols-outlined">movie</span></div><h3 style="text-align:center;margin-bottom:1.5rem">Sign in to AI Flix CM</h3><div class="auth-tabs"><button class="auth-tab active" data-tab="login" onclick="switchAuthTab('login')">Sign In</button><button class="auth-tab" data-tab="register" onclick="switchAuthTab('register')">Create Account</button></div>
+<form class="auth-form" data-form="login" onsubmit="handleLogin(event)"><div class="form-group"><label for="login-email">Email</label><input type="email" id="login-email" required placeholder="your@email.com" /></div><div class="form-group"><label for="login-password">Password</label><input type="password" id="login-password" required placeholder="••••••••" /></div><button type="submit" class="btn btn-primary btn-full">Sign In</button><div class="divider"><span>or</span></div><button type="button" class="btn btn-outline btn-full" onclick="handleGoogleLogin()">Continue with Google</button></form>
+<form class="auth-form" data-form="register" style="display:none" onsubmit="handleRegister(event)"><div class="form-group"><label for="reg-name">Full Name</label><input type="text" id="reg-name" required placeholder="Your full name" /></div><div class="form-group"><label for="reg-email">Email</label><input type="email" id="reg-email" required placeholder="your@email.com" /></div><div class="form-group"><label for="reg-password">Password</label><input type="password" id="reg-password" required minlength="6" placeholder="Min 6 characters" /></div><button type="submit" class="btn btn-primary btn-full">Create Account</button></form>
+</div></div>
+<div id="toast-container"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
+<script src="supabase.js"></script>
+<script src="script.js"></script>
+<script>
+/* MENU - SAME AS ALL PAGES */
+function toggleMenu(e){if(e)e.stopPropagation();var m=document.getElementById('mobile-menu'),h=document.getElementById('hamburger');if(!m)return;if(m.classList.contains('open'))closeMenu();else{m.classList.add('open');if(h)h.classList.add('open')}}
+function closeMenu(){var m=document.getElementById('mobile-menu'),h=document.getElementById('hamburger');if(m)m.classList.remove('open');if(h)h.classList.remove('open')}
+document.addEventListener('click',function(e){var m=document.getElementById('mobile-menu'),h=document.getElementById('hamburger');if(!m||!m.classList.contains('open'))return;if(!m.contains(e.target)&&h&&!h.contains(e.target))closeMenu()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
+(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('aiflix_theme')||'light')})();
+/* HEADER AUTH STATE - SAME AS INDEX */
+document.addEventListener('DOMContentLoaded',async()=>{
+  var user=null;
+  try{if(typeof window.supabaseClient!=='undefined'&&window.supabaseClient.auth){var r=await window.supabaseClient.auth.getUser();user=r.data&&r.data.user?r.data.user:null}}catch(e){}
+  var loginBtn=document.getElementById('btn-login');if(loginBtn)loginBtn.style.display=user?'none':'';
+  var mLogin=document.getElementById('mobile-login');if(mLogin)mLogin.style.display=user?'none':'';
+  var av=document.getElementById('nav-avatar');if(av&&user){av.style.display='block';av.src='https://ui-avatars.com/api/?name='+encodeURIComponent(user.user_metadata&&user.user_metadata.full_name?user.user_metadata.full_name:user.email)+'&background=1976D2&color=fff'}
+  loadLiveStats();
+});
+/* LIVE STATS - FROM SAME TABLES AS SERVICES / ADMIN */
+async function loadLiveStats(){
+  if(typeof window.supabaseClient==='undefined')return;
+  try{
+    var f=await window.supabaseClient.from('films').select('id',{count:'exact',head:true});
+    var p=await window.supabaseClient.from('parts').select('id',{count:'exact',head:true});
+    var t=await window.supabaseClient.from('topics').select('id',{count:'exact',head:true});
+    if(f.count!=null)document.getElementById('stat-films').textContent=f.count;
+    if(p.count!=null)document.getElementById('stat-parts').textContent=p.count;
+    if(t.count!=null)document.getElementById('stat-topics').textContent=t.count;
+  }catch(e){}
+}
+</script>
+</body>
+</html>
