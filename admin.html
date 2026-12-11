@@ -17,23 +17,22 @@ img{max-width:100%;height:auto}
 .material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;vertical-align:middle;line-height:1}
 input,select,textarea{width:100%!important;max-width:100%!important;font-size:16px!important}
 .btn{min-height:44px!important;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;white-space:nowrap}
-/* HEADER - clean, responsive */
 .navbar{position:sticky;top:0;z-index:1000}
-.navbar .container{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;height:64px!important}
-.nav-logo{font-size:1rem!important;white-space:nowrap!important;display:flex!important;align-items:center!important;gap:6px!important;text-decoration:none;flex-shrink:0}
-.nav-actions{display:flex!important;align-items:center!important;gap:8px!important;flex-shrink:0}
+.navbar .container{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;height:56px!important;min-width:0}
+.nav-logo{font-size:.95rem!important;white-space:nowrap!important;display:flex!important;align-items:center!important;gap:6px!important;text-decoration:none;flex-shrink:0}
+.nav-actions{display:flex!important;align-items:center!important;gap:8px!important;flex-shrink:0;min-width:0;flex-wrap:nowrap!important}
 .admin-email{font-size:.82rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
-.nav-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;cursor:pointer;flex-shrink:0}
-.hamburger{width:44px!important;height:44px!important;display:none!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;background:transparent!important;border:none!important;cursor:pointer!important;color:inherit}
-.hamburger span{display:block!important;width:22px!important;height:2px!important;background:currentColor!important;border-radius:2px!important}
-.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-avatar{width:32px!important;height:32px!important;min-width:32px!important;border-radius:50%;object-fit:cover;cursor:pointer;flex-shrink:0}
+.hamburger{width:36px!important;height:36px!important;min-width:36px!important;display:none!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;background:transparent!important;border:none!important;cursor:pointer!important;color:inherit;flex-shrink:0}
+.hamburger span{display:block!important;width:20px!important;height:2px!important;background:currentColor!important;border-radius:2px!important}
+.hamburger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
 .hamburger.open span:nth-child(2){opacity:0}
-.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.hamburger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 .mobile-menu{display:none;background:var(--bg-card,#fff);border-top:1px solid var(--border);padding:8px 16px 12px;flex-direction:column;gap:4px}
 .mobile-menu.open{display:flex}
 .mobile-menu a{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;text-decoration:none;color:var(--text);min-height:48px}
+.mobile-menu a.logout-link{color:#c62828;border-top:1px solid var(--border);margin-top:4px}
 @media(min-width:1025px){.mobile-menu{display:none!important}}
-/* HERO + TABS */
 .admin-hero{background:var(--grad-hero);padding:calc(var(--nav-h) + 1rem) 0 1.25rem;color:#fff}
 .admin-hero h1{color:#fff;display:flex;align-items:center;gap:.5rem;font-size:clamp(1.3rem,5vw,1.9rem)}
 .admin-hero p{color:rgba(255,255,255,.85);font-size:.92rem}
@@ -42,10 +41,16 @@ input,select,textarea{width:100%!important;max-width:100%!important;font-size:16
 .stat-card .stat-value{font-size:1.6rem;font-weight:800;color:var(--primary)}
 .stat-card .stat-label{font-size:.82rem;color:var(--text-muted)}
 .tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.25rem}
-.tab-btn{padding:.6rem 1rem;border:1px solid var(--border);border-radius:20px;background:var(--bg-card);cursor:pointer;font-weight:600;font-size:.88rem;min-height:40px}
+.tab-btn{padding:.6rem 1rem;border:1px solid var(--border);border-radius:20px;background:var(--bg-card);cursor:pointer;font-weight:600;font-size:.88rem;min-height:40px;display:inline-flex;align-items:center;gap:6px}
 .tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
 .tab-btn .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e53935;margin-left:4px;vertical-align:middle}
+.admin-nav-dropdown{margin-bottom:1.25rem}
+.admin-nav-dropdown label{display:block;font-size:.85rem;font-weight:600;margin-bottom:.4rem}
+.admin-nav-select{height:48px!important;border:1.5px solid var(--border)!important;border-radius:12px!important;background:var(--bg-card)!important;color:var(--text)!important;padding:0 12px!important;font-weight:600!important;cursor:pointer}
+.admin-nav-select:focus{outline:none;border-color:var(--primary)!important;box-shadow:0 0 0 3px rgba(25,118,210,.12)}
+#admin-tabs-hidden{display:none!important}
 .settings-card{background:var(--bg-card);border-radius:16px;padding:1.25rem;border:1px solid var(--border);margin-bottom:1.25rem}
+.settings-card h3{display:flex;align-items:center;gap:.5rem}
 .admin-panel{display:none}
 .admin-panel.active{display:block;animation:fadeIn .2s ease}
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
@@ -58,6 +63,14 @@ input,select,textarea{width:100%!important;max-width:100%!important;font-size:16
 .claim-card{border:1px solid var(--border);border-radius:12px;padding:1rem;margin-bottom:.75rem;background:var(--bg-card)}
 .claim-card.pending{border-left:4px solid #ff9800}
 .claim-card.approved{border-left:4px solid #2e7d32;opacity:.7}
+.admin-select{height:44px!important;border:1.5px solid var(--border)!important;border-radius:11px!important;background:var(--bg-card)!important;color:var(--text)!important;padding:0 12px!important;font-weight:500!important;cursor:pointer;appearance:auto}
+.admin-select:focus{outline:none;border-color:var(--primary)!important;box-shadow:0 0 0 3px rgba(25,118,210,.12)}
+.admin-select optgroup{font-weight:700;color:var(--text);background:var(--bg-secondary)}
+.admin-select option{font-weight:500;padding:8px}
+.filter-row{display:flex;gap:.75rem;align-items:center;margin:1rem 0;flex-wrap:wrap}
+.filter-row label{font-size:.85rem;font-weight:600}
+.drive-hint{font-size:.78rem;color:#2e7d32;margin-top:.3rem;display:none}
+.drive-hint.show{display:block}
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;display:none;align-items:center;justify-content:center;padding:12px;overflow-y:auto}
 .modal-overlay.open{display:flex}
 .modal-box{background:var(--bg-card,#fff);border-radius:16px;padding:1.5rem;width:100%;max-width:480px;max-height:calc(100dvh - 24px);overflow-y:auto;position:relative}
@@ -81,7 +94,7 @@ input,select,textarea{width:100%!important;max-width:100%!important;font-size:16
 #offline-banner{display:none;position:fixed;top:0;left:0;right:0;background:#E65100;color:#fff;text-align:center;padding:.5rem 1rem;font-size:.85rem;font-weight:600;z-index:9999}
 @media(max-width:1024px){.nav-links{display:none!important}.hamburger{display:flex!important}.stats-grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr!important}}
 @media(max-width:768px){
-.navbar .container{height:56px!important}
+.navbar .container{height:52px!important}
 .admin-email{display:none!important}
 .form-grid2{grid-template-columns:1fr}
 .settings-card{padding:1rem}
@@ -99,7 +112,7 @@ input,select,textarea{width:100%!important;max-width:100%!important;font-size:16
 <nav class="navbar"><div class="container">
 <a href="index.html" class="nav-logo"><span class="logo-icon material-symbols-outlined">play_arrow</span> AI Flix CM</a>
 <div class="nav-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="settings.html">Settings</a><a href="admin.html" class="active">Admin</a></div>
-<div class="nav-actions"><span class="admin-email" id="admin-email-display"></span><img src="" alt="Admin" class="nav-avatar" id="nav-avatar" style="display:none" onclick="window.location.href='settings.html'" /><a href="index.html" class="btn btn-sm btn-outline">Site</a><button class="btn btn-sm" id="logout-btn" onclick="adminLogout()" style="display:none;background:#ffebee;color:#c62828;border:1px solid #ef9a9a"><span class="material-symbols-outlined">logout</span> Sign Out</button><button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu(event)"><span></span><span></span><span></span></button></div>
+<div class="nav-actions"><span class="admin-email" id="admin-email-display"></span><img src="" alt="Admin" class="nav-avatar" id="nav-avatar" style="display:none" onclick="window.location.href='settings.html'" /><a href="index.html" class="btn btn-sm btn-outline">Site</a><button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu(event)"><span></span><span></span><span></span></button></div>
 </div>
 <div id="mobile-menu" class="mobile-menu">
 <a href="index.html" onclick="closeMenu()"><span class="material-symbols-outlined">home</span> Home</a>
@@ -108,9 +121,9 @@ input,select,textarea{width:100%!important;max-width:100%!important;font-size:16
 <a href="contact.html" onclick="closeMenu()"><span class="material-symbols-outlined">call</span> Contact</a>
 <a href="settings.html" onclick="closeMenu()"><span class="material-symbols-outlined">settings</span> Settings</a>
 <a href="admin.html" class="active" onclick="closeMenu()"><span class="material-symbols-outlined">admin_panel_settings</span> Admin</a>
+<a href="#" class="logout-link" onclick="adminLogout();closeMenu();return false;"><span class="material-symbols-outlined">logout</span> Sign Out</a>
 </div></nav>
 
-<!-- LOGIN -->
 <div id="admin-login-section">
 <div class="admin-hero"><div class="container"><h1><span class="material-symbols-outlined">admin_panel_settings</span> Admin Panel</h1><p>Manage films, wallet top-ups and users. Admin only.</p></div></div>
 <div class="container" style="padding:2rem 16px 4rem;max-width:520px"><div class="settings-card" style="text-align:center"><div style="width:56px;height:56px;border-radius:50%;background:var(--primary-xlight);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem"><span class="material-symbols-outlined">lock</span></div><h2>Admin Login</h2><p style="color:var(--text-muted);font-size:.9rem;margin-bottom:1.25rem">Admin: <b id="admin-login-email-label">michaeljuniorbrice@gmail.com</b></p>
@@ -119,7 +132,6 @@ input,select,textarea{width:100%!important;max-width:100%!important;font-size:16
 </div></div>
 </div>
 
-<!-- DASHBOARD -->
 <div id="admin-dashboard" style="display:none">
 <div class="admin-hero"><div class="container"><h1><span class="material-symbols-outlined">dashboard</span> Admin Dashboard</h1><p id="hero-subtitle">1 film = 1 credit (100 FCFA) • Top-up 500 FCFA = 5 credits</p></div></div>
 <div class="container" style="padding-top:1.5rem;padding-bottom:4rem">
@@ -130,60 +142,70 @@ input,select,textarea{width:100%!important;max-width:100%!important;font-size:16
 <div class="stat-card"><div class="stat-value" id="stat-revenue">—</div><div class="stat-label">Revenue (FCFA)</div></div>
 </div>
 
-<!-- TABS - One control for everything -->
-<div class="tabs" id="admin-tabs">
-<button class="tab-btn active" data-tab="claims" onclick="switchTab('claims')">💰 Top-up Claims <span class="dot" id="claims-dot" style="display:none"></span></button>
-<button class="tab-btn" data-tab="films" onclick="switchTab('films')">🎬 Films</button>
-<button class="tab-btn" data-tab="seasons" onclick="switchTab('seasons')">📺 Seasons</button>
-<button class="tab-btn" data-tab="parts" onclick="switchTab('parts')">▶️ Parts</button>
-<button class="tab-btn" data-tab="users" onclick="switchTab('users')">👥 Users & Wallet</button>
-<button class="tab-btn" data-tab="purchases" onclick="switchTab('purchases')">🧾 Purchases</button>
-<button class="tab-btn" data-tab="topics" onclick="switchTab('topics')">🏷️ Topics</button>
+<div class="admin-nav-dropdown">
+<label for="admin-section-select">Choose a section:</label>
+<select id="admin-section-select" class="admin-nav-select" onchange="switchTab(this.value)">
+<optgroup label="Payments">
+<option value="claims">Top-up Claims</option>
+<option value="purchases">Purchases</option>
+</optgroup>
+<optgroup label="Content">
+<option value="films">Films</option>
+<option value="seasons">Seasons</option>
+<option value="parts">Parts</option>
+<option value="topics">Topics</option>
+</optgroup>
+<optgroup label="Users">
+<option value="users">Users &amp; Wallet</option>
+</optgroup>
+</select>
 </div>
 
-<!-- CLAIMS - NEW: Wallet top-ups -->
+<div class="tabs" id="admin-tabs-hidden">
+<button class="tab-btn active" data-tab="claims" onclick="switchTab('claims')"><span class="material-symbols-outlined">payments</span> Top-up Claims <span class="dot" id="claims-dot" style="display:none"></span></button>
+<button class="tab-btn" data-tab="films" onclick="switchTab('films')"><span class="material-symbols-outlined">movie</span> Films</button>
+<button class="tab-btn" data-tab="seasons" onclick="switchTab('seasons')"><span class="material-symbols-outlined">tv</span> Seasons</button>
+<button class="tab-btn" data-tab="parts" onclick="switchTab('parts')"><span class="material-symbols-outlined">play_arrow</span> Parts</button>
+<button class="tab-btn" data-tab="users" onclick="switchTab('users')"><span class="material-symbols-outlined">group</span> Users &amp; Wallet</button>
+<button class="tab-btn" data-tab="purchases" onclick="switchTab('purchases')"><span class="material-symbols-outlined">receipt</span> Purchases</button>
+<button class="tab-btn" data-tab="topics" onclick="switchTab('topics')"><span class="material-symbols-outlined">label</span> Topics</button>
+</div>
+
 <div class="admin-panel active" id="panel-claims">
-<div class="settings-card"><h3>💰 Top-up Claims — Approve = +5 credits</h3><p style="font-size:.85rem;color:var(--text-muted)">User pays 500 FCFA on Fapshi → submits Transaction ID → you verify on Fapshi → Approve. Never approve without checking Fapshi.</p><div id="claims-list" style="margin-top:1rem"></div></div>
+<div class="settings-card"><h3><span class="material-symbols-outlined">payments</span> Top-up Claims — Approve = +5 credits</h3><p style="font-size:.85rem;color:var(--text-muted)">User pays 500 FCFA on Fapshi → submits Transaction ID → you verify on Fapshi → Approve. Never approve without checking Fapshi.</p><div id="claims-list" style="margin-top:1rem"></div></div>
 </div>
 
-<!-- FILMS -->
 <div class="admin-panel" id="panel-films">
-<div class="settings-card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem"><h3>🎬 Films — 1 credit each</h3><button class="btn btn-primary btn-sm" onclick="openAddModal('film')">+ Add Film</button></div><div class="table-wrap" style="margin-top:1rem"><table class="data-table"><thead><tr><th>Thumb</th><th>Title</th><th>Category</th><th>Seasons</th><th>Price</th><th>Actions</th></tr></thead><tbody id="films-tbody"><tr><td colspan="6" style="text-align:center;padding:2rem">Loading…</td></tr></tbody></table></div></div>
+<div class="settings-card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem"><h3><span class="material-symbols-outlined">movie</span> Films — 1 credit each</h3><button class="btn btn-primary btn-sm" onclick="openAddModal('film')"><span class="material-symbols-outlined">add</span> Add Film</button></div><div class="table-wrap" style="margin-top:1rem"><table class="data-table"><thead><tr><th>Thumb</th><th>Title</th><th>Category</th><th>Seasons</th><th>Price</th><th>Actions</th></tr></thead><tbody id="films-tbody"><tr><td colspan="6" style="text-align:center;padding:2rem">Loading…</td></tr></tbody></table></div></div>
 </div>
 
-<!-- SEASONS -->
 <div class="admin-panel" id="panel-seasons">
-<div class="settings-card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem"><h3>📺 Seasons</h3><button class="btn btn-primary btn-sm" onclick="openAddModal('season')">+ Add Season</button></div><div class="table-wrap" style="margin-top:1rem"><table class="data-table"><thead><tr><th>Film</th><th>Season</th><th>Title</th><th>Parts</th><th>Actions</th></tr></thead><tbody id="seasons-tbody"><tr><td colspan="5" style="text-align:center;padding:2rem">Loading…</td></tr></tbody></table></div></div>
+<div class="settings-card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem"><h3><span class="material-symbols-outlined">tv</span> Seasons</h3><button class="btn btn-primary btn-sm" onclick="openAddModal('season')"><span class="material-symbols-outlined">add</span> Add Season</button></div><div class="table-wrap" style="margin-top:1rem"><table class="data-table"><thead><tr><th>Film</th><th>Season</th><th>Title</th><th>Parts</th><th>Actions</th></tr></thead><tbody id="seasons-tbody"><tr><td colspan="5" style="text-align:center;padding:2rem">Loading…</td></tr></tbody></table></div></div>
 </div>
 
-<!-- PARTS -->
 <div class="admin-panel" id="panel-parts">
-<div class="settings-card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem"><h3>▶️ Parts / Videos</h3><button class="btn btn-primary btn-sm" onclick="openAddModal('part')">+ Add Part</button></div><div style="display:flex;gap:.75rem;align-items:center;margin:1rem 0;flex-wrap:wrap"><label style="font-size:.85rem;font-weight:600">Filter:</label><select id="parts-filter-season" onchange="loadPartsTable()" style="height:44px;border:2px solid var(--border);border-radius:12px;background:var(--bg-card);color:var(--text);min-width:160px"><option value="">All seasons</option></select></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Thumb</th><th>Season</th><th>Pt#</th><th>Title</th><th>Duration</th><th>Video</th><th>Actions</th></tr></thead><tbody id="parts-tbody"><tr><td colspan="7" style="text-align:center;padding:2rem">Loading…</td></tr></tbody></table></div></div>
+<div class="settings-card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem"><h3><span class="material-symbols-outlined">play_arrow</span> Parts / Videos</h3><button class="btn btn-primary btn-sm" onclick="openAddModal('part')"><span class="material-symbols-outlined">add</span> Add Part</button></div><div class="filter-row"><label>Filter by Film / Season:</label><select id="parts-filter-season" class="admin-select" onchange="loadPartsTable()" style="min-width:220px"><option value="">— All seasons —</option></select></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Thumb</th><th>Season</th><th>Pt#</th><th>Title</th><th>Duration</th><th>Video</th><th>Actions</th></tr></thead><tbody id="parts-tbody"><tr><td colspan="7" style="text-align:center;padding:2rem">Loading…</td></tr></tbody></table></div></div>
 </div>
 
-<!-- USERS + WALLET -->
 <div class="admin-panel" id="panel-users">
-<div class="settings-card"><h3>👥 Users & Wallet</h3><p style="font-size:.85rem;color:var(--text-muted)">See credits, give / remove credits, view history. Use + / - for refund or bonus.</p><div class="table-wrap" style="margin-top:1rem"><table class="data-table"><thead><tr><th>Name</th><th>Email</th><th>Credits</th><th>Joined</th><th>Actions</th></tr></thead><tbody id="users-tbody"><tr><td colspan="5" style="text-align:center;padding:2rem">Loading…</td></tr></tbody></table></div></div>
+<div class="settings-card"><h3><span class="material-symbols-outlined">group</span> Users &amp; Wallet</h3><p style="font-size:.85rem;color:var(--text-muted)">See credits, give / remove credits, view history. Use + / - for refund or bonus.</p><div class="table-wrap" style="margin-top:1rem"><table class="data-table"><thead><tr><th>Name</th><th>Email</th><th>Credits</th><th>Joined</th><th>Actions</th></tr></thead><tbody id="users-tbody"><tr><td colspan="5" style="text-align:center;padding:2rem">Loading…</td></tr></tbody></table></div></div>
 </div>
 
-<!-- PURCHASES -->
 <div class="admin-panel" id="panel-purchases">
-<div class="settings-card"><h3>🧾 Purchases — Film unlocks</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>User</th><th>Film</th><th>Amount</th><th>Method</th><th>Date</th></tr></thead><tbody id="purchases-tbody"><tr><td colspan="5" style="text-align:center;padding:2rem">Loading…</td></tr></tbody></table></div></div>
+<div class="settings-card"><h3><span class="material-symbols-outlined">receipt</span> Purchases — Film unlocks</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>User</th><th>Film</th><th>Amount</th><th>Method</th><th>Date</th></tr></thead><tbody id="purchases-tbody"><tr><td colspan="5" style="text-align:center;padding:1rem">Loading…</td></tr></tbody></table></div></div>
 </div>
 
-<!-- TOPICS -->
 <div class="admin-panel" id="panel-topics">
-<div class="settings-card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem"><h3>🏷️ Topics</h3><button class="btn btn-primary btn-sm" onclick="openAddModal('topic')">+ Add Topic</button></div><div class="table-wrap" style="margin-top:1rem"><table class="data-table"><thead><tr><th>Icon</th><th>Name</th><th>Description</th><th>Actions</th></tr></thead><tbody id="topics-tbody"><tr><td colspan="4" style="text-align:center;padding:2rem">Loading…</td></tr></tbody></table></div></div>
+<div class="settings-card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem"><h3><span class="material-symbols-outlined">label</span> Topics</h3><button class="btn btn-primary btn-sm" onclick="openAddModal('topic')"><span class="material-symbols-outlined">add</span> Add Topic</button></div><div class="table-wrap" style="margin-top:1rem"><table class="data-table"><thead><tr><th>Icon</th><th>Name</th><th>Description</th><th>Actions</th></tr></thead><tbody id="topics-tbody"><tr><td colspan="4" style="text-align:center;padding:1rem">Loading…</td></tr></tbody></table></div></div>
 </div>
 
 </div></div>
 
-<!-- ADD MODAL -->
 <div class="modal-overlay" id="add-modal" onclick="if(event.target===this)closeAddModal()"><div class="modal-box"><button type="button" class="modal-close" onclick="closeAddModal()"><span class="material-symbols-outlined">close</span></button><h3 style="text-align:center" id="add-modal-title">Add Film</h3><p style="text-align:center;color:var(--text-muted);font-size:.9rem;margin-bottom:1.25rem" id="add-modal-sub"></p>
-<form id="form-topic" style="display:none" onsubmit="return saveTopic(event)"><div class="form-group"><label>Name *</label><input type="text" id="topic-name" required placeholder="e.g. Action" /></div><div class="form-group"><label>Icon — Material Symbol *</label><input type="text" id="topic-icon" required placeholder="e.g. swords, favorite" /></div><div class="form-group"><label>Description</label><textarea id="topic-desc" rows="2"></textarea></div><button class="btn btn-primary btn-full">Save Topic</button></form>
-<form id="form-film" style="display:none" onsubmit="return saveFilm(event)"><div class="form-grid2"><div class="form-group"><label>Title *</label><input type="text" id="film-title" required /></div><div class="form-group"><label>Category *</label><select id="film-topic" required><option value="">Select category…</option></select></div></div><div class="form-group"><label>Description</label><textarea id="film-desc" rows="2"></textarea></div><div class="form-group"><label>Total Seasons</label><input type="number" id="film-seasons" value="1" min="1" /><p class="form-hint">Price fixed: 1 credit for whole film, all seasons.</p></div><div class="form-group"><label>Thumbnail</label><input type="file" id="film-thumb" accept="image/*" onchange="previewFilmThumb(this)" /><input type="url" id="film-thumb-url" placeholder="Or paste image URL…" style="margin-top:.5rem" /><img id="film-thumb-preview" src="" style="display:none;margin-top:.5rem;height:80px;border-radius:8px;object-fit:cover" /></div><button class="btn btn-primary btn-full">Save Film</button></form>
-<form id="form-season" style="display:none" onsubmit="return saveSeason(event)"><div class="form-grid2"><div class="form-group"><label>Film *</label><select id="season-film" required><option value="">Select film…</option></select></div><div class="form-group"><label>Season Number *</label><input type="number" id="season-number" required min="1" value="1" /></div></div><div class="form-grid2"><div class="form-group"><label>Season Title</label><input type="text" id="season-title" placeholder="e.g. The Beginning" /></div><div class="form-group"><label>Description</label><input type="text" id="season-desc" /></div></div><label style="display:flex;align-items:center;gap:.6rem;font-weight:600;margin-bottom:.75rem"><input type="checkbox" id="season-attach-video" onchange="toggleSeasonVideo(this)" style="width:16px;height:16px" /> Also add Part 1 video now (Part 1 is always FREE)</label><div id="season-video-section" style="display:none"><div class="form-group"><label>Part 1 Title</label><input type="text" id="season-part1-title" placeholder="e.g. Episode 1" /></div><div class="form-group"><label>Video</label><input type="file" id="season-video-file" accept="video/*" /><input type="url" id="season-video-url" placeholder="Or paste Drive / MP4 link…" style="margin-top:.5rem" /></div></div><button class="btn btn-primary btn-full">Save Season</button></form>
-<form id="form-part" style="display:none" onsubmit="return savePart(event)"><div class="form-grid2"><div class="form-group"><label>Season *</label><select id="part-season" required><option value="">Select season…</option></select></div><div class="form-group"><label>Part Number *</label><input type="number" id="part-number" required min="1" value="1" /></div></div><div class="form-grid2"><div class="form-group"><label>Title *</label><input type="text" id="part-title" required /></div><div class="form-group"><label>Duration (seconds)</label><input type="number" id="part-duration" min="0" value="0" /></div></div><div class="form-group"><label>Description</label><textarea id="part-desc" rows="2"></textarea></div><div class="form-group"><label>Video *</label><input type="file" id="part-video" accept="video/*" /><input type="url" id="part-video-url" placeholder="Or paste Drive / MP4 link…" style="margin-top:.5rem" /><p class="form-hint">Drive: set file to Anyone with link can view.</p></div><div class="form-group"><label>Thumbnail (optional)</label><input type="file" id="part-thumb" accept="image/*" /><input type="url" id="part-thumb-url" placeholder="Or paste thumbnail URL…" style="margin-top:.5rem" /></div><button class="btn btn-primary btn-full">Save Part</button></form>
+<form id="form-topic" style="display:none" onsubmit="return saveTopic(event)"><div class="form-group"><label>Category Name *</label><input type="text" id="topic-name" required placeholder="e.g. Action" /></div><div class="form-group"><label>Icon — Material Symbol *</label><input type="text" id="topic-icon" required placeholder="e.g. swords, favorite" /></div><div class="form-group"><label>Description</label><textarea id="topic-desc" rows="2"></textarea></div><button class="btn btn-primary btn-full">Save Topic</button></form>
+<form id="form-film" style="display:none" onsubmit="return saveFilm(event)"><div class="form-grid2"><div class="form-group"><label>Title *</label><input type="text" id="film-title" required /></div><div class="form-group"><label>Category *</label><select id="film-topic" class="admin-select" required><option value="">— Loading categories… —</option></select><p class="form-hint" id="film-topic-hint" style="display:none;color:#c62828">No categories found. Please add a Topic first from Topics section.</p></div></div><div class="form-group"><label>Description</label><textarea id="film-desc" rows="2"></textarea></div><div class="form-group"><label>Total Seasons</label><input type="number" id="film-seasons" value="1" min="1" /><p class="form-hint">Price fixed: 1 credit for whole film, all seasons.</p></div><div class="form-group"><label>Thumbnail</label><input type="file" id="film-thumb" accept="image/*" onchange="previewFilmThumb(this)" /><input type="url" id="film-thumb-url" placeholder="Or paste image URL…" style="margin-top:.5rem" /><img id="film-thumb-preview" src="" style="display:none;margin-top:.5rem;height:80px;border-radius:8px;object-fit:cover" /></div><button class="btn btn-primary btn-full">Save Film</button></form>
+<form id="form-season" style="display:none" onsubmit="return saveSeason(event)"><div class="form-grid2"><div class="form-group"><label>Film * <span style="font-weight:400;color:var(--text-muted)">— grouped by Category</span></label><select id="season-film" class="admin-select" required><option value="">— Loading films… —</option></select></div><div class="form-group"><label>Season Number *</label><input type="number" id="season-number" required min="1" value="1" /></div></div><div class="form-grid2"><div class="form-group"><label>Season Title</label><input type="text" id="season-title" placeholder="e.g. The Beginning" /></div><div class="form-group"><label>Description</label><input type="text" id="season-desc" /></div></div><label style="display:flex;align-items:center;gap:.6rem;font-weight:600;margin-bottom:.75rem"><input type="checkbox" id="season-attach-video" onchange="toggleSeasonVideo(this)" style="width:16px;height:16px" /> Also add Part 1 video now (Part 1 is always FREE)</label><div id="season-video-section" style="display:none"><div class="form-group"><label>Part 1 Title</label><input type="text" id="season-part1-title" placeholder="e.g. Episode 1" /></div><div class="form-group"><label>Video — Drive link (public) or MP4</label><input type="url" id="season-video-url" placeholder="Paste Google Drive link — auto-trimmed…" /><div class="drive-hint" id="season-video-hint">✓ Drive link cleaned</div><input type="file" id="season-video-file" accept="video/*" style="margin-top:.5rem" /></div></div><button class="btn btn-primary btn-full">Save Season</button></form>
+<form id="form-part" style="display:none" onsubmit="return savePart(event)"><div class="form-grid2"><div class="form-group"><label>Season * <span style="font-weight:400;color:var(--text-muted)">— grouped by Film</span></label><select id="part-season" class="admin-select" required><option value="">— Loading seasons… —</option></select></div><div class="form-group"><label>Part Number *</label><input type="number" id="part-number" required min="1" value="1" /></div></div><div class="form-grid2"><div class="form-group"><label>Title *</label><input type="text" id="part-title" required /></div><div class="form-group"><label>Duration (seconds)</label><input type="number" id="part-duration" min="0" value="0" /></div></div><div class="form-group"><label>Description</label><textarea id="part-desc" rows="2"></textarea></div><div class="form-group"><label>Video * — Drive link (public) or MP4</label><input type="file" id="part-video" accept="video/*" /><input type="url" id="part-video-url" placeholder="Paste Google Drive link — auto-trimmed…" style="margin-top:.5rem" /><div class="drive-hint" id="part-video-hint">✓ Drive link cleaned — set Drive file to Anyone with link can view</div><p class="form-hint">Drive: set file to Anyone with link can view. Paste any Drive format — it auto-trims.</p></div><div class="form-group"><label>Thumbnail (optional)</label><input type="file" id="part-thumb" accept="image/*" /><input type="url" id="part-thumb-url" placeholder="Or paste thumbnail URL…" style="margin-top:.5rem" /></div><button class="btn btn-primary btn-full">Save Part</button></form>
 </div></div>
 
 <div class="player-modal" id="player-modal"><div class="player-header"><button type="button" class="player-close" onclick="closePlayer()"><span class="material-symbols-outlined">close</span></button><h4 id="player-title">Loading…</h4></div><div class="player-video-wrap"><video id="main-video" controls preload="metadata" playsinline style="display:none"></video><iframe id="player-iframe" allow="autoplay; encrypted-media" allowfullscreen style="display:none"></iframe></div></div>
@@ -200,6 +222,7 @@ const CFG = window.APP_CONFIG || {ADMIN_EMAIL:'michaeljuniorbrice@gmail.com',TOP
 const ADMIN_EMAIL = CFG.ADMIN_EMAIL;
 const ADMIN_SESSION_KEY='aiflix_admin_session';
 let adminUser=null,_isOnline=navigator.onLine;
+let _topicsCache=[], _filmsCache=[], _seasonsCache=[];
 function getSB(){return window.supabaseClient||null}
 function toggleMenu(e){if(e)e.stopPropagation();var m=document.getElementById('mobile-menu'),h=document.getElementById('hamburger');if(!m)return;if(m.classList.contains('open'))closeMenu();else{m.classList.add('open');if(h)h.classList.add('open')}}
 function closeMenu(){var m=document.getElementById('mobile-menu'),h=document.getElementById('hamburger');if(m)m.classList.remove('open');if(h)h.classList.remove('open')}
@@ -212,20 +235,19 @@ document.addEventListener('DOMContentLoaded',async()=>{
   document.documentElement.setAttribute('data-theme',localStorage.getItem('aiflix_theme')||'light');
   document.getElementById('hero-subtitle').textContent='1 film = '+CFG.FILM_PRICE_CREDITS+' credit ('+CFG.CREDIT_VALUE_FCFA+' '+CFG.CURRENCY+') • Top-up '+CFG.TOPUP_AMOUNT_FCFA+' '+CFG.CURRENCY+' = '+CFG.CREDITS_PER_TOPUP+' credits';
   document.getElementById('admin-login-email-label').textContent=ADMIN_EMAIL;
+  setupDriveAutoTrim();
   const sb=getSB(); if(sb){ try{const {data}=await sb.auth.getUser(); if(data&&data.user) adminUser=data.user;}catch(e){} }
   if(!adminUser && sessionStorage.getItem(ADMIN_SESSION_KEY)===ADMIN_EMAIL) adminUser={email:ADMIN_EMAIL,id:'local-admin'};
   if(adminUser && adminUser.email.toLowerCase()===ADMIN_EMAIL.toLowerCase()) showDashboard();
   if(sb&&sb.auth) sb.auth.onAuthStateChange((ev,s)=>{var u=s&&s.user?s.user:null; if(u&&u.email.toLowerCase()===ADMIN_EMAIL.toLowerCase()){adminUser=u; showDashboard();}});
 });
 async function adminLogin(e){if(e)e.preventDefault();var email=document.getElementById('login-email').value.trim().toLowerCase(),pass=document.getElementById('login-password').value,btn=document.getElementById('login-btn'),err=document.getElementById('login-error');err.style.display='none';if(!email||!pass){err.textContent='Enter email and password.';err.style.display='block';return false}if(email!==ADMIN_EMAIL.toLowerCase()){err.textContent='Admin only.';err.style.display='block';return false}btn.disabled=true;btn.textContent='Signing in…';var sb=getSB();try{var res=await sb.auth.signInWithPassword({email,password:pass});btn.disabled=false;btn.textContent='Sign In to Admin';if(res.error){err.textContent=res.error.message;err.style.display='block';return false}if(res.data.user.email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){await sb.auth.signOut();err.textContent='Admin only.';err.style.display='block';return false}adminUser=res.data.user;sessionStorage.setItem(ADMIN_SESSION_KEY,adminUser.email);showDashboard();return false}catch(er){btn.disabled=false;btn.textContent='Sign In to Admin';err.textContent=er.message;err.style.display='block';return false}}
-function showDashboard(){document.getElementById('admin-login-section').style.display='none';document.getElementById('admin-dashboard').style.display='';document.getElementById('admin-email-display').textContent=adminUser.email;document.getElementById('logout-btn').style.display='';var av=document.getElementById('nav-avatar');if(av){av.style.display='block';av.src='https://ui-avatars.com/api/?name='+encodeURIComponent(adminUser.email)+'&background=1976D2&color=fff'}loadStats();loadClaims();loadFilmsTable();loadSeasonsTable();}
-async function adminLogout(){sessionStorage.removeItem(ADMIN_SESSION_KEY);var sb=getSB();if(sb){try{await sb.auth.signOut()}catch(e){}}adminUser=null;document.getElementById('admin-login-section').style.display='';document.getElementById('admin-dashboard').style.display='none';document.getElementById('logout-btn').style.display='none';if(typeof showToast!=='undefined')showToast('Signed out.','info')}
-/* TABS */
-function switchTab(tab){document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.admin-panel').forEach(p=>p.classList.remove('active'));var el=document.getElementById('panel-'+tab);if(el)el.classList.add('active');var m={claims:loadClaims,films:loadFilmsTable,seasons:loadSeasonsTable,parts:loadPartsTable,users:loadUsersTable,purchases:loadPurchasesTable,topics:loadTopicsTable};if(m[tab])m[tab]();if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+async function showDashboard(){document.getElementById('admin-login-section').style.display='none';document.getElementById('admin-dashboard').style.display='';document.getElementById('admin-email-display').textContent=adminUser.email;var av=document.getElementById('nav-avatar');if(av){av.style.display='block';av.src='https://ui-avatars.com/api/?name='+encodeURIComponent(adminUser.email)+'&background=1976D2&color=fff'}loadStats();loadClaims();loadFilmsTable();loadSeasonsTable();await ensureTopicsLoaded();}
+async function adminLogout(){if(!confirm('Sign out of Admin?'))return;sessionStorage.removeItem(ADMIN_SESSION_KEY);var sb=getSB();if(sb){try{await sb.auth.signOut()}catch(e){}}adminUser=null;document.getElementById('admin-login-section').style.display='';document.getElementById('admin-dashboard').style.display='none';if(typeof showToast!=='undefined')showToast('Signed out.','info')}
+function switchTab(tab){document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.admin-panel').forEach(p=>p.classList.remove('active'));var el=document.getElementById('panel-'+tab);if(el)el.classList.add('active');var sel=document.getElementById('admin-section-select');if(sel)sel.value=tab;var m={claims:loadClaims,films:loadFilmsTable,seasons:loadSeasonsTable,parts:loadPartsTable,users:loadUsersTable,purchases:loadPurchasesTable,topics:loadTopicsTable};if(m[tab])m[tab]();if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
 function requireOnline(){if(!_isOnline){showToast("You're offline.",'error');return false}if(!getSB()){showToast('Supabase not configured.','warning');return false}return true}
 async function loadStats(){var sb=getSB();if(!sb)return;try{var f=await sb.from('films').select('id',{count:'exact',head:true});var u=await sb.from('users').select('id',{count:'exact',head:true});var pend=await sb.from('payment_claims').select('id',{count:'exact',head:true}).eq('status','PENDING');var rev=await sb.from('payment_claims').select('amount').eq('status','APPROVED');document.getElementById('stat-films').textContent=f.count??0;document.getElementById('stat-users').textContent=u.count??0;document.getElementById('stat-pending').textContent=pend.count??0;document.getElementById('stat-revenue').textContent=(rev.data||[]).reduce((a,r)=>a+(r.amount||0),0).toLocaleString();var dot=document.getElementById('claims-dot');if(dot)dot.style.display=(pend.count>0)?'inline-block':'none';}catch(e){}}
-/* ── CLAIMS: Top-up = +5 credits ── */
-async function loadClaims(){var wrap=document.getElementById('claims-list'),sb=getSB();if(!sb){wrap.innerHTML='Supabase not configured.';return}wrap.innerHTML='<p style="text-align:center;color:var(--text-muted)">Loading…</p>';var res=await sb.from('payment_claims').select('*').order('created_at',{ascending:false}).limit(60);var data=res.data||[];if(!data.length){wrap.innerHTML='<p style="text-align:center;color:var(--text-muted);padding:1rem">No claims yet.</p>';return}wrap.innerHTML=data.map(c=>{var isTopup=(c.claim_type==='TOPUP'||!c.claim_type);var label=isTopup?'💰 TOP-UP '+CFG.TOPUP_AMOUNT_FCFA+' '+CFG.CURRENCY+' = +'+CFG.CREDITS_PER_TOPUP+' credits':'🎬 FILM: '+(c.film_title||'Film');return '<div class="claim-card '+(c.status==='PENDING'?'pending':'approved')+'"><div style="display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap"><div><strong>'+label+'</strong><br/><span style="font-size:.85rem;color:var(--text-muted)">'+(c.user_email||c.phone||'—')+' • MoMo: '+(c.phone||'—')+' • Trans: <b>'+(c.trans_id||'—')+'</b> • '+formatDate(c.created_at)+'</span></div><span class="badge '+(c.status==='PENDING'?'badge-accent':c.status==='APPROVED'?'badge-success':'badge-accent')+'">'+c.status+'</span></div>'+(c.status==='PENDING'?'<div class="row-actions" style="margin-top:.75rem"><button class="btn btn-sm btn-primary" onclick="approveClaim(\''+c.id+'\')">✅ Approve + Add Credits</button><button class="btn btn-sm btn-outline" style="color:#c62828;border-color:#ef9a9a" onclick="rejectClaim(\''+c.id+'\')">Reject</button></div>':'')+'</div>'}).join('')}
+async function loadClaims(){var wrap=document.getElementById('claims-list'),sb=getSB();if(!sb){wrap.innerHTML='Supabase not configured.';return}wrap.innerHTML='<p style="text-align:center;color:var(--text-muted)">Loading…</p>';var res=await sb.from('payment_claims').select('*').order('created_at',{ascending:false}).limit(60);var data=res.data||[];if(!data.length){wrap.innerHTML='<p style="text-align:center;color:var(--text-muted);padding:1rem">No claims yet.</p>';return}wrap.innerHTML=data.map(c=>{var isTopup=(c.claim_type==='TOPUP'||!c.claim_type);var label=isTopup?'TOP-UP '+CFG.TOPUP_AMOUNT_FCFA+' '+CFG.CURRENCY+' = +'+CFG.CREDITS_PER_TOPUP+' credits':'FILM: '+(c.film_title||'Film');return '<div class="claim-card '+(c.status==='PENDING'?'pending':'approved')+'"><div style="display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap"><div><strong>'+label+'</strong><br/><span style="font-size:.85rem;color:var(--text-muted)">'+(c.user_email||c.phone||'—')+' • MoMo: '+(c.phone||'—')+' • Trans: <b>'+(c.trans_id||'—')+'</b> • '+formatDate(c.created_at)+'</span></div><span class="badge '+(c.status==='PENDING'?'badge-accent':c.status==='APPROVED'?'badge-success':'badge-accent')+'">'+c.status+'</span></div>'+(c.status==='PENDING'?'<div class="row-actions" style="margin-top:.75rem"><button class="btn btn-sm btn-primary" onclick="approveClaim(\''+c.id+'\')"><span class="material-symbols-outlined">check_circle</span> Approve + Add Credits</button><button class="btn btn-sm btn-outline" style="color:#c62828;border-color:#ef9a9a" onclick="rejectClaim(\''+c.id+'\')">Reject</button></div>':'')+'</div>'}).join('')}
 async function approveClaim(claimId){
   if(!requireOnline())return;
   if(!confirm('Have you checked this Transaction ID on Fapshi? Approve = user gets +'+CFG.CREDITS_PER_TOPUP+' credits.'))return;
@@ -234,11 +256,9 @@ async function approveClaim(claimId){
   if(!claim||claim.status!=='PENDING'){showToast('Claim already handled.','info');loadClaims();return}
   try{
     if(claim.claim_type==='TOPUP' || !claim.claim_type){
-      // TOP-UP: add credits via supabase.js helper
       if(typeof topupCreditsForUser==='function'){ await topupCreditsForUser(claim.user_id, claim.trans_id); }
       else { var {data:u}=await sb.from('users').select('credits').eq('id',claim.user_id).maybeSingle(); await sb.from('users').update({credits:(u?.credits||0)+CFG.CREDITS_PER_TOPUP}).eq('id',claim.user_id); }
     } else {
-      // OLD FILM claim: create purchase row
       await sb.from('purchases').insert({user_id:claim.user_id, film_id:claim.film_id, amount:CFG.LEGACY_FILM_PRICE_FCFA||500, payment_status:'success', payment_method:'FAPSHI'});
     }
     await sb.from('payment_claims').update({status:'APPROVED'}).eq('id',claimId);
@@ -247,26 +267,66 @@ async function approveClaim(claimId){
   loadClaims(); loadStats(); loadUsersTable();
 }
 async function rejectClaim(claimId){if(!confirm('Reject this claim? No credits will be added.'))return;await getSB().from('payment_claims').update({status:'REJECTED'}).eq('id',claimId);showToast('Rejected.','info');loadClaims();loadStats()}
-/* ── FILMS / SEASONS / PARTS / TOPICS ── */
 var ADD_TITLES={film:['Add Film','Create a film first. Price: 1 credit, all seasons.'],season:['Add Season','Pick a film, set Season number.'],part:['Add Part / Video','Pick a season. Part 1 is always FREE.'],topic:['Add Topic','Create a category.']};
-function openAddModal(type,prefill){var t=ADD_TITLES[type];document.getElementById('add-modal-title').textContent=t[0];document.getElementById('add-modal-sub').textContent=t[1];['topic','film','season','part'].forEach(x=>{document.getElementById('form-'+x).style.display=(x===type)?'':'none'});document.getElementById('add-modal').classList.add('open');document.body.classList.add('modal-open');if(prefill&&prefill.filmId)setTimeout(()=>{var s=document.getElementById('season-film');if(s)s.value=prefill.filmId},100);if(prefill&&prefill.seasonId)setTimeout(()=>{var s=document.getElementById('part-season');if(s)s.value=prefill.seasonId},100)}
+async function ensureTopicsLoaded(){var sb=getSB();if(!sb)return;if(_topicsCache && _topicsCache.length>0){syncFilmTopicDropdown();return}await loadTopicsTable();}
+async function ensureFilmsLoaded(){var sb=getSB();if(!sb)return;if(_filmsCache && _filmsCache.length>0){syncSeasonFilmDropdown();return}await loadFilmsTable();}
+async function ensureSeasonsLoaded(){var sb=getSB();if(!sb)return;if(_seasonsCache && _seasonsCache.length>0){syncPartSeasonDropdowns();return}await loadSeasonsTable();}
+function syncFilmTopicDropdown(){var ft=document.getElementById('film-topic');if(!ft)return;var keep=ft.value;var sorted=(_topicsCache||[]).slice().sort(function(a,b){return (a.name||'').localeCompare(b.name||'')});ft.innerHTML='<option value="">— Select category… —</option>'+sorted.map(function(t){return '<option value="'+t.id+'">'+t.name+'</option>'}).join('');if(keep)ft.value=keep;var hint=document.getElementById('film-topic-hint');if(hint)hint.style.display=sorted.length?'none':'block';}
+function syncSeasonFilmDropdown(){var sel=document.getElementById('season-film');if(!sel)return;var keep=sel.value;sel.innerHTML=buildGroupedOptions(groupFilmsByTopic(_filmsCache||[]),'— Select film… —');if(keep)sel.value=keep;}
+function syncPartSeasonDropdowns(){var grouped=groupSeasonsByFilm(_seasonsCache||[]);var ps=document.getElementById('part-season');var keep1=ps?ps.value:'';if(ps)ps.innerHTML=buildGroupedOptions(grouped,'— Select season… —');if(ps&&keep1)ps.value=keep1;var pf=document.getElementById('parts-filter-season');var keep2=pf?pf.value:'';if(pf)pf.innerHTML=buildGroupedOptions(grouped,'— All seasons —');if(pf&&keep2)pf.value=keep2;}
+async function openAddModal(type,prefill){var t=ADD_TITLES[type];document.getElementById('add-modal-title').textContent=t[0];document.getElementById('add-modal-sub').textContent=t[1];['topic','film','season','part'].forEach(x=>{document.getElementById('form-'+x).style.display=(x===type)?'':'none'});if(type==='film'){await ensureTopicsLoaded();}if(type==='season'){await ensureFilmsLoaded();}if(type==='part'){await ensureSeasonsLoaded();}document.getElementById('add-modal').classList.add('open');document.body.classList.add('modal-open');if(prefill&&prefill.filmId)setTimeout(()=>{var s=document.getElementById('season-film');if(s)s.value=prefill.filmId},100);if(prefill&&prefill.seasonId)setTimeout(()=>{var s=document.getElementById('part-season');if(s)s.value=prefill.seasonId},100)}
 function closeAddModal(){document.getElementById('add-modal').classList.remove('open');document.body.classList.remove('modal-open')}
 function previewFilmThumb(input){var p=document.getElementById('film-thumb-preview');if(input.files[0]){p.src=URL.createObjectURL(input.files[0]);p.style.display='block'}}
 async function saveTopic(e){if(e)e.preventDefault();if(!requireOnline())return false;var res=await getSB().from('topics').insert({name:document.getElementById('topic-name').value.trim(),icon:document.getElementById('topic-icon').value.trim(),description:document.getElementById('topic-desc').value.trim()||null});if(res.error){showToast(res.error.message,'error');return false}showToast('Topic created!','success');e.target.reset();closeAddModal();await loadTopicsTable();return false}
-async function loadTopicsTable(){var tb=document.getElementById('topics-tbody'),sb=getSB();tb.innerHTML='<tr><td colspan="4" style="text-align:center;padding:1rem">Loading…</td></tr>';var res=await sb.from('topics').select('*').order('sort_order');var data=res.data||[];if(!data.length)tb.innerHTML='<tr><td colspan="4" style="text-align:center;padding:1rem;color:var(--text-muted)">No topics yet.</td></tr>';else tb.innerHTML=data.map(t=>'<tr><td><span class="material-symbols-outlined">'+(t.icon||'label')+'</span></td><td><strong>'+t.name+'</strong></td><td>'+(t.description||'—')+'</td><td><button class="btn btn-sm btn-outline" style="color:#c62828;border-color:#ef9a9a" onclick="deleteTopic(\''+t.id+'\')">Delete</button></td></tr>').join('');var ft=document.getElementById('film-topic');if(ft)ft.innerHTML='<option value="">Select category…</option>'+data.map(t=>'<option value="'+t.id+'">'+t.name+'</option>').join('')}
+function buildGroupedOptions(groups, placeholder){
+  var h='<option value="">'+placeholder+'</option>';
+  groups.forEach(function(g){
+    if(!g.items.length) return;
+    h+='<optgroup label="'+g.label+'">';
+    g.items.forEach(function(it){ h+='<option value="'+it.value+'">'+it.label+'</option>'; });
+    h+='</optgroup>';
+  });
+  return h;
+}
+function groupFilmsByTopic(films){
+  var map={}, order=[];
+  films.forEach(function(f){
+    var cat=(f.topics && f.topics.name) || 'Uncategorized';
+    if(!map[cat]){ map[cat]=[]; order.push(cat); }
+    map[cat].push(f);
+  });
+  order.sort();
+  return order.map(function(cat){
+    var items=map[cat].slice().sort(function(a,b){return a.title.localeCompare(b.title)}).map(function(f){ return {value:f.id, label:f.title}; });
+    return {label:cat, items:items};
+  });
+}
+function groupSeasonsByFilm(seasons){
+  var map={}, order=[];
+  seasons.forEach(function(s){
+    var film=(s.films && s.films.title) || 'Unknown Film';
+    if(!map[film]){ map[film]=[]; order.push(film); }
+    map[film].push(s);
+  });
+  order.sort();
+  return order.map(function(film){
+    var items=map[film].slice().sort(function(a,b){return a.season_number-b.season_number}).map(function(s){ return {value:s.id, label:'Season '+s.season_number+(s.title?' — '+s.title:'')}; });
+    return {label:film, items:items};
+  });
+}
+async function loadTopicsTable(){var tb=document.getElementById('topics-tbody'),sb=getSB();if(!sb)return;tb.innerHTML='<tr><td colspan="4" style="text-align:center;padding:1rem">Loading…</td></tr>';var res=await sb.from('topics').select('*').order('sort_order');if(res.error){res=await sb.from('topics').select('*').order('name');}var data=res.data||[];_topicsCache=data.slice().sort(function(a,b){return (a.name||'').localeCompare(b.name||'')});if(!data.length)tb.innerHTML='<tr><td colspan="4" style="text-align:center;padding:1rem;color:var(--text-muted)">No topics yet.</td></tr>';else tb.innerHTML=data.map(t=>'<tr><td><span class="material-symbols-outlined">'+(t.icon||'label')+'</span></td><td><strong>'+t.name+'</strong></td><td>'+(t.description||'—')+'</td><td><button class="btn btn-sm btn-outline" style="color:#c62828;border-color:#ef9a9a" onclick="deleteTopic(\''+t.id+'\')">Delete</button></td></tr>').join('');syncFilmTopicDropdown();}
 async function deleteTopic(id){if(!confirm('Delete topic?'))return;await getSB().from('topics').delete().eq('id',id);showToast('Deleted.','success');await loadTopicsTable()}
-async function loadFilmsTable(){var tb=document.getElementById('films-tbody'),sb=getSB();tb.innerHTML='<tr><td colspan="6" style="text-align:center;padding:1rem">Loading…</td></tr>';var res=await sb.from('films').select('*,topics(name,icon)').order('created_at',{ascending:false});var data=res.data||[];if(!data.length)tb.innerHTML='<tr><td colspan="6" style="text-align:center;padding:1rem;color:var(--text-muted)">No films yet.</td></tr>';else tb.innerHTML=data.map(f=>'<tr><td><img src="'+(f.thumbnail_url||'https://placehold.co/60x36/1976D2/fff?text=Film')+'" /></td><td><strong>'+f.title+'</strong></td><td>'+(f.topics?.name||'—')+'</td><td>'+(f.total_seasons||1)+'</td><td><strong>1 credit</strong></td><td><div class="row-actions"><button class="btn btn-sm btn-primary" onclick="openAddModal(\'season\',{filmId:\''+f.id+'\'})">+ Season</button><button class="btn btn-sm btn-outline" style="color:#c62828;border-color:#ef9a9a" onclick="deleteFilm(\''+f.id+'\',\''+(f.title||'').replace(/\'/g,"\\'")+'\')">Delete</button></div></td></tr>').join('');var sel=document.getElementById('season-film');if(sel)sel.innerHTML='<option value="">Select film…</option>'+data.map(f=>'<option value="'+f.id+'">'+f.title+'</option>').join('')}
-async function saveFilm(e){if(e)e.preventDefault();if(!requireOnline())return false;var title=document.getElementById('film-title').value.trim(),topic_id=document.getElementById('film-topic').value,desc=document.getElementById('film-desc').value.trim(),seasons=parseInt(document.getElementById('film-seasons').value)||1;if(!title||!topic_id){showToast('Title + Category required.','error');return false}var thumb=document.getElementById('film-thumb-url').value.trim();var file=document.getElementById('film-thumb').files[0];if(file){var u=await uploadFile('video-thumbnails','films/'+Date.now()+'-'+file.name,file);if(u)thumb=u}var res=await getSB().from('films').insert({title,topic_id,description:desc||null,total_seasons:seasons,price_per_season:CFG.CREDIT_VALUE_FCFA,thumbnail_url:thumb||null});if(res.error){showToast(res.error.message,'error');return false}showToast('Film created! Now add seasons.','success');e.target.reset();document.getElementById('film-thumb-preview').style.display='none';closeAddModal();await loadFilmsTable();await loadStats();return false}
+async function loadFilmsTable(){var tb=document.getElementById('films-tbody'),sb=getSB();if(!sb)return;tb.innerHTML='<tr><td colspan="6" style="text-align:center;padding:1rem">Loading…</td></tr>';var res=await sb.from('films').select('*,topics(name,icon)').order('created_at',{ascending:false});var data=res.data||[];_filmsCache=data;if(!data.length)tb.innerHTML='<tr><td colspan="6" style="text-align:center;padding:1rem;color:var(--text-muted)">No films yet.</td></tr>';else tb.innerHTML=data.map(f=>'<tr><td><img src="'+(f.thumbnail_url||'https://placehold.co/60x36/1976D2/fff?text=Film')+'" /></td><td><strong>'+f.title+'</strong></td><td>'+(f.topics?.name||'—')+'</td><td>'+(f.total_seasons||1)+'</td><td><strong>1 credit</strong></td><td><div class="row-actions"><button class="btn btn-sm btn-primary" onclick="openAddModal(\'season\',{filmId:\''+f.id+'\'})"><span class="material-symbols-outlined">add</span> Season</button><button class="btn btn-sm btn-outline" style="color:#c62828;border-color:#ef9a9a" onclick="deleteFilm(\''+f.id+'\',\''+(f.title||'').replace(/\'/g,"\\'")+'\')">Delete</button></div></td></tr>').join('');syncSeasonFilmDropdown();}
+async function saveFilm(e){if(e)e.preventDefault();if(!requireOnline())return false;var title=document.getElementById('film-title').value.trim(),topic_id=document.getElementById('film-topic').value,desc=document.getElementById('film-desc').value.trim(),seasons=parseInt(document.getElementById('film-seasons').value)||1;if(!title||!topic_id){showToast('Title + Category required. Please choose a category.','error');return false}var thumb=document.getElementById('film-thumb-url').value.trim();var file=document.getElementById('film-thumb').files[0];if(file){var u=await uploadFile('video-thumbnails','films/'+Date.now()+'-'+file.name,file);if(u)thumb=u}var res=await getSB().from('films').insert({title,topic_id,description:desc||null,total_seasons:seasons,price_per_season:CFG.CREDIT_VALUE_FCFA,thumbnail_url:thumb||null});if(res.error){showToast(res.error.message,'error');return false}showToast('Film created! Now add seasons.','success');e.target.reset();document.getElementById('film-thumb-preview').style.display='none';closeAddModal();await loadFilmsTable();await loadStats();return false}
 async function deleteFilm(id,title){if(!confirm('Delete "'+title+'" + all seasons/parts?'))return;await getSB().from('films').delete().eq('id',id);showToast('Deleted.','success');await loadFilmsTable()}
-async function loadSeasonsTable(){var tb=document.getElementById('seasons-tbody'),sb=getSB();tb.innerHTML='<tr><td colspan="5" style="text-align:center;padding:1rem">Loading…</td></tr>';var res=await sb.from('seasons').select('*,films(title),parts(id)').order('created_at',{ascending:false});var data=res.data||[];if(!data.length)tb.innerHTML='<tr><td colspan="5" style="text-align:center;padding:1rem;color:var(--text-muted)">No seasons yet.</td></tr>';else tb.innerHTML=data.map(s=>'<tr><td>'+(s.films?.title||'—')+'</td><td><strong>S'+s.season_number+'</strong></td><td>'+(s.title||'—')+'</td><td>'+((s.parts||[]).length)+' parts</td><td><div class="row-actions"><button class="btn btn-sm btn-primary" onclick="openAddModal(\'part\',{seasonId:\''+s.id+'\'})">+ Part</button><button class="btn btn-sm btn-outline" style="color:#c62828;border-color:#ef9a9a" onclick="deleteSeason(\''+s.id+'\','+s.season_number+')">Delete</button></div></td></tr>').join('');var opts='<option value="">Select season…</option>'+data.map(s=>'<option value="'+s.id+'">'+(s.films?.title||'?')+' — S'+s.season_number+'</option>').join('');var ps=document.getElementById('part-season');if(ps)ps.innerHTML=opts;var pf=document.getElementById('parts-filter-season');if(pf)pf.innerHTML='<option value="">All seasons</option>'+data.map(s=>'<option value="'+s.id+'">'+(s.films?.title||'?')+' S'+s.season_number+'</option>').join('')}
+async function loadSeasonsTable(){var tb=document.getElementById('seasons-tbody'),sb=getSB();if(!sb)return;tb.innerHTML='<tr><td colspan="5" style="text-align:center;padding:1rem">Loading…</td></tr>';var res=await sb.from('seasons').select('*,films(title),parts(id)').order('created_at',{ascending:false});var data=res.data||[];_seasonsCache=data;if(!data.length)tb.innerHTML='<tr><td colspan="5" style="text-align:center;padding:1rem;color:var(--text-muted)">No seasons yet.</td></tr>';else tb.innerHTML=data.map(s=>'<tr><td>'+(s.films?.title||'—')+'</td><td><strong>S'+s.season_number+'</strong></td><td>'+(s.title||'—')+'</td><td>'+((s.parts||[]).length)+' parts</td><td><div class="row-actions"><button class="btn btn-sm btn-primary" onclick="openAddModal(\'part\',{seasonId:\''+s.id+'\'})"><span class="material-symbols-outlined">add</span> Part</button><button class="btn btn-sm btn-outline" style="color:#c62828;border-color:#ef9a9a" onclick="deleteSeason(\''+s.id+'\','+s.season_number+')">Delete</button></div></td></tr>').join('');syncPartSeasonDropdowns();}
 function toggleSeasonVideo(cb){document.getElementById('season-video-section').style.display=cb.checked?'':'none'}
 async function saveSeason(e){if(e)e.preventDefault();if(!requireOnline())return false;var sb=getSB();var film_id=document.getElementById('season-film').value,num=parseInt(document.getElementById('season-number').value),title=document.getElementById('season-title').value.trim(),desc=document.getElementById('season-desc').value.trim();if(!film_id){showToast('Select a film.','error');return false}var res=await sb.from('seasons').insert({film_id,season_number:num,title:title||null,description:desc||null}).select().single();if(res.error){showToast(res.error.message,'error');return false}showToast('Season created!','success');var sd=res.data;if(document.getElementById('season-attach-video').checked){var pt=document.getElementById('season-part1-title').value.trim()||'Part 1',raw=document.getElementById('season-video-url').value.trim(),file=document.getElementById('season-video-file').files[0];var finalUrl=raw?normalizeVideoUrl(raw).direct:'';if(file&&!raw){var u=await uploadFile('ai-videos','parts/'+sd.id+'/'+Date.now()+'-'+file.name,file);if(u)finalUrl=u}var pr=await sb.from('parts').insert({season_id:sd.id,part_number:CFG.FREE_PART_NUMBER,title:pt,video_url:finalUrl||null,is_free:true,duration:0});if(pr.error)showToast('Part 1 failed: '+pr.error.message,'warning');else showToast('Season + Part 1 saved!','success')}e.target.reset();document.getElementById('season-video-section').style.display='none';closeAddModal();await loadSeasonsTable();await loadStats();return false}
 async function deleteSeason(id,num){if(!confirm('Delete Season '+num+'?'))return;await getSB().from('seasons').delete().eq('id',id);showToast('Deleted.','success');await loadSeasonsTable()}
-async function loadPartsTable(){var tb=document.getElementById('parts-tbody'),sb=getSB();tb.innerHTML='<tr><td colspan="7" style="text-align:center;padding:1rem">Loading…</td></tr>';var filter=document.getElementById('parts-filter-season')?.value||'';var q=sb.from('parts').select('*,seasons(season_number,films(title))').order('part_number');if(filter)q=q.eq('season_id',filter);else q=q.limit(60);var res=await q;var data=res.data||[];if(!data.length){tb.innerHTML='<tr><td colspan="7" style="text-align:center;padding:1rem;color:var(--text-muted)">No parts yet.</td></tr>';return}tb.innerHTML=data.map(p=>{var seasonName=p.seasons?.films?.title||'—';var seasonNum=p.seasons?.season_number||'?';var safeTitle=(p.title||'').replace(/'/g,"\\'");var safeUrl=(p.video_url||'').replace(/'/g,"\\'");return '<tr><td><img src="'+(p.thumbnail_url||'https://placehold.co/60x36/1976D2/fff?text=Play')+'" /></td><td>'+seasonName+' S'+seasonNum+'</td><td><strong>'+p.part_number+'</strong></td><td>'+p.title+'</td><td>'+formatDuration(p.duration)+'</td><td>'+(p.video_url?'<span class="badge badge-success">Video</span>':'<span class="badge badge-accent">No video</span>')+'</td><td><div class="row-actions">'+(p.video_url?'<button class="btn btn-sm btn-outline" onclick="openPlayer(\''+safeTitle+'\',\''+safeUrl+'\')">Play</button>':'')+'<button class="btn btn-sm btn-outline" style="color:#c62828;border-color:#ef9a9a" onclick="deletePart(\''+p.id+'\',\''+safeTitle+'\')">Delete</button></div></td></tr>'}).join('')}
+async function loadPartsTable(){var tb=document.getElementById('parts-tbody'),sb=getSB();if(!sb)return;tb.innerHTML='<tr><td colspan="7" style="text-align:center;padding:1rem">Loading…</td></tr>';var filter=document.getElementById('parts-filter-season')?.value||'';var q=sb.from('parts').select('*,seasons(season_number,films(title))').order('part_number');if(filter)q=q.eq('season_id',filter);else q=q.limit(60);var res=await q;var data=res.data||[];if(!data.length){tb.innerHTML='<tr><td colspan="7" style="text-align:center;padding:1rem;color:var(--text-muted)">No parts yet.</td></tr>';return}tb.innerHTML=data.map(p=>{var seasonName=p.seasons?.films?.title||'—';var seasonNum=p.seasons?.season_number||'?';var safeTitle=(p.title||'').replace(/'/g,"\\'");var safeUrl=(p.video_url||'').replace(/'/g,"\\'");return '<tr><td><img src="'+(p.thumbnail_url||'https://placehold.co/60x36/1976D2/fff?text=Play')+'" /></td><td>'+seasonName+' S'+seasonNum+'</td><td><strong>'+p.part_number+'</strong></td><td>'+p.title+'</td><td>'+formatDuration(p.duration)+'</td><td>'+(p.video_url?'<span class="badge badge-success">Video</span>':'<span class="badge badge-accent">No video</span>')+'</td><td><div class="row-actions">'+(p.video_url?'<button class="btn btn-sm btn-outline" onclick="openPlayer(\''+safeTitle+'\',\''+safeUrl+'\')">Play</button>':'')+'<button class="btn btn-sm btn-outline" style="color:#c62828;border-color:#ef9a9a" onclick="deletePart(\''+p.id+'\',\''+safeTitle+'\')">Delete</button></div></td></tr>'}).join('')}
 async function savePart(e){if(e)e.preventDefault();if(!requireOnline())return false;var sb=getSB();var season_id=document.getElementById('part-season').value,partNum=parseInt(document.getElementById('part-number').value),title=document.getElementById('part-title').value.trim(),desc=document.getElementById('part-desc').value.trim(),duration=parseInt(document.getElementById('part-duration').value)||0,rawUrl=document.getElementById('part-video-url').value.trim();if(!season_id){showToast('Select a season.','error');return false}if(!title){showToast('Title required.','error');return false}var videoFile=document.getElementById('part-video').files[0],thumbFile=document.getElementById('part-thumb').files[0];var videoUrl=rawUrl?normalizeVideoUrl(rawUrl).direct:'',thumbUrl=document.getElementById('part-thumb-url').value.trim();if(videoFile&&!rawUrl){var u=await uploadFile('ai-videos','parts/'+season_id+'/'+Date.now()+'-'+videoFile.name,videoFile);if(u)videoUrl=u;else{showToast('Video upload failed.','error');return false}}if(thumbFile){var tu=await uploadFile('video-thumbnails','parts/'+season_id+'/'+Date.now()+'-'+thumbFile.name,thumbFile);if(tu)thumbUrl=tu}var res=await sb.from('parts').insert({season_id,part_number:partNum,title,description:desc||null,video_url:videoUrl||null,thumbnail_url:thumbUrl||null,duration,is_free:partNum===CFG.FREE_PART_NUMBER});if(res.error){showToast(res.error.message,'error');return false}showToast('Part saved!','success');e.target.reset();closeAddModal();await loadPartsTable();await loadStats();return false}
 async function deletePart(id,title){if(!confirm('Delete "'+title+'"?'))return;await getSB().from('parts').delete().eq('id',id);showToast('Deleted.','success');await loadPartsTable()}
-/* ── USERS + WALLET ── */
-async function loadUsersTable(){var tb=document.getElementById('users-tbody'),sb=getSB();tb.innerHTML='<tr><td colspan="5" style="text-align:center;padding:1rem">Loading…</td></tr>';var res=await sb.from('users').select('*').order('created_at',{ascending:false}).limit(100);var data=res.data||[];if(!data.length){tb.innerHTML='<tr><td colspan="5" style="text-align:center;padding:1rem;color:var(--text-muted)">No users yet.</td></tr>';return}tb.innerHTML=data.map(u=>'<tr><td><strong>'+(u.full_name||'—')+'</strong></td><td>'+u.email+'</td><td><strong>🪙 '+(u.credits||0)+'</strong></td><td>'+formatDate(u.created_at)+'</td><td><div class="row-actions"><button class="btn btn-sm btn-primary" onclick="adjustUserCredits(\''+u.id+'\',1)">+1</button><button class="btn btn-sm btn-outline" onclick="adjustUserCredits(\''+u.id+'\',-1)">-1</button><button class="btn btn-sm btn-outline" onclick="adjustUserCredits(\''+u.id+'\','+CFG.CREDITS_PER_TOPUP+')">+'+CFG.CREDITS_PER_TOPUP+'</button></div></td></tr>').join('')}
+async function loadUsersTable(){var tb=document.getElementById('users-tbody'),sb=getSB();if(!sb)return;tb.innerHTML='<tr><td colspan="5" style="text-align:center;padding:1rem">Loading…</td></tr>';var res=await sb.from('users').select('*').order('created_at',{ascending:false}).limit(100);var data=res.data||[];if(!data.length){tb.innerHTML='<tr><td colspan="5" style="text-align:center;padding:1rem;color:var(--text-muted)">No users yet.</td></tr>';return}tb.innerHTML=data.map(u=>'<tr><td><strong>'+(u.full_name||'—')+'</strong></td><td>'+u.email+'</td><td><strong>'+(u.credits||0)+' credits</strong></td><td>'+formatDate(u.created_at)+'</td><td><div class="row-actions"><button class="btn btn-sm btn-primary" onclick="adjustUserCredits(\''+u.id+'\',1)">+1</button><button class="btn btn-sm btn-outline" onclick="adjustUserCredits(\''+u.id+'\',-1)">-1</button><button class="btn btn-sm btn-outline" onclick="adjustUserCredits(\''+u.id+'\','+CFG.CREDITS_PER_TOPUP+')">+'+CFG.CREDITS_PER_TOPUP+'</button></div></td></tr>').join('')}
 async function adjustUserCredits(userId, delta){
   if(!confirm((delta>0?'Add ':'Remove ')+Math.abs(delta)+' credit(s) for this user?'))return;
   try{
@@ -276,10 +336,46 @@ async function adjustUserCredits(userId, delta){
   }catch(e){showToast(e.message,'error')}
   loadUsersTable();
 }
-/* ── PURCHASES ── */
-async function loadPurchasesTable(){var tb=document.getElementById('purchases-tbody'),sb=getSB();tb.innerHTML='<tr><td colspan="5" style="text-align:center;padding:1rem">Loading…</td></tr>';var res=await sb.from('purchases').select('*,users(email),films(title)').order('created_at',{ascending:false}).limit(60);var data=res.data||[];if(!data.length){tb.innerHTML='<tr><td colspan="5" style="text-align:center;padding:1rem;color:var(--text-muted)">No purchases yet.</td></tr>';return}tb.innerHTML=data.map(p=>'<tr><td>'+(p.users?.email||'—')+'</td><td>'+(p.films?.title||'—')+'</td><td>'+(p.amount||0)+' '+CFG.CURRENCY+'</td><td>'+(p.payment_method||'—')+'</td><td>'+formatDate(p.created_at)+'</td></tr>').join('')}
+async function loadPurchasesTable(){var tb=document.getElementById('purchases-tbody'),sb=getSB();if(!sb)return;tb.innerHTML='<tr><td colspan="5" style="text-align:center;padding:1rem">Loading…</td></tr>';var res=await sb.from('purchases').select('*,users(email),films(title)').order('created_at',{ascending:false}).limit(60);var data=res.data||[];if(!data.length){tb.innerHTML='<tr><td colspan="5" style="text-align:center;padding:1rem;color:var(--text-muted)">No purchases yet.</td></tr>';return}tb.innerHTML=data.map(p=>'<tr><td>'+(p.users?.email||'—')+'</td><td>'+(p.films?.title||'—')+'</td><td>'+(p.amount||0)+' '+CFG.CURRENCY+'</td><td>'+(p.payment_method||'—')+'</td><td>'+formatDate(p.created_at)+'</td></tr>').join('')}
 async function uploadFile(bucket,path,file){var sb=getSB();try{var res=await sb.storage.from(bucket).upload(path,file,{upsert:true});if(res.error)throw res.error;var pub=sb.storage.from(bucket).getPublicUrl(res.data.path);return pub.data.publicUrl}catch(e){showToast('Upload failed: '+e.message,'error');return null}}
-function normalizeVideoUrl(raw){if(!raw)return {direct:'',preview:'',isDrive:false};var url=raw.trim();try{var m=url.match(/[?&]id=([^&]+)/);var m2=url.match(/\/file\/d\/([^\/]+)/);var id=m?m[1]:(m2?m2[1]:null);if(url.indexOf('drive.google.com')!==-1&&id){return {direct:'https://drive.google.com/uc?export=download&id='+id,preview:'https://drive.google.com/file/d/'+id+'/preview',isDrive:true}}}catch(e){}return {direct:url,preview:url,isDrive:false}}
+function normalizeVideoUrl(raw){
+  if(!raw) return {direct:'',preview:'',isDrive:false};
+  var url=String(raw).trim().replace(/^["']+|["']+$/g,'').replace(/\s+/g,'');
+  try{
+    var m=url.match(/[?&]id=([^&]+)/);
+    var m2=url.match(/\/file\/d\/([^\/\?]+)/);
+    var m3=url.match(/\/d\/([^\/\?]+)/);
+    var id=m?m[1]:(m2?m2[1]:(m3?m3[1]:null));
+    if(url.indexOf('drive.google.com')!==-1 && id){
+      id=decodeURIComponent(id);
+      return {direct:'https://drive.google.com/uc?export=download&id='+id, preview:'https://drive.google.com/file/d/'+id+'/preview', isDrive:true};
+    }
+  }catch(e){}
+  return {direct:url, preview:url, isDrive:false};
+}
+function autoTrimDriveInput(input, hintEl){
+  if(!input) return;
+  var raw=input.value;
+  if(!raw || !raw.trim()){ if(hintEl) hintEl.classList.remove('show'); return; }
+  var cleaned=normalizeVideoUrl(raw);
+  if(cleaned.isDrive){
+    input.value=cleaned.direct;
+    if(hintEl){ hintEl.textContent='Drive link cleaned — file must be Anyone with link can view'; hintEl.classList.add('show'); }
+  } else {
+    input.value=String(raw).trim();
+    if(hintEl) hintEl.classList.remove('show');
+  }
+}
+function setupDriveAutoTrim(){
+  var pairs=[['season-video-url','season-video-hint'],['part-video-url','part-video-hint']];
+  pairs.forEach(function(pair){
+    var input=document.getElementById(pair[0]), hint=document.getElementById(pair[1]);
+    if(!input) return;
+    input.addEventListener('paste', function(){ setTimeout(function(){ autoTrimDriveInput(input, hint); }, 10); });
+    input.addEventListener('blur', function(){ autoTrimDriveInput(input, hint); });
+    input.addEventListener('change', function(){ autoTrimDriveInput(input, hint); });
+  });
+}
 function openPlayer(title,url){var n=normalizeVideoUrl(url||'');document.getElementById('player-title').textContent=title||'Video';var v=document.getElementById('main-video'),f=document.getElementById('player-iframe');document.getElementById('player-modal').classList.add('open');document.body.classList.add('modal-open');if(n.isDrive){v.style.display='none';v.pause();v.src='';f.style.display='';f.src=n.preview}else{f.style.display='none';f.src='';v.style.display='';v.src=n.direct;v.play().catch(()=>{})}}
 function closePlayer(){document.getElementById('player-modal').classList.remove('open');document.body.classList.remove('modal-open');var v=document.getElementById('main-video'),f=document.getElementById('player-iframe');v.pause();v.src='';f.src='';v.style.display='none';f.style.display='none'}
 function formatDuration(s){if(!s)return '—';return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}

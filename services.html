@@ -19,7 +19,6 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png" />
 <style>
-/* ===== VIDMATE STYLE — COMPACT, PROFESSIONAL ===== */
 *,*::before,*::after{box-sizing:border-box!important}
 html,body{overflow-x:hidden!important;max-width:100vw!important;background:#f6f7fb}
 [data-theme="dark"] body{background:#0f1115}
@@ -27,138 +26,140 @@ body.modal-open{overflow:hidden}
 img{max-width:100%;height:auto}
 .container{width:100%!important;max-width:1280px!important;margin:0 auto!important;padding-left:12px!important;padding-right:12px!important}
 .material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;vertical-align:middle;line-height:1}
-input,select,textarea{width:100%!important;max-width:100%!important;font-size:16px!important}
+input,select,textarea{font-size:16px!important}
 .btn{min-height:44px!important;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;cursor:pointer;border:none}
 .btn:disabled{opacity:.6}
-.navbar{position:sticky;top:0;z-index:1000;background:var(--bg-card,#fff)}
-.navbar .container{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;flex-wrap:nowrap!important;height:56px!important}
-.nav-logo{font-size:1rem!important;white-space:nowrap!important;flex-shrink:0!important;display:flex!important;align-items:center!important;gap:6px!important;text-decoration:none;font-weight:800}
-.nav-actions{display:flex!important;align-items:center!important;gap:8px!important;flex-shrink:0!important}
-.nav-avatar{width:34px!important;height:34px!important;border-radius:50%;object-fit:cover;cursor:pointer}
-#btn-login{white-space:nowrap}
-.wallet-badge{display:none;align-items:center;gap:6px;background:#fff3cd;border:1px solid #ffca28;padding:6px 10px;border-radius:20px;font-weight:700;font-size:.82rem;cursor:pointer;white-space:nowrap}
+.navbar{position:sticky;top:0;z-index:1000;background:var(--bg-card,#fff);box-shadow:0 1px 0 var(--border,#eee)}
+.navbar .container{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;flex-wrap:nowrap!important;height:52px!important;min-width:0}
+.nav-logo{font-size:.92rem!important;white-space:nowrap!important;flex-shrink:0!important;display:flex!important;align-items:center!important;gap:5px!important;text-decoration:none;font-weight:800;min-width:0}
+.nav-logo .logo-icon{font-size:20px}
+.nav-actions{display:flex!important;align-items:center!important;gap:6px!important;flex-shrink:0!important;min-width:0;flex-wrap:nowrap!important}
+.nav-avatar{width:30px!important;height:30px!important;min-width:30px!important;border-radius:50%;object-fit:cover;cursor:pointer;flex-shrink:0}
+#btn-login{white-space:nowrap;padding:6px 10px!important;min-height:30px!important;height:30px!important;font-size:.8rem!important;flex-shrink:0}
+.wallet-badge{display:none;align-items:center;gap:4px;background:#fff3cd;border:1px solid #ffca28;padding:3px 8px!important;border-radius:16px;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap;height:28px;line-height:1;flex-shrink:0}
 .wallet-badge b{color:#f57f17}
-.hamburger{width:44px!important;height:44px!important;display:none!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;background:transparent!important;border:none!important;cursor:pointer!important;padding:0!important;color:inherit}
-.hamburger span{display:block!important;width:22px!important;height:2px!important;background:currentColor!important;border-radius:2px!important}
-.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger{width:36px!important;height:36px!important;min-width:36px!important;display:none!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;background:transparent!important;border:none!important;cursor:pointer!important;padding:0!important;color:inherit;flex-shrink:0}
+.hamburger span{display:block!important;width:20px!important;height:2px!important;background:currentColor!important;border-radius:2px!important}
+.hamburger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
 .hamburger.open span:nth-child(2){opacity:0}
-.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.hamburger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 .mobile-menu{display:none;background:var(--bg-card,#fff);border-top:1px solid var(--border);padding:8px 16px 12px;flex-direction:column;gap:4px}
 .mobile-menu.open{display:flex}
 .mobile-menu a{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;text-decoration:none;color:var(--text);min-height:48px;font-size:.95rem;font-weight:500}
 .mobile-menu a.active{background:var(--primary-xlight);color:var(--primary);font-weight:600}
-/* VidMate header */
-.vm-top{position:sticky;top:56px;z-index:900;background:var(--bg-card,#fff);border-bottom:1px solid var(--border,#eee);padding:10px 0 10px}
-.vm-search{display:flex;gap:8px;align-items:center}
-.vm-search-box{flex:1;display:flex;align-items:center;gap:8px;background:#f0f2f5;border-radius:24px;padding:9px 14px}
+.vm-top{position:sticky;top:52px;z-index:900;background:var(--bg-card,#fff);border-bottom:1px solid var(--border,#eee);padding:8px 0 8px}
+.vm-top .container{position:relative}
+.vm-controls{display:flex;gap:6px;align-items:center;flex-wrap:nowrap;width:100%}
+.vm-search-box{flex:1;min-width:0;display:flex;align-items:center;gap:6px;background:#f0f2f5;border-radius:20px;padding:7px 10px;height:36px}
 [data-theme="dark"] .vm-search-box{background:#1e2128}
-.vm-search-box input{border:none!important;background:transparent!important;outline:none!important;padding:0!important;font-size:.92rem}
+.vm-search-box .material-symbols-outlined{font-size:18px;color:#999;flex-shrink:0}
+.vm-search-box input{border:none!important;background:transparent!important;outline:none!important;padding:0!important;font-size:.88rem!important;min-width:0;width:100%}
 .vm-search-box input:focus{outline:none!important;box-shadow:none!important}
-.vm-chip-row{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none;-ms-overflow-style:none}
-.vm-chip-row::-webkit-scrollbar{display:none}
-.vm-chip{flex-shrink:0;border:1px solid var(--border,#e5e5e5);background:var(--bg-card,#fff);padding:7px 14px;border-radius:20px;font-size:.82rem;font-weight:600;cursor:pointer;white-space:nowrap}
-.vm-chip.active{background:#1976D2;color:#fff;border-color:#1976D2}
-.vm-sort{flex-shrink:0;border:1px solid var(--border);background:var(--bg-card);border-radius:20px;padding:7px 10px;font-size:.82rem;font-weight:600}
-/* Section title */
-.vm-section{display:flex;align-items:center;justify-content:space-between;margin:14px 0 10px}
+.vm-select{flex-shrink:0;height:36px;border:1px solid var(--border,#e5e5e5);background:var(--bg-card,#fff);border-radius:20px;padding:0 8px;font-size:.8rem;font-weight:600;cursor:pointer;max-width:128px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vm-select.sort{max-width:96px}
+.search-suggest{position:absolute;top:42px;left:12px;right:12px;background:var(--bg-card,#fff);border:1px solid var(--border);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.15);z-index:50;overflow:hidden;display:none;max-height:320px;overflow-y:auto}
+.search-suggest.open{display:block}
+.suggest-item{display:flex;align-items:center;gap:12px;padding:10px 12px;cursor:pointer;border-bottom:1px solid var(--border)}
+.suggest-item:hover{background:var(--bg-secondary)}
+.suggest-item img{width:52px;height:32px;object-fit:cover;border-radius:6px;flex-shrink:0}
+.suggest-item b{font-size:.88rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.suggest-item span{font-size:.76rem;color:var(--text-muted)}
+.suggest-empty{padding:14px;text-align:center;color:var(--text-muted);font-size:.9rem}
+.vm-section{display:flex;align-items:center;justify-content:space-between;margin:12px 0 10px}
 .vm-section h2{font-size:1rem;font-weight:800;margin:0;display:flex;align-items:center;gap:6px}
 .vm-section span{font-size:.78rem;color:var(--text-muted)}
-/* VIDMATE FEED — SMALL CARDS */
-.vm-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.vm-card{background:var(--bg-card,#fff);border-radius:12px;overflow:hidden;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.06);transition:transform .15s, box-shadow .15s}
-.vm-card:active{transform:scale(.97)}
-.vm-card:hover{box-shadow:0 6px 16px rgba(0,0,0,.1)}
-.vm-thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#e9ecef}
-.vm-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.vm-duration{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.75);color:#fff;font-size:.68rem;font-weight:700;padding:2px 6px;border-radius:6px}
-.vm-owned{position:absolute;left:6px;top:6px;background:#2e7d32;color:#fff;font-size:.65rem;font-weight:700;padding:3px 7px;border-radius:20px;display:flex;align-items:center;gap:3px}
-.vm-lock{position:absolute;left:6px;top:6px;background:rgba(0,0,0,.65);color:#fff;font-size:.65rem;font-weight:700;padding:3px 7px;border-radius:20px;display:flex;align-items:center;gap:3px}
-.vm-body{padding:8px 8px 10px}
-.vm-title{font-size:.84rem;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.2em;margin:0}
-.vm-meta{font-size:.72rem;color:var(--text-muted);margin-top:3px;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vm-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px}
-.vm-price{font-size:.78rem;font-weight:800;color:var(--primary)}
-.vm-price.free{color:#2e7d32}
-.vm-heart{width:32px;height:32px;min-width:32px;border-radius:50%;border:1px solid var(--border);background:var(--bg-card);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
-.vm-heart .material-symbols-outlined{font-size:18px;color:var(--text-muted)}
-.vm-heart.liked{background:#ffebee;border-color:#ffcdd2}
-.vm-heart.liked .material-symbols-outlined{color:#e53935!important;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24!important}
-.vm-view{width:100%;margin-top:8px;background:var(--primary);color:#fff;border:none;padding:8px;border-radius:8px;font-size:.78rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px}
-/* DETAIL VIEWS — films disappear, children appear */
+.home-grid{display:grid;grid-template-columns:1fr;gap:14px;width:100%}
+.film-card{display:flex;flex-direction:column;overflow:hidden;min-width:0;cursor:pointer;background:var(--bg-card,#fff);border-radius:14px;box-shadow:0 1px 6px rgba(0,0,0,.06);transition:transform .15s, box-shadow .15s;width:100%}
+.film-card:active{transform:scale(.99)}
+.film-card:hover{box-shadow:0 8px 20px rgba(0,0,0,.1)}
+.thumbnail-wrap{position:relative;aspect-ratio:16/9;overflow:hidden;background:#e9ecef;width:100%}
+.thumbnail-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.card-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.25);opacity:0;transition:opacity .2s;pointer-events:none}
+.film-card:hover .card-overlay{opacity:1}
+.play-btn-overlay{width:56px;height:56px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;color:#000;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+/* ===== NEW: SMALL BUY BUTTON — TOP LEFT OF EVERY CARD ===== */
+.card-buy-btn{position:absolute;top:10px;left:10px;z-index:3;height:28px;min-width:62px;padding:0 10px;border:none;border-radius:20px;background:#FFC107;color:#111;font-size:.72rem;font-weight:800;letter-spacing:.3px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;box-shadow:0 2px 8px rgba(0,0,0,.35);white-space:nowrap}
+.card-buy-btn:active{transform:scale(.94)}
+.card-buy-btn.owned{background:#2e7d32;color:#fff}
+/* Badges moved to TOP-RIGHT so they never cover BUY */
+.lock-badge{position:absolute;top:10px;right:10px;left:auto;background:rgba(0,0,0,.65);color:#fff;padding:4px 10px;border-radius:20px;font-size:.75rem;display:flex;align-items:center;gap:4px;font-weight:600}
+.owned-badge{position:absolute;top:10px;right:10px;left:auto;background:#2e7d32;color:#fff;padding:4px 10px;border-radius:20px;font-size:.75rem;display:flex;align-items:center;gap:4px;font-weight:700}
+.new-badge{position:absolute;top:38px;right:10px;left:auto;background:#e53935;color:#fff;padding:4px 9px;border-radius:20px;font-size:.68rem;font-weight:800;letter-spacing:.3px}
+.card-body{padding:1rem;flex:1;min-width:0}
+.card-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:.4rem;align-items:center}
+.card-topic{font-size:.75rem;font-weight:600;color:var(--primary);background:var(--primary-xlight);padding:3px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.2px}
+.card-seasons{font-size:.75rem;color:var(--text-muted)}
+.card-body h3{font-size:1.02rem;font-weight:700;line-height:1.35;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-desc{font-size:.87rem;color:var(--text-muted);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em;margin-top:.35rem}
+.card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 1rem 1rem;flex-wrap:wrap}
+.price-tag{font-weight:700;font-size:.9rem;white-space:nowrap;color:var(--primary)}
+.price-tag.free{color:#2e7d32}
+.fav-btn{width:38px;height:38px;min-width:38px;border-radius:50%;border:1px solid var(--border);background:var(--bg-card);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.fav-btn .material-symbols-outlined{color:var(--text-muted);font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+.fav-btn:active{transform:scale(.9)}
+.fav-btn.liked{border-color:#ffcdd2!important;background:#ffebee!important}
+.fav-btn.liked .material-symbols-outlined{color:#e53935!important;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24!important;animation:heartPop .25s ease}
+@keyframes heartPop{0%{transform:scale(.6)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
+.view-btn{width:100%;margin:0 1rem 1rem;background:var(--primary);color:#fff;border:none;padding:11px;border-radius:10px;font-size:.88rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;white-space:normal;line-height:1.3;text-align:center}
 .view{display:none}
 .view.active{display:block}
-.vm-back{position:sticky;top:118px;z-index:800;display:flex;align-items:center;gap:10px;background:var(--bg-card,#fff);padding:10px 12px;border-bottom:1px solid var(--border);margin:0 -12px 12px}
-.vm-back button{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--bg-card);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.vm-back{position:sticky;top:96px;z-index:800;display:flex;align-items:center;gap:10px;background:var(--bg-card,#fff);padding:9px 12px;border-bottom:1px solid var(--border);margin:0 -12px 12px;min-width:0}
+.vm-back button{width:36px;height:36px;min-width:36px;border-radius:50%;border:1px solid var(--border);background:var(--bg-card);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
 .vm-back h3{font-size:.95rem;font-weight:800;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vm-back p{font-size:.75rem;color:var(--text-muted);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vm-hero{display:flex;gap:12px;background:var(--bg-card);border-radius:14px;padding:12px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
-.vm-hero img{width:120px;height:72px;object-fit:cover;border-radius:10px;flex-shrink:0}
-.vm-hero h2{font-size:1rem;font-weight:800;margin:0 0 4px;line-height:1.3}
-.vm-hero p{font-size:.82rem;color:var(--text-muted);line-height:1.5;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.vm-hero-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-/* Seasons = compact list like VidMate */
-.vm-season{display:flex;gap:12px;align-items:center;background:var(--bg-card);border-radius:12px;padding:10px;cursor:pointer;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
-.vm-season:active{transform:scale(.99)}
-.vm-season img{width:96px;height:56px;object-fit:cover;border-radius:8px;flex-shrink:0}
-.vm-season-info{flex:1;min-width:0}
-.vm-season-info h4{font-size:.88rem;font-weight:700;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vm-season-info p{font-size:.76rem;color:var(--text-muted);margin:3px 0 0;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-.vm-season-arrow{width:32px;height:32px;border-radius:50%;background:var(--bg-secondary);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-/* Parts = VidMate list rows */
-.vm-part{display:flex;gap:12px;align-items:center;background:var(--bg-card);border-radius:12px;padding:10px;cursor:pointer;margin-bottom:8px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
-.vm-part:active{transform:scale(.99)}
-.vm-part-num{width:36px;height:36px;border-radius:50%;background:var(--primary-xlight);color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;flex-shrink:0}
-.vm-part.locked .vm-part-num{background:#f0f0f0;color:#999}
-.vm-part img{width:84px;height:48px;object-fit:cover;border-radius:8px;flex-shrink:0}
-.vm-part-info{flex:1;min-width:0}
-.vm-part-info h5{font-size:.86rem;font-weight:700;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vm-part-info span{font-size:.74rem;color:var(--text-muted)}
-.vm-part-icon{width:36px;height:36px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.vm-part.locked .vm-part-icon{background:#e0e0e0;color:#888}
+.vm-hero{background:var(--bg-card);border-radius:14px;padding:14px 14px 14px 16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.05);border-left:4px solid var(--primary);position:relative;overflow:hidden}
+.vm-hero h2{font-size:1.02rem;font-weight:800;margin:0 0 5px;line-height:1.3;word-break:break-word}
+.vm-hero p{font-size:.85rem;color:var(--text-muted);line-height:1.55;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.vm-hero-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.vm-pill{font-size:.74rem;font-weight:700;padding:5px 11px;border-radius:20px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .empty-state{text-align:center;padding:3rem 1rem;color:var(--text-muted)}
 .empty-state h3{color:var(--text)}
-/* Modals */
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;display:none;align-items:flex-end;justify-content:center;padding:0;overflow-y:auto}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(2px);z-index:1000;display:none;align-items:flex-end;justify-content:center;padding:0;overflow-y:auto}
 .modal-overlay.open{display:flex}
-.modal-box{background:var(--bg-card,#fff);border-radius:20px 20px 0 0;padding:1.25rem;width:100%;max-width:480px;max-height:92dvh;overflow-y:auto;position:relative}
-@media(min-width:768px){ .modal-overlay{align-items:center;padding:16px} .modal-box{border-radius:16px} }
-.modal-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border:none;background:var(--bg-secondary);border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
-.modal-icon{width:56px;height:56px;border-radius:50%;background:var(--primary-xlight);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem}
-.auth-tabs{display:flex;gap:8px;margin-bottom:1.25rem}
-.auth-tab{flex:1;padding:.7rem;border:none;border-radius:10px;cursor:pointer;background:var(--bg-secondary);min-height:44px}
-.auth-tab.active{background:var(--primary);color:#fff}
+.modal-box{background:var(--bg-card,#fff);border-radius:20px 20px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:92dvh;overflow-y:auto;position:relative;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+@media(min-width:768px){ .modal-overlay{align-items:center;padding:16px} .modal-box{border-radius:18px;padding:22px} }
+.modal-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border:none;background:var(--bg-secondary);border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
+.modal-icon{width:56px;height:56px;border-radius:50%;background:var(--primary-xlight);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.auth-tabs{display:flex;gap:8px;margin-bottom:1.25rem;background:var(--bg-secondary);padding:4px;border-radius:12px}
+.auth-tab{flex:1;padding:.65rem;border:none;border-radius:9px;cursor:pointer;background:transparent;min-height:42px;font-weight:600}
+.auth-tab.active{background:var(--primary);color:#fff;box-shadow:0 2px 8px rgba(25,118,210,.35)}
 .form-group{margin-bottom:1rem}
 .form-group label{display:block;margin-bottom:.4rem;font-weight:600;font-size:.9rem}
-.form-hint{font-size:.8rem;color:var(--text-muted);margin-top:.3rem}
+.form-group input{border:1.5px solid var(--border);border-radius:11px;padding:12px 13px;background:var(--bg-card);width:100%}
+.form-group input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(25,118,210,.12)}
 .divider{display:flex;align-items:center;gap:12px;margin:1rem 0;color:var(--text-muted);font-size:.85rem}
 .divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
 .btn-full{width:100%}
+/* ===== FIX: REAL BUTTONS IN POPUPS — NO OVERFLOW ===== */
+.modal-box .btn{white-space:normal!important;line-height:1.35!important;text-align:center;min-width:0;max-width:100%;word-break:break-word}
+.modal-box .btn .material-symbols-outlined{flex-shrink:0}
+.confirm-btns{display:flex;gap:.6rem;margin-top:1.25rem;flex-wrap:wrap}
+.confirm-btns .btn{flex:1 1 130px!important;min-width:0!important;padding:11px 8px!important;font-size:.85rem!important;border-radius:11px}
 .pay-summary{background:var(--bg-secondary);border-radius:12px;padding:1rem;margin:1rem 0;font-size:.9rem}
-.pay-row{display:flex;justify-content:space-between;margin-bottom:.4rem}
+.pay-row{display:flex;justify-content:space-between;margin-bottom:.4rem;gap:8px}
 .pay-row.total{border-top:1px solid var(--border);margin-top:.6rem;padding-top:.6rem;font-weight:700}
 .pay-row.total span:last-child{color:var(--primary)}
 .success-animation{text-align:center;padding:1rem 0}
 .success-check{width:64px;height:64px;border-radius:50%;background:#e8f5e9;color:#2e7d32;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem}
-.confirm-icon{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#fff3cd,#ffe082);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:36px}
+.confirm-icon{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#fff3cd,#ffe082);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:36px;box-shadow:0 6px 18px rgba(255,193,7,.3)}
 .confirm-card{background:var(--bg-secondary);border-radius:14px;padding:1rem;margin:1rem 0}
-.confirm-row{display:flex;justify-content:space-between;align-items:center;padding:.4rem 0;font-size:.92rem}
+.confirm-row{display:flex;justify-content:space-between;align-items:center;padding:.4rem 0;font-size:.92rem;gap:8px;flex-wrap:wrap}
 .confirm-row.total{border-top:1px dashed var(--border);margin-top:.5rem;padding-top:.7rem;font-weight:700}
-.confirm-btns{display:flex;gap:.6rem;margin-top:1.25rem}
-.confirm-btns .btn{flex:1}
-.btn-confirm{background:linear-gradient(135deg,#1976D2,#1565C0)!important;color:#fff!important;border:none!important}
+.btn-confirm{background:linear-gradient(135deg,#1976D2,#1565C0)!important;color:#fff!important;border:none!important;box-shadow:0 4px 14px rgba(25,118,210,.35)}
 .pay-icon{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#e3f2fd,#bbdefb);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:34px}
 .pay-amount{font-size:2rem;font-weight:800;color:var(--primary);line-height:1;margin:.3rem 0}
 .pay-amount small{font-size:.9rem;font-weight:600;color:var(--text-muted)}
 .pay-methods{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:1rem 0}
-.pay-method{border:2px solid var(--border);border-radius:12px;padding:.9rem .5rem;text-align:center;cursor:pointer;background:var(--bg-card);font-weight:700;font-size:.85rem}
+.pay-method{border:2px solid var(--border);border-radius:12px;padding:.9rem .5rem;text-align:center;cursor:pointer;background:var(--bg-card);font-weight:700;font-size:.85rem;white-space:normal;line-height:1.3;min-width:0}
 .pay-method.active{border-color:var(--primary);background:var(--primary-xlight);color:var(--primary)}
 .pay-actions{display:flex;flex-direction:column;gap:.6rem;margin-top:1rem}
-.btn-pay{background:linear-gradient(135deg,#ff9800,#f57c00)!important;color:#fff!important;border:none!important;font-size:1rem;padding:14px}
+.pay-actions .btn{border-radius:11px;padding:13px 10px!important;font-size:.9rem!important}
+.btn-pay{background:linear-gradient(135deg,#ff9800,#f57c00)!important;color:#fff!important;border:none!important;font-size:.95rem!important;padding:14px 10px;box-shadow:0 4px 14px rgba(255,152,0,.3)}
 .btn-secondary-pay{background:var(--bg-secondary)!important;color:var(--text)!important;border:1px solid var(--border)!important}
 .btn-whatsapp{background:#25D366!important;color:#fff!important;border:none!important}
 .btn-ghost-pay{background:transparent!important;color:var(--text-muted)!important;border:none!important}
-#toast-container{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:10px;align-items:center;width:min(92vw,420px);pointer-events:none}
-.toast{display:flex;align-items:center;gap:10px;background:#111;color:#fff;padding:12px 16px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.3);font-size:.9rem;font-weight:500;width:100%;animation:toastIn .3s ease;pointer-events:auto}
+#toast-container{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(92vw,420px);pointer-events:none;padding-bottom:env(safe-area-inset-bottom)}
+.toast{display:flex;align-items:center;gap:10px;background:#111;color:#fff;padding:13px 15px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.35);font-size:.9rem;font-weight:500;width:100%;animation:toastIn .3s ease;pointer-events:auto;line-height:1.4}
 .toast.success{background:linear-gradient(135deg,#2e7d32,#388e3c)}
 .toast.error{background:linear-gradient(135deg,#c62828,#e53935)}
 .toast.info{background:linear-gradient(135deg,#1565C0,#1976D2)}
@@ -175,32 +176,40 @@ input,select,textarea{width:100%!important;max-width:100%!important;font-size:16
 .player-video-wrap video{width:min(1100px,100%);height:100%;max-height:calc(100vh - 90px);background:#000;border-radius:12px;object-fit:contain}
 .footer-grid{display:grid!important;grid-template-columns:2fr 1fr 1fr 1fr!important;gap:2rem!important}
 .footer-bottom{display:flex!important;justify-content:space-between!important;gap:1rem!important;flex-wrap:wrap!important}
-/* ===== RESPONSIVE — VidMate compact on phones ===== */
-@media(max-width:1024px){ .nav-links{display:none!important} .hamburger{display:flex!important} .vm-grid{grid-template-columns:repeat(4,1fr)} .footer-grid{grid-template-columns:1fr 1fr!important} }
-@media(max-width:768px){
-  .vm-grid{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
-  .vm-body{padding:6px 6px 8px}
-  .vm-title{font-size:.76rem;min-height:2em}
-  .vm-meta{font-size:.68rem}
-  .vm-price{font-size:.72rem}
-  .vm-heart{width:28px;height:28px}
-  .vm-view{padding:7px;font-size:.72rem}
-  .vm-hero img{width:96px;height:60px}
-  .vm-hero h2{font-size:.92rem}
-  .vm-hero p{font-size:.78rem}
+@media(min-width:700px){ .home-grid{grid-template-columns:repeat(2,1fr)} }
+@media(min-width:1024px){ .home-grid{grid-template-columns:repeat(3,1fr)} }
+@media(min-width:1400px){ .home-grid{grid-template-columns:repeat(4,1fr)} }
+@media(max-width:900px){ .nav-links{display:none!important} .hamburger{display:flex!important} .footer-grid{grid-template-columns:1fr 1fr!important} }
+@media(max-width:640px){
+  .container{padding-left:10px!important;padding-right:10px!important}
+  .navbar .container{height:50px!important}
+  .nav-logo{font-size:.86rem!important}
+  .wallet-badge{font-size:.74rem!important;padding:2px 7px!important;height:26px}
+  .nav-avatar{width:28px!important;height:28px!important;min-width:28px!important}
+  .vm-controls{gap:5px}
+  .vm-search-box{height:34px;padding:6px 9px}
+  .vm-select{max-width:104px;font-size:.76rem;padding:0 6px}
+  .vm-select.sort{max-width:82px}
+  .home-grid{grid-template-columns:1fr!important;gap:14px!important}
+  .card-body{padding:.9rem .95rem}
+  .card-body h3{font-size:1rem}
+  .card-desc{font-size:.86rem}
+  .vm-hero{padding:13px}
+  .vm-hero h2{font-size:.98rem}
   .footer-grid{grid-template-columns:1fr!important}
   .player-video-wrap{padding:0}
   .player-video-wrap video{border-radius:0;max-height:calc(100dvh - 70px)}
-  .vm-top{top:56px}
-  .vm-back{top:132px}
+  .vm-back{top:94px}
+  .modal-box{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+  .confirm-btns .btn{font-size:.82rem!important;padding:10px 6px!important}
+  .pay-actions .btn{font-size:.86rem!important}
 }
-@media(max-width:480px){
-  .vm-grid{grid-template-columns:repeat(3,1fr)!important;gap:6px!important}
-  .vm-thumb{aspect-ratio:16/11}
-  .vm-title{font-size:.72rem}
-  .vm-body{padding:5px 5px 7px}
-  .vm-season img{width:80px;height:48px}
-  .vm-part img{width:72px;height:42px}
+@media(max-width:360px){
+  .vm-select{max-width:88px}
+  .vm-select.sort{max-width:74px}
+  .nav-logo{font-size:.8rem!important}
+  .wallet-badge{font-size:.7rem!important}
+  .card-buy-btn{height:26px;min-width:56px;font-size:.68rem;padding:0 8px}
 }
 </style>
 </head>
@@ -208,8 +217,7 @@ input,select,textarea{width:100%!important;max-width:100%!important;font-size:16
 <div id="page-loader"><div class="loader-logo"><span class="material-symbols-outlined">movie</span> AI Flix</div><div class="loader-spinner"></div></div>
 <nav class="navbar"><div class="container">
 <a href="index.html" class="nav-logo"><span class="logo-icon material-symbols-outlined">play_arrow</span> AI Flix CM</a>
-<div class="nav-links"><a href="index.html">Home</a><a href="services.html" class="active">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="settings.html">Settings</a></div>
-<div class="nav-actions"><span id="wallet-badge" class="wallet-badge" onclick="openWalletModal()">🪙 <b id="wallet-credits">0</b> credits</span><button type="button" class="btn btn-sm btn-outline" id="btn-login" onclick="openAuthModal()">Login</button><img src="" alt="Profile" class="nav-avatar" id="nav-avatar" style="display:none" onclick="window.location.href='settings.html'" /><button type="button" class="hamburger" id="hamburger" onclick="toggleMenu(event)"><span></span><span></span><span></span></button></div>
+<div class="nav-actions"><span id="wallet-badge" class="wallet-badge" onclick="openWalletModal()">🪙 <b id="wallet-credits">0</b></span><button type="button" class="btn btn-sm btn-outline" id="btn-login" onclick="openAuthModal()">Login</button><img src="" alt="Profile" class="nav-avatar" id="nav-avatar" style="display:none" onclick="window.location.href='settings.html'" /><button type="button" class="hamburger" id="hamburger" onclick="toggleMenu(event)"><span></span><span></span><span></span></button></div>
 </div>
 <div id="mobile-menu" class="mobile-menu">
 <a href="index.html" onclick="closeMenu()">Home</a>
@@ -220,47 +228,41 @@ input,select,textarea{width:100%!important;max-width:100%!important;font-size:16
 <a href="#" id="mobile-login" onclick="openAuthModal();closeMenu();return false;">Login</a>
 </div></nav>
 
-<!-- VIDMATE TOP: Search + Chips — hidden on detail pages -->
 <div class="vm-top" id="vm-top">
   <div class="container">
-    <div class="vm-search">
-      <div class="vm-search-box"><span class="material-symbols-outlined" style="color:#999">search</span><input type="search" id="search-input" placeholder="Search films, series…" autocomplete="off" /></div>
-      <select id="sort-select" class="vm-sort"><option value="newest">Newest</option><option value="popular">Popular</option><option value="alpha">A–Z</option></select>
+    <div class="vm-controls">
+      <div class="vm-search-box"><span class="material-symbols-outlined">search</span><input type="search" id="search-input" placeholder="Search films…" autocomplete="off" /></div>
+      <select id="category-select" class="vm-select" onchange="onCategoryChange(this.value)"><option value="all">All Categories</option></select>
+      <select id="sort-select" class="vm-select sort"><option value="newest">Newest</option><option value="popular">Popular</option><option value="alpha">A–Z</option></select>
     </div>
-    <div class="vm-chip-row" id="chip-row">
-      <button type="button" class="vm-chip active" data-topic="all" onclick="onCategoryChange('all', this)">All</button>
-    </div>
-    <div id="search-suggest" class="search-suggest" style="position:absolute;left:12px;right:12px;top:52px"></div>
+    <div id="search-suggest" class="search-suggest"></div>
   </div>
 </div>
 
 <main style="padding-bottom:3rem"><div class="container" style="padding-top:6px">
-<!-- FILMS VIEW -->
 <div id="view-films" class="view active">
   <div class="vm-section"><h2>🔥 Trending Now</h2><span id="films-count"></span></div>
-  <div id="films-grid" class="vm-grid"></div>
+  <div id="films-grid" class="home-grid"></div>
   <div class="empty-state" id="empty-state" style="display:none"><div class="empty-icon material-symbols-outlined" style="font-size:56px;opacity:.5">movie</div><h3>No films yet</h3><p>Admin will add real videos soon.</p><button type="button" class="btn btn-primary" onclick="loadFilms()">↻ Reload</button></div>
 </div>
-<!-- SEASONS VIEW — Films disappear -->
 <div id="view-seasons" class="view">
   <div class="vm-back">
     <button type="button" onclick="showView('view-films')" aria-label="Back"><span class="material-symbols-outlined">arrow_back</span></button>
     <div style="min-width:0"><h3 id="seasons-back-title">Film</h3><p>Choose a season</p></div>
-    <button type="button" class="btn btn-sm btn-primary" style="margin-left:auto" id="seasons-unlock-btn" onclick="unlockCurrentFilm()">🔒 1 Credit</button>
+    <button type="button" class="btn btn-sm btn-primary" style="margin-left:auto;flex-shrink:0;white-space:normal;line-height:1.3" id="seasons-unlock-btn" onclick="unlockCurrentFilm()">🔒 1 Credit</button>
   </div>
   <div id="season-hero"></div>
-  <div id="seasons-list"></div>
+  <div id="seasons-list" class="home-grid"></div>
   <div class="empty-state" id="seasons-empty" style="display:none"><h3>No seasons yet</h3><p>This film has no seasons yet.</p></div>
 </div>
-<!-- PARTS VIEW — Seasons disappear -->
 <div id="view-parts" class="view">
   <div class="vm-back">
     <button type="button" onclick="backToSeasons()" aria-label="Back"><span class="material-symbols-outlined">arrow_back</span></button>
     <div style="min-width:0"><h3 id="parts-back-title">Season</h3><p>Choose a part to watch</p></div>
-    <button type="button" class="btn btn-sm btn-primary" style="margin-left:auto" id="parts-unlock-btn" onclick="unlockCurrentFilm()">🔒 1 Credit</button>
+    <button type="button" class="btn btn-sm btn-primary" style="margin-left:auto;flex-shrink:0;white-space:normal;line-height:1.3" id="parts-unlock-btn" onclick="unlockCurrentFilm()">🔒 1 Credit</button>
   </div>
   <div id="parts-hero"></div>
-  <div id="parts-list"></div>
+  <div id="parts-list" class="home-grid"></div>
   <div class="empty-state" id="parts-empty" style="display:none"><h3>No parts yet</h3><p>This season has no parts yet.</p></div>
 </div>
 </div></main>
@@ -276,7 +278,7 @@ input,select,textarea{width:100%!important;max-width:100%!important;font-size:16
   <div class="modal-box" style="max-width:400px;text-align:center">
     <button type="button" class="modal-close" onclick="closeConfirmModal()"><span class="material-symbols-outlined">close</span></button>
     <div class="confirm-icon">🎬</div>
-    <h3>Unlock this film?</h3>
+    <h3 style="font-size:1.15rem">Unlock this film?</h3>
     <p id="confirm-film-name" style="color:var(--primary);font-weight:700;font-size:1.05rem;margin:.3rem 0"></p>
     <p style="font-size:.9rem;color:var(--text-muted)">You will unlock <strong>all seasons + all parts</strong>. Part 1 is already free.</p>
     <div class="confirm-card">
@@ -286,7 +288,7 @@ input,select,textarea{width:100%!important;max-width:100%!important;font-size:16
     </div>
     <div class="confirm-btns">
       <button type="button" class="btn btn-outline" onclick="closeConfirmModal()">Cancel</button>
-      <button type="button" class="btn btn-confirm" id="confirm-buy-btn" onclick="confirmBuyFilm()">✅ Yes, Unlock</button>
+      <button type="button" class="btn btn-confirm" id="confirm-buy-btn" onclick="confirmBuyFilm()">Yes, Unlock</button>
     </div>
   </div>
 </div>
@@ -304,8 +306,8 @@ input,select,textarea{width:100%!important;max-width:100%!important;font-size:16
     </div>
     <div id="payment-form-wrap">
       <div class="pay-methods">
-        <button type="button" class="pay-method active" id="method-momo" onclick="selectPayMethod('momo')">🟡 MTN MoMo</button>
-        <button type="button" class="pay-method" id="method-orange" onclick="selectPayMethod('orange')">🟠 Orange Money</button>
+        <button type="button" class="pay-method active" id="method-momo" onclick="selectPayMethod('momo')">MTN MoMo</button>
+        <button type="button" class="pay-method" id="method-orange" onclick="selectPayMethod('orange')">Orange Money</button>
       </div>
       <div class="pay-summary">
         <div class="pay-row"><span>Top-up — 5 credits</span><span style="font-weight:700">500 FCFA</span></div>
@@ -313,8 +315,8 @@ input,select,textarea{width:100%!important;max-width:100%!important;font-size:16
         <div class="pay-row total"><span>Total — One-time</span><span>500 FCFA</span></div>
       </div>
       <div class="pay-actions">
-        <button type="button" class="btn btn-full btn-pay" id="pay-btn" onclick="goToFapshi()"><span class="material-symbols-outlined">open_in_new</span> <span id="pay-btn-text">Pay 500 FCFA with MTN MoMo</span></button>
-        <button type="button" class="btn btn-full btn-secondary-pay" onclick="showClaimForm()"><span class="material-symbols-outlined">receipt</span> I Have Paid — Enter Transaction ID</button>
+        <button type="button" class="btn btn-full btn-pay" id="pay-btn" onclick="goToFapshi()"><span id="pay-btn-text">Pay 500 FCFA with MTN MoMo</span></button>
+        <button type="button" class="btn btn-full btn-secondary-pay" onclick="showClaimForm()">I Have Paid — Enter Transaction ID</button>
         <button type="button" class="btn btn-full btn-ghost-pay" onclick="closePaywall()">Cancel</button>
       </div>
       <p style="font-size:.78rem;color:var(--text-muted);text-align:center;margin-top:.75rem">Fapshi opens in a new tab. Pay, copy your Transaction ID, then return here.</p>
@@ -324,8 +326,8 @@ input,select,textarea{width:100%!important;max-width:100%!important;font-size:16
         <div class="form-group"><label for="momo-number">MoMo Number You Paid With</label><input type="tel" id="momo-number" placeholder="e.g. 6XXXXXXXX" required /></div>
         <div class="form-group"><label for="fapshi-trans-id">Fapshi Transaction ID</label><input type="text" id="fapshi-trans-id" placeholder="e.g. from Fapshi receipt / SMS" required /></div>
         <div class="pay-actions">
-          <button type="submit" class="btn btn-full btn-pay" id="claim-btn"><span class="material-symbols-outlined">send</span> Submit for Verification</button>
-          <button type="button" class="btn btn-full btn-secondary-pay" onclick="showPayForm()">← Back to Pay</button>
+          <button type="submit" class="btn btn-full btn-pay" id="claim-btn">Submit for Verification</button>
+          <button type="button" class="btn btn-full btn-secondary-pay" onclick="showPayForm()">Back to Pay</button>
         </div>
       </form>
     </div>
@@ -334,7 +336,7 @@ input,select,textarea{width:100%!important;max-width:100%!important;font-size:16
       <h3>Waiting for Approval</h3>
       <p style="font-size:.9rem;color:var(--text-muted)">Top-up claim received. Admin will check Fapshi and add your 5 credits.<br/>Usually 5-15 mins.</p>
       <div class="pay-actions">
-        <button type="button" class="btn btn-full btn-whatsapp" onclick="openWhatsAppReceipt()">💬 Send Receipt on WhatsApp (Faster)</button>
+        <button type="button" class="btn btn-full btn-whatsapp" onclick="openWhatsAppReceipt()">Send Receipt on WhatsApp (Faster)</button>
         <button type="button" class="btn btn-full btn-ghost-pay" onclick="closePaywall()">Close</button>
       </div>
     </div>
@@ -345,8 +347,8 @@ input,select,textarea{width:100%!important;max-width:100%!important;font-size:16
 <div class="player-modal" id="player-modal"><div class="player-header"><button type="button" class="player-close" onclick="closePlayer()"><span class="material-symbols-outlined">close</span></button><h4 id="player-title">Loading…</h4><button type="button" class="player-close" onclick="playPrev()"><span class="material-symbols-outlined">skip_previous</span></button><button type="button" class="player-close" onclick="playNext()"><span class="material-symbols-outlined">skip_next</span></button></div><div class="player-video-wrap"><video id="main-video" controls preload="metadata" playsinline></video></div></div>
 
 <div class="modal-overlay" id="auth-modal"><div class="modal-box"><button type="button" class="modal-close" onclick="closeAuthModal()"><span class="material-symbols-outlined">close</span></button><div class="modal-icon"><span class="material-symbols-outlined">movie</span></div><h3 style="text-align:center;margin-bottom:1.25rem">Sign in to AI Flix CM</h3><div class="auth-tabs"><button type="button" class="auth-tab active" data-tab="login" onclick="switchAuthTab('login')">Sign In</button><button type="button" class="auth-tab" data-tab="register" onclick="switchAuthTab('register')">Create Account</button></div>
-<form class="auth-form" data-form="login" onsubmit="handleLogin(event)"><div class="form-group"><label for="login-email">Email</label><input type="email" id="login-email" required placeholder="your@email.com" /></div><div class="form-group"><label for="login-password">Password</label><input type="password" id="login-password" required placeholder="••••••••" /></div><button type="submit" class="btn btn-primary btn-full">Sign In</button><div class="divider"><span>or</span></div><button type="button" class="btn btn-outline btn-full" onclick="handleGoogleLogin()">Continue with Google</button></form>
-<form class="auth-form" data-form="register" style="display:none" onsubmit="handleRegister(event)"><div class="form-group"><label for="reg-name">Full Name</label><input type="text" id="reg-name" required placeholder="Your name" /></div><div class="form-group"><label for="reg-email">Email</label><input type="email" id="reg-email" required placeholder="your@email.com" /></div><div class="form-group"><label for="reg-password">Password</label><input type="password" id="reg-password" required minlength="6" placeholder="Min 6 characters" /></div><button type="submit" class="btn btn-primary btn-full">Create Account</button></form>
+<form class="auth-form" data-form="login" onsubmit="handleLogin(event)"><div class="form-group"><label for="login-email">Email</label><input type="email" id="login-email" required placeholder="your@email.com" /></div><div class="form-group"><label for="login-password">Password</label><input type="password" id="login-password" required placeholder="••••••••" /></div><button type="submit" class="btn btn-primary btn-full" style="border-radius:11px">Sign In</button><div class="divider"><span>or</span></div><button type="button" class="btn btn-outline btn-full" style="border-radius:11px" onclick="handleGoogleLogin()">Continue with Google</button></form>
+<form class="auth-form" data-form="register" style="display:none" onsubmit="handleRegister(event)"><div class="form-group"><label for="reg-name">Full Name</label><input type="text" id="reg-name" required placeholder="Your name" /></div><div class="form-group"><label for="reg-email">Email</label><input type="email" id="reg-email" required placeholder="your@email.com" /></div><div class="form-group"><label for="reg-password">Password</label><input type="password" id="reg-password" required minlength="6" placeholder="Min 6 characters" /></div><button type="submit" class="btn btn-primary btn-full" style="border-radius:11px">Create Account</button></form>
 </div></div>
 
 <div id="toast-container"></div>
@@ -375,9 +377,11 @@ document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ closeMen
 (function(){ document.documentElement.setAttribute('data-theme', localStorage.getItem('aiflix_theme')||'light'); })();
 document.addEventListener('DOMContentLoaded', function(){
   var si=document.getElementById('search-input');
-  if(si){ si.addEventListener('input', function(){ onSearchInput(this.value); }); si.addEventListener('focus', function(){ onSearchInput(this.value); }); }
+  if(si){ si.addEventListener('input', function(){ onSearchInput(this.value); }); si.addEventListener('focus', function(){ onSearchInput(this.value); }); si.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); var b=document.getElementById('search-suggest'); if(b){ b.classList.remove('open'); b.style.display='none'; } renderFilms(getFilteredFilms()); } }); }
   var ss=document.getElementById('sort-select');
   if(ss){ ss.addEventListener('change', function(){ renderFilms(getFilteredFilms()); }); }
+  var cs=document.getElementById('category-select');
+  if(cs){ cs.addEventListener('change', function(){ onCategoryChange(this.value); }); }
   startApp();
   if(window.supabaseClient && window.supabaseClient.auth){
     window.supabaseClient.auth.onAuthStateChange(function(){ refreshUser().then(function(){ renderFilms(getFilteredFilms()); }); });
@@ -419,26 +423,27 @@ function onSearchInput(q){
   var query=(q||'').trim().toLowerCase();
   if(!query || query.length<2){ box.classList.remove('open'); box.innerHTML=''; box.style.display='none'; return; }
   var matches=allFilms.filter(function(f){ return f.title.toLowerCase().indexOf(query)>-1 || (f.description||'').toLowerCase().indexOf(query)>-1; }).slice(0,6);
-  if(!matches.length){ box.innerHTML='<div class="suggest-empty">No matches</div>'; box.classList.add('open'); box.style.display='block'; return; }
+  if(!matches.length){ box.innerHTML='<div class="suggest-empty">No matches for "'+query+'"</div>'; box.classList.add('open'); box.style.display='block'; return; }
   var html='';
-  for(var i=0;i<matches.length;i++){ var f=matches[i]; html+='<div class="suggest-item" onclick="pickSuggestion(\''+f.id+'\')"><img src="'+(f.thumbnail_url||'')+'" onerror="this.style.display=\'none\'" /><div><b>'+f.title+'</b><span>1 credit — All seasons</span></div></div>'; }
+  for(var i=0;i<matches.length;i++){ var f=matches[i]; html+='<div class="suggest-item" onclick="pickSuggestion(\''+f.id+'\')"><img src="'+(f.thumbnail_url||'')+'" onerror="this.style.display=\'none\'" /><div style="min-width:0"><b>'+f.title+'</b><span>1 credit — All seasons</span></div></div>'; }
   box.innerHTML=html; box.classList.add('open'); box.style.display='block';
 }
 function pickSuggestion(id){ var b=document.getElementById('search-suggest'); b.classList.remove('open'); b.style.display='none'; document.getElementById('search-input').value=''; openFilm(id); }
-document.addEventListener('click', function(e){ var s=document.getElementById('search-suggest'); if(s && !e.target.closest('.vm-search-box')){ s.classList.remove('open'); s.style.display='none'; } });
+document.addEventListener('click', function(e){ var s=document.getElementById('search-suggest'); if(s && !e.target.closest('.vm-search-box') && !s.contains(e.target)){ s.classList.remove('open'); s.style.display='none'; } });
 async function loadTopics(){
   var data=[];
   if(window.supabaseClient){ try{ var r=await window.supabaseClient.from('topics').select('*').order('sort_order'); if(!r.error) data=r.data||[]; }catch(e){} }
   allTopics=data;
-  var row=document.getElementById('chip-row');
-  var h='<button type="button" class="vm-chip active" data-topic="all" onclick="onCategoryChange(\'all\', this)">All</button>';
-  for(var i=0;i<allTopics.length;i++){ h+='<button type="button" class="vm-chip" data-topic="'+allTopics[i].id+'" onclick="onCategoryChange(\''+allTopics[i].id+'\', this)">'+allTopics[i].name+'</button>'; }
-  row.innerHTML=h;
+  var sel=document.getElementById('category-select');
+  if(!sel) return;
+  var h='<option value="all">All Categories</option>';
+  for(var i=0;i<allTopics.length;i++){ h+='<option value="'+allTopics[i].id+'">'+allTopics[i].name+'</option>'; }
+  sel.innerHTML=h;
+  sel.value=currentTopic||'all';
 }
-function onCategoryChange(v, btn){
-  currentTopic=v;
-  document.querySelectorAll('.vm-chip').forEach(function(c){ c.classList.remove('active'); });
-  if(btn) btn.classList.add('active');
+function onCategoryChange(v){
+  currentTopic=v||'all';
+  var sel=document.getElementById('category-select'); if(sel) sel.value=currentTopic;
   var si=document.getElementById('search-input'); if(si) si.value='';
   var sg=document.getElementById('search-suggest'); if(sg){ sg.classList.remove('open'); sg.style.display='none'; }
   showView('view-films'); renderFilms(getFilteredFilms());
@@ -459,6 +464,26 @@ function getFilteredFilms(){
   if(sort==='alpha') f.sort(function(a,b){ return a.title.localeCompare(b.title); });
   return f;
 }
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function buildCard(o){
+  var favHtml='';
+  if(o.showFav){ favHtml='<button type="button" class="fav-btn '+(o.favLiked?'liked':'')+'" onclick="event.stopPropagation(); toggleFavorite(\''+o.favId+'\', this)"><span class="material-symbols-outlined">favorite</span></button>'; }
+  var btnHtml='';
+  if(o.btnText){ btnHtml='<button type="button" class="view-btn" onclick="event.stopPropagation(); '+o.btnClick+'">'+o.btnText+'</button>'; }
+  var buyHtml='';
+  if(o.buyFilmId){ buyHtml='<button type="button" class="card-buy-btn '+(o.buyOwned?'owned':'')+'" onclick="event.stopPropagation(); handleCardBuy(\''+o.buyFilmId+'\', \''+esc(o.buyFilmTitle||o.title).replace(/\'/g,"")+'\')">🪙 '+(o.buyOwned?'OWNED':'BUY')+'</button>'; }
+  return '<article class="film-card" onclick="'+o.onClick+'">'
+                + '<div class="thumbnail-wrap"><img src="'+o.thumb+'" alt="'+esc(o.title)+'" loading="lazy" /><div class="card-overlay"><div class="play-btn-overlay"><span class="material-symbols-outlined">play_arrow</span></div></div>'
+                + buyHtml + o.badgeLeft + (o.badgeRight||'') + '</div>'
+                + '<div class="card-body"><div class="card-meta"><span class="card-topic">'+esc(o.topic)+'</span><span class="card-seasons">'+esc(o.meta)+'</span></div><h3>'+esc(o.title)+'</h3><p class="card-desc">'+esc(o.desc)+'</p></div>'
+                + '<div class="card-footer"><span class="price-tag '+(o.footerFree?'free':'')+'">'+o.footerLeft+'</span>'+favHtml+'</div>'
+                + btnHtml
+                + '</article>';
+}
+function handleCardBuy(filmId, filmTitle){
+  if(purchasedFilmIds.has(filmId)){ showToast('You already own this film — enjoy!','success'); openFilm(filmId); return; }
+  openPaywall(filmId, filmTitle);
+}
 function renderFilms(films){
   var grid=document.getElementById('films-grid'), empty=document.getElementById('empty-state'), cnt=document.getElementById('films-count');
   if(cnt) cnt.textContent=films.length+' films';
@@ -468,16 +493,19 @@ function renderFilms(films){
   for(var i=0;i<films.length;i++){
     var f=films[i];
     var liked=favIds.has(f.id), owned=purchasedFilmIds.has(f.id);
-    var thumb=f.thumbnail_url || ('https://placehold.co/320x200/1976D2/fff?text='+encodeURIComponent(f.title));
+    var thumb=f.thumbnail_url || ('https://placehold.co/640x360/1976D2/fff?text='+encodeURIComponent(f.title));
     var topicName=(f.topics && f.topics.name) || 'Series';
-    out += '<div class="vm-card" onclick="openFilm(\''+f.id+'\')">'
-            + '<div class="vm-thumb"><img src="'+thumb+'" alt="'+f.title+'" loading="lazy" />'
-            + (owned ? '<span class="vm-owned">✓ Owned</span>' : '<span class="vm-lock">🔒 1 credit</span>')
-            + '<span class="vm-duration">'+(f.total_seasons||0)+' Seasons</span></div>'
-            + '<div class="vm-body"><p class="vm-title">'+f.title+'</p><div class="vm-meta"><span>'+topicName+'</span><span>•</span><span>'+(f.total_seasons||0)+' Seasons</span></div>'
-            + '<div class="vm-foot"><span class="vm-price '+(owned?'free':'')+'">'+(owned?'Owned':'1 credit')+'</span><button type="button" class="vm-heart '+(liked?'liked':'')+'" onclick="event.stopPropagation(); toggleFavorite(\''+f.id+'\', this)"><span class="material-symbols-outlined">favorite</span></button></div>'
-            + '<button type="button" class="vm-view" onclick="event.stopPropagation(); openFilm(\''+f.id+'\')">▶ View Film</button>'
-            + '</div></div>';
+    out += buildCard({
+      thumb: thumb,
+      badgeLeft: owned ? '<span class="owned-badge">✓ Owned</span>' : '<span class="lock-badge">🔒 '+(f.total_seasons||0)+' Seasons</span>',
+      topic: topicName, meta: (f.total_seasons||0)+' Seasons',
+      title: f.title, desc: f.description || 'AI-generated series.',
+      footerLeft: owned ? 'Owned' : '1 credit / Film', footerFree: owned,
+      showFav: true, favId: f.id, favLiked: liked,
+      buyFilmId: f.id, buyFilmTitle: f.title, buyOwned: owned,
+      onClick: "openFilm('"+f.id+"')",
+      btnText: '▶ View Film', btnClick: "openFilm('"+f.id+"')"
+    });
   }
   grid.innerHTML=out;
 }
@@ -503,7 +531,7 @@ async function openFilm(filmId){
     document.getElementById('seasons-back-title').textContent=film.title;
     var ub=document.getElementById('seasons-unlock-btn'); if(ub) ub.style.display=owned?'none':'';
     if(ub) ub.textContent=owned?'✓ Owned':'🔒 1 Credit';
-    var hero='<div class="vm-hero"><img src="'+(film.thumbnail_url||'')+'" /><div style="min-width:0;flex:1"><h2>'+film.title+'</h2><p>'+(film.description||'')+'</p><div class="vm-hero-actions"><span style="font-size:.75rem;font-weight:700;background:var(--primary-xlight);color:var(--primary);padding:4px 10px;border-radius:20px">'+((film.topics&&film.topics.name)||'Series')+'</span><span style="font-size:.75rem;font-weight:700;background:#f0f0f0;padding:4px 10px;border-radius:20px">'+(film.total_seasons||0)+' Seasons</span>'+(owned?'<span style="font-size:.75rem;font-weight:700;background:#e8f5e9;color:#2e7d32;padding:4px 10px;border-radius:20px">✓ Owned</span>':'')+'</div></div></div>';
+    var hero='<div class="vm-hero"><h2>'+esc(film.title)+'</h2><p>'+esc(film.description||'')+'</p><div class="vm-hero-actions"><span class="vm-pill" style="background:var(--primary-xlight);color:var(--primary)">'+esc((film.topics&&film.topics.name)||'Series')+'</span><span class="vm-pill" style="background:#f0f0f0;color:#333">'+(film.total_seasons||0)+' Seasons</span>'+(owned?'<span class="vm-pill" style="background:#e8f5e9;color:#2e7d32">✓ Owned</span>':'<span class="vm-pill" style="background:#ffebee;color:#e53935">🔒 1 credit — All Seasons</span>')+'</div></div>';
     document.getElementById('season-hero').innerHTML=hero;
     document.getElementById('seasons-list').innerHTML='<div style="text-align:center;padding:2rem">Loading seasons…</div>';
     document.getElementById('seasons-empty').style.display='none';
@@ -513,7 +541,21 @@ async function openFilm(filmId){
     if(!seasons.length){ document.getElementById('seasons-list').innerHTML=''; document.getElementById('seasons-empty').style.display=''; return; }
     document.getElementById('seasons-empty').style.display='none';
     var sh='';
-    for(var j=0;j<seasons.length;j++){ var s=seasons[j]; sh+='<div class="vm-season" onclick="openSeason(\''+s.id+'\')"><img src="'+(film.thumbnail_url||'')+'" /><div class="vm-season-info"><h4>Season '+s.season_number+': '+(s.title||'')+'</h4><p>'+(s.description||'Watch all parts in this season.')+'</p><span style="font-size:.7rem;font-weight:700;color:'+(owned?'#2e7d32':'#e53935')+'">'+(owned?'✓ Unlocked':'🔒 Locked — 1 credit')+'</span></div><div class="vm-season-arrow"><span class="material-symbols-outlined">arrow_forward</span></div></div>'; }
+    for(var j=0;j<seasons.length;j++){
+      var s=seasons[j];
+      sh += buildCard({
+        thumb: film.thumbnail_url || ('https://placehold.co/640x360/1976D2/fff?text='+encodeURIComponent(film.title)),
+        badgeLeft: owned ? '<span class="owned-badge">✓ Unlocked</span>' : '<span class="lock-badge">🔒 Season '+s.season_number+'</span>',
+        topic: film.title, meta: 'Season '+s.season_number,
+        title: 'Season '+s.season_number+': '+(s.title||''),
+        desc: s.description || 'Watch all parts in this season.',
+        footerLeft: owned ? 'Unlocked' : '1 credit / Film', footerFree: owned,
+        showFav: false,
+        buyFilmId: film.id, buyFilmTitle: film.title, buyOwned: owned,
+        onClick: "openSeason('"+s.id+"')",
+        btnText: '▶ View Season', btnClick: "openSeason('"+s.id+"')"
+      });
+    }
     document.getElementById('seasons-list').innerHTML=sh;
     window._seasonsCache=seasons;
   }catch(err){ console.error(err); showToast('Could not open film: '+err.message,'error'); }
@@ -527,7 +569,7 @@ async function openSeason(seasonId){
     var owned=purchasedFilmIds.has(currentFilm.id);
     document.getElementById('parts-back-title').textContent='Season '+season.season_number+': '+(season.title||'');
     var ub=document.getElementById('parts-unlock-btn'); if(ub) ub.style.display=owned?'none':'';
-    var ph='<div class="vm-hero"><img src="'+(currentFilm.thumbnail_url||'')+'" /><div style="min-width:0;flex:1"><h2>'+currentFilm.title+' — Season '+season.season_number+'</h2><p>'+(season.description||'')+'</p><div class="vm-hero-actions"><span style="font-size:.75rem;font-weight:700;background:'+(owned?'#e8f5e9;color:#2e7d32':'#ffebee;color:#e53935')+';padding:4px 10px;border-radius:20px">'+(owned?'✓ Unlocked — All Parts':'🔒 Locked — 1 credit')+'</span></div></div></div>';
+    var ph='<div class="vm-hero"><h2>'+esc(currentFilm.title)+' — Season '+season.season_number+'</h2><p>'+esc(season.description||'')+'</p><div class="vm-hero-actions"><span class="vm-pill" style="background:'+(owned?'#e8f5e9;color:#2e7d32':'#ffebee;color:#e53935')+'">'+(owned?'✓ Unlocked — All Parts':'🔒 Locked — 1 credit')+'</span><span class="vm-pill" style="background:#f0f0f0;color:#333">Season '+season.season_number+'</span></div></div>';
     document.getElementById('parts-hero').innerHTML=ph;
     document.getElementById('parts-list').innerHTML='<div style="text-align:center;padding:2rem">Loading parts…</div>';
     document.getElementById('parts-empty').style.display='none';
@@ -541,7 +583,21 @@ async function openSeason(seasonId){
       var p=parts[i];
       var isUnlocked=owned || p.part_number===PAGE_CFG.FREE_PART_NUMBER;
       var dur=(typeof formatDuration==='function') ? formatDuration(p.duration) : '0:00';
-      out+='<div class="vm-part '+(isUnlocked?'':'locked')+'" onclick="'+(isUnlocked?'playPart(\''+p.id+'\','+i+')':'openPaywall(\''+currentFilm.id+'\', \''+currentFilm.title.replace(/'/g,'')+'\')')+'"><div class="vm-part-num">'+p.part_number+'</div><img src="'+(p.thumbnail_url||'https://placehold.co/100x58/1976D2/fff?text=Pt+'+p.part_number)+'" /><div class="vm-part-info"><h5>'+p.title+'</h5><span>'+dur+(p.part_number===PAGE_CFG.FREE_PART_NUMBER && !owned?' • FREE':'')+'</span></div><div class="vm-part-icon"><span class="material-symbols-outlined">'+(isUnlocked?'play_arrow':'lock')+'</span></div></div>';
+      var thumb=p.thumbnail_url || currentFilm.thumbnail_url || ('https://placehold.co/640x360/1976D2/fff?text='+encodeURIComponent(p.title));
+      out += buildCard({
+        thumb: thumb,
+        badgeLeft: isUnlocked ? '<span class="owned-badge">▶ '+dur+'</span>' : '<span class="lock-badge">🔒 '+dur+'</span>',
+        badgeRight: (p.part_number===PAGE_CFG.FREE_PART_NUMBER && !owned) ? '<span class="new-badge">FREE</span>' : '',
+        topic: 'Season '+season.season_number, meta: 'Part '+p.part_number+' • '+dur,
+        title: 'Part '+p.part_number+': '+p.title,
+        desc: p.description || ('Watch Part '+p.part_number+' of Season '+season.season_number+'.'),
+        footerLeft: isUnlocked ? '▶ Play Now' : '🔒 1 credit', footerFree: isUnlocked,
+        showFav: false,
+        buyFilmId: currentFilm.id, buyFilmTitle: currentFilm.title, buyOwned: owned,
+        onClick: isUnlocked ? "playPart('"+p.id+"',"+i+")" : "openPaywall('"+currentFilm.id+"', '"+currentFilm.title.replace(/'/g,'')+"')",
+        btnText: isUnlocked ? '▶ Play Part' : '🔒 Unlock Film',
+        btnClick: isUnlocked ? "playPart('"+p.id+"',"+i+")" : "openPaywall('"+currentFilm.id+"', '"+currentFilm.title.replace(/'/g,'')+"')"
+      });
     }
     document.getElementById('parts-list').innerHTML=out;
   }catch(err){ showToast('Could not open season: '+err.message,'error'); }
@@ -573,13 +629,13 @@ function openConfirmModal(filmId, filmName){
   document.getElementById('confirm-film-name').textContent=filmName || (film?film.title:'Film');
   document.getElementById('confirm-balance').textContent=userCredits+' credits';
   document.getElementById('confirm-after').textContent=Math.max(0, userCredits-PAGE_CFG.FILM_PRICE_CREDITS)+' credits';
-  var btn=document.getElementById('confirm-buy-btn'); if(btn){ btn.disabled=false; btn.innerHTML='✅ Yes, Unlock for 1 Credit'; }
+  var btn=document.getElementById('confirm-buy-btn'); if(btn){ btn.disabled=false; btn.innerHTML='Yes, Unlock'; }
   document.getElementById('confirm-modal').classList.add('open'); document.body.classList.add('modal-open');
 }
 function closeConfirmModal(){ document.getElementById('confirm-modal').classList.remove('open'); if(!document.querySelector('.modal-overlay.open')) document.body.classList.remove('modal-open'); }
 async function confirmBuyFilm(){
   if(!confirmFilmId || !currentUser) return;
-  var btn=document.getElementById('confirm-buy-btn'); if(btn){ btn.disabled=true; btn.innerHTML='⏳ Unlocking…'; }
+  var btn=document.getElementById('confirm-buy-btn'); if(btn){ btn.disabled=true; btn.innerHTML='Unlocking…'; }
   try{
     var result=null;
     if(typeof window.spendCreditForFilm==='function'){ var film=null; allFilms.forEach(function(f){ if(f.id===confirmFilmId) film=f; }); result=await window.spendCreditForFilm(currentUser.id, confirmFilmId, film?film.title:'Film'); }
@@ -588,7 +644,7 @@ async function confirmBuyFilm(){
     if(!result || !result.ok){ if(result && result.needTopup){ closeConfirmModal(); showToast('Not enough credits. Top up to continue.','warning'); openTopupModal(confirmFilmId, null); return; } throw new Error((result && result.error)||'Unlock failed. Try again.'); }
     userCredits=(typeof result.credits==='number')?result.credits:Math.max(0, userCredits-PAGE_CFG.FILM_PRICE_CREDITS);
     purchasedFilmIds.add(confirmFilmId); updateWalletUI(); renderFilms(getFilteredFilms()); closeConfirmModal(); showToast('Unlocked! Enjoy your film 🎬','success'); openFilm(confirmFilmId);
-  }catch(e){ showToast(e.message||'Unlock failed. Try again.','error'); if(btn){ btn.disabled=false; btn.innerHTML='✅ Yes, Unlock for 1 Credit'; } }
+  }catch(e){ showToast(e.message||'Unlock failed. Try again.','error'); if(btn){ btn.disabled=false; btn.innerHTML='Yes, Unlock'; } }
 }
 function selectPayMethod(method){
   selectedPayMethod=method;
@@ -632,7 +688,7 @@ async function submitPaymentClaim(e){
     document.getElementById('payment-waiting-wrap').style.display='';
     showToast('Top-up claim submitted! Admin will add your 5 credits.','success');
   }catch(err){ showToast(err.message,'error'); }
-  btn.disabled=false; btn.innerHTML='<span class="material-symbols-outlined">send</span> Submit for Verification';
+  btn.disabled=false; btn.innerHTML='Submit for Verification';
 }
 function processPayment(e){ if(e) e.preventDefault(); showClaimForm(); }
 </script>
